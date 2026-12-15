@@ -89,8 +89,6 @@ export function defineCityContentConfig(options: CityContentConfigOptions = {}) 
     footer: z.object({
       text: z.string().min(1),
       credits: z.string().min(1),
-      githubUrl: z.string().url(),
-      githubLabel: z.string().min(1).default('GitHub'),
       backToSiteLabel: z.string().min(1),
       openDirectLabel: z.string().min(1),
       links: z.array(z.object({

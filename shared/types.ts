@@ -59,8 +59,6 @@ export interface CityHomeDoc {
   footer: {
     text: string
     credits: string
-    githubUrl: string
-    githubLabel: string
     backToSiteLabel: string
     openDirectLabel: string
     links?: Array<{ label: string; to: string }>
