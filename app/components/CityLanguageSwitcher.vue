@@ -13,7 +13,8 @@ const availableLocales = computed(() =>
 <template>
   <nav
     aria-label="Language"
-    class="fixed top-3 right-3 z-20 flex items-center gap-1 rounded-full border border-[#30363d] bg-[#0d1117]/80 p-1 backdrop-blur-md"
+    translate="no"
+    class="notranslate fixed top-3 right-3 z-20 flex items-center gap-1 rounded-full border border-[#30363d] bg-[#0d1117]/80 p-1 backdrop-blur-md"
   >
     <UButton
       v-for="item in availableLocales"
