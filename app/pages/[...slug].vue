@@ -22,11 +22,29 @@ const { data: home } = await useAsyncData<CityHomeDoc | null>(
   { watch: [locale] }
 )
 
-const { data: page } = await useAsyncData<CityPageDoc | null>(
+const { data: cityPage } = await useAsyncData<CityPageDoc | null>(
   () => `city-page-${locale.value}-${contentPath.value}`,
   () => (queryCollection as (name: string) => any)(`pages_${locale.value}`).path(contentPath.value).first(),
   { watch: [locale, contentPath] }
 )
+
+// Fallback to the legal pages shipped with the layer (Impressum/Datenschutz),
+// unless the city provides its own page under the same path.
+const { data: legalPage } = await useAsyncData<CityPageDoc | null>(
+  () => `city-legal-page-${locale.value}-${contentPath.value}`,
+  async () => {
+    if (cityPage.value) return null
+    try {
+      return await (queryCollection as (name: string) => any)(`legal_${locale.value}`).path(contentPath.value).first()
+    }
+    catch {
+      return null
+    }
+  },
+  { watch: [locale, contentPath] }
+)
+
+const page = computed(() => cityPage.value ?? legalPage.value)
 
 if (!page.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found' })

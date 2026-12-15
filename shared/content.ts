@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
 
 export interface CityContentConfigOptions {
@@ -176,6 +177,21 @@ export function defineCityContentConfig(options: CityContentConfigOptions = {}) 
         include: `${code}/2.pages/*.md`,
         exclude: ['**/.navigation.yml'],
         prefix: '/'
+      },
+      schema: createPageSchema()
+    })
+  }
+
+  // Legal pages shipped with the layer (Impressum/Datenschutz).
+  // A city can override them by providing its own files in `<locale>/2.pages/`.
+  for (const code of locales) {
+    collections[`legal_${code}`] = defineCollection({
+      type: 'page',
+      source: {
+        include: '2.pages/*.md',
+        exclude: ['**/.navigation.yml'],
+        prefix: '/',
+        cwd: fileURLToPath(new URL(`../content/${code}`, import.meta.url))
       },
       schema: createPageSchema()
     })

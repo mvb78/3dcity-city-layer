@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{
+const props = defineProps<{
   footer: string
   credits: string
   githubUrl: string
@@ -8,6 +8,24 @@ defineProps<{
 }>()
 
 const localePath = useLocalePath()
+const { locale } = useI18n()
+
+const legalLabels: Record<string, { imprint: string, privacy: string }> = {
+  de: { imprint: 'Impressum', privacy: 'Datenschutz' },
+  en: { imprint: 'Imprint', privacy: 'Privacy Policy' },
+  fr: { imprint: 'Mentions légales', privacy: 'Confidentialité' },
+  nl: { imprint: 'Impressum', privacy: 'Privacy' }
+}
+
+const mergedLinks = computed(() => {
+  const links = props.links ?? []
+  const labels = legalLabels[locale.value] ?? legalLabels.de!
+  const legal = [
+    { label: labels.imprint, to: '/impressum' },
+    { label: labels.privacy, to: '/datenschutz' }
+  ]
+  return [...links, ...legal.filter(entry => !links.some(link => link.to === entry.to))]
+})
 
 function isExternal(url: string) {
   return /^https?:\/\//i.test(url) || url.startsWith('mailto:')
@@ -29,11 +47,11 @@ function isExternal(url: string) {
       >{{ githubLabel }}</a>
     </p>
     <div
-      v-if="links && links.length > 0"
+      v-if="mergedLinks.length > 0"
       class="mt-3 flex flex-wrap items-center justify-center gap-3"
     >
       <UButton
-        v-for="link in links"
+        v-for="link in mergedLinks"
         :key="`${link.label}-${link.to}`"
         :to="isExternal(link.to) ? link.to : localePath(link.to)"
         :external="isExternal(link.to)"

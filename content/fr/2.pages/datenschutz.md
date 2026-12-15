@@ -1,0 +1,67 @@
+---
+title: Politique de confidentialité
+description: La version allemande ci-dessous fait foi en cas de divergence.
+---
+
+> La version allemande ci-dessous fait foi en cas de divergence.
+
+# Datenschutzerklärung
+
+## 1. Verantwortliche Stelle
+
+Michael van Bonn  
+Mariabrunnstrasse 26  
+52064 Aachen
+E-Mail: <info@3dcity.live>
+
+## 2. Hosting
+
+Diese Website wird auf einem eigenen Server betrieben (Hosting durch die
+Ludulicious B.V.). Beim Aufruf der Seiten werden durch den Server automatisch
+sogenannte Logfiles erstellt, die folgende Daten enthalten können:
+IP-Adresse des anfragenden Geräts, Datum und Uhrzeit des Zugriffs, aufgerufene
+Seite/Datei, übertragene Datenmenge, Meldung über erfolgreichen Abruf
+(HTTP-Status), Referrer-URL sowie Browser- und Betriebssystem-Kennung
+(User-Agent).
+
+Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO
+(berechtigtes Interesse an einer sicheren und funktionsfähigen Bereitstellung
+dieser Website, insbesondere zur Fehleranalyse und zur Abwehr von Angriffen).
+Die Logfiles werden nach 7 Tagen gelöscht. Eine Übermittlung in Drittländer
+findet nicht statt; der Serverstandort liegt in der Europäischen Union.
+
+## 3. Cookies und lokaler Speicher
+
+Diese Website setzt **keine Tracking-Cookies** und verwendet **keine**
+Webanalyse- oder Marketing-Dienste. Es werden ausschließlich technisch notwendige
+Einträge im lokalen Speicher Ihres Browsers (`localStorage`) verwendet, etwa für
+die gewählte Sprache, den Fortschritt bei Stempel-Touren und die Markierung,
+dass Ihnen die Einstiegsseite bereits gezeigt wurde. Diese Speicherung ist für
+die gewünschte Funktion der Website unbedingt erforderlich (Art. 6 Abs. 1 lit. f
+DSGVO bzw. § 25 Abs. 2 TDDDG) und enthält keine personenbezogenen
+Tracking-Profile. Sie können diese Einträge jederzeit in Ihren
+Browser-Einstellungen löschen.
+
+## 4. Externe Inhalte und Links
+
+Auf dieser Seite werden keine Karten-Kacheln oder Schriftarten von
+Drittanbietern geladen. Die verlinkte 3D-Welt ist Bestandteil desselben
+Angebots; für ihre Verarbeitung gelten die dortigen Hinweise. Für externe
+Links sind ausschließlich die jeweiligen Betreiber verantwortlich.
+
+## 5. Ihre Rechte
+
+Sie haben jederzeit das Recht auf Auskunft über die zu Ihrer Person gespeicherten
+Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO),
+Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO)
+sowie Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Wenden Sie sich dazu an
+die oben genannte Kontaktadresse.
+
+Zudem besteht ein Beschwerderecht bei der zuständigen Aufsichtsbehörde:
+Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen
+(LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf.
+
+## 6. Aktualität
+
+Diese Datenschutzerklärung hat den Stand Dezember 2026 und wird bei
+wesentlichen Änderungen angepasst.
