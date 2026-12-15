@@ -2,8 +2,6 @@
 const props = defineProps<{
   footer: string
   credits: string
-  githubUrl: string
-  githubLabel: string
   links?: Array<{ label: string; to: string }>
 }>()
 
@@ -38,13 +36,7 @@ function isExternal(url: string) {
       {{ footer }}
     </p>
     <p class="mt-1 mb-0">
-      {{ credits }} ·
-      <a
-        :href="githubUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-[#ffb454] hover:underline"
-      >{{ githubLabel }}</a>
+      {{ credits }}
     </p>
     <div
       v-if="mergedLinks.length > 0"

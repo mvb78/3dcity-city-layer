@@ -105,8 +105,6 @@ useSeoMeta({
       v-if="home"
       :footer="home.footer.text"
       :credits="home.footer.credits"
-      :github-url="home.footer.githubUrl"
-      :github-label="home.footer.githubLabel"
       :links="home.footer.links"
     />
   </div>
