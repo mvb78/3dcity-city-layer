@@ -1,12 +1,12 @@
 {
   "name": "@3dcity/city-layer",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for 3DCITY.LIVE city websites",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ludulicious/3dcity-city-layer.git"
+    "url": "https://github.com/mvb78/3dcity-city-layer.git"
   },
   "exports": {
     ".": "./nuxt.config.ts",

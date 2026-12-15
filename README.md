@@ -18,7 +18,7 @@ Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](h
 ```json
 {
   "dependencies": {
-    "@3dcity/city-layer": "github:ludulicious/3dcity-city-layer#v1.0.0"
+    "@3dcity/city-layer": "github:mvb78/3dcity-city-layer#v1.0.2"
   }
 }
 ```
