@@ -28,7 +28,9 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#0d1117' }
       ],
       link: [
-        { rel: 'icon', href: '/icons/icon.svg', type: 'image/svg+xml' }
+        { rel: 'icon', href: '/icons/icon.svg', type: 'image/svg+xml' },
+        { rel: 'icon', href: '/favicon.ico', type: 'image/x-icon' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }
       ]
     }
   },
