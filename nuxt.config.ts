@@ -68,6 +68,14 @@ export default defineNuxtConfig({
     strategy: 'prefix_except_default',
     detectBrowserLanguage: false
   },
+  // /world redirects to the engine subdomain (preserving query params),
+  // so it must not be prerendered to a static page.
+  routeRules: {
+    '/world': { prerender: false },
+    '/en/world': { prerender: false },
+    '/fr/world': { prerender: false },
+    '/nl/world': { prerender: false }
+  },
   nitro: {
     prerender: process.env.NITRO_PRESET === 'node-server'
       ? { crawlLinks: false, routes: [] }

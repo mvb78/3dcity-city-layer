@@ -1,17 +1,11 @@
 <script setup lang="ts">
-import type { CityHomeDoc } from '../../shared/types'
-
 const route = useRoute()
 const { locale } = useI18n()
-const localePath = useLocalePath()
 const config = useRuntimeConfig()
 
-const { data: home } = await useAsyncData<CityHomeDoc | null>(
-  () => `city-world-chrome-${locale.value}`,
-  () => (queryCollection as (name: string) => any)(`home_${locale.value}`).first(),
-  { watch: [locale] }
-)
-
+// The 3D world is served by the engine application on its own subdomain
+// (e.g. https://world.aachen.3dcity.live). /world only forwards to it,
+// preserving the language and any query parameters (e.g. ?xmas=1&hour=17.5).
 const engineSrc = computed(() => {
   const base = (config.public.engineUrl || 'http://localhost:5173').replace(/\/$/, '')
   const params = new URLSearchParams()
@@ -29,53 +23,17 @@ const engineSrc = computed(() => {
   return `${base}/?${params.toString()}`
 })
 
-useSeoMeta({
-  title: () => home.value ? `${home.value.hero.heading} — 3D World` : '3DCITY.LIVE',
-  description: () => home.value?.description || ''
-})
+await navigateTo(engineSrc.value, { external: true, redirectCode: 302 })
 </script>
 
 <template>
-  <div class="flex h-[100dvh] w-screen flex-col overflow-hidden bg-[#0d1117]">
-    <header class="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-[#30363d] bg-[#0d1117] px-3">
-      <div class="flex min-w-0 items-center gap-2.5">
-        <UButton
-          :to="localePath('/')"
-          size="xs"
-          variant="ghost"
-          color="neutral"
-          icon="i-lucide-arrow-left"
-          class="rounded-full text-[#e6edf3] hover:text-[#ffb454]"
-        >
-          {{ home?.footer.backToSiteLabel || '3DCITY.LIVE' }}
-        </UButton>
-        <span
-          v-if="home?.hero.heading"
-          class="hidden truncate text-xs font-medium text-[#8b949e] sm:inline"
-        >
-          {{ home.hero.heading }}
-        </span>
-      </div>
-      <UButton
-        :to="engineSrc"
-        external
-        target="_blank"
-        size="xs"
-        variant="soft"
-        color="primary"
-        trailing-icon="i-lucide-external-link"
-        class="shrink-0 rounded-full bg-[#ffb454]/15 text-[#ffb454] hover:bg-[#ffb454]/25"
-      >
-        {{ home?.footer.openDirectLabel || 'Fullscreen' }}
-      </UButton>
-    </header>
-
-    <iframe
-      :src="engineSrc"
-      :title="home?.hero.heading || '3DCITY.LIVE'"
-      allow="fullscreen; geolocation; autoplay; gamepad"
-      allowfullscreen
-      class="block min-h-0 w-full flex-1 border-0 bg-[#0d1117]"
-    />
+  <div class="flex h-[100dvh] items-center justify-center bg-[#0d1117] text-[#9aa7b4]">
+    <ULink
+      :to="engineSrc"
+      external
+      class="hover:text-[#ffb454]"
+    >
+      Weiter zur 3D-Welt …
+    </ULink>
   </div>
 </template>
