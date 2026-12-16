@@ -27,7 +27,7 @@ Seite/Datei, übertragene Datenmenge, Meldung über erfolgreichen Abruf
 Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO
 (berechtigtes Interesse an einer sicheren und funktionsfähigen Bereitstellung
 dieser Website, insbesondere zur Fehleranalyse und zur Abwehr von Angriffen).
-Die Logfiles werden nach 7 Tagen gelöscht. Eine Übermittlung in Drittländer
+Die Logfiles werden nach 7 Tagen gelöscht. Eine Übermittlung der Logfiles in Drittländer
 findet nicht statt; der Serverstandort liegt in der Europäischen Union.
 
 ## 3. Cookies und lokaler Speicher
@@ -48,6 +48,18 @@ Auf dieser Seite werden keine Karten-Kacheln oder Schriftarten von
 Drittanbietern geladen. Die verlinkte 3D-Welt ist Bestandteil desselben
 Angebots; für ihre Verarbeitung gelten die dortigen Hinweise. Für externe
 Links sind ausschließlich die jeweiligen Betreiber verantwortlich.
+
+### Wetterdaten (Open-Meteo)
+
+Für die aktuelle Temperatur auf der Startseite ruft Ihr Browser die
+Programmierschnittstelle von Open-Meteo direkt auf (OpenMeteo GmbH, Hintere
+Schilligmatte 6, 6463 Bürglen, Schweiz). Dabei werden Ihre IP-Adresse, technische
+Angaben Ihres Browsers und die Koordinaten der dargestellten Stadt übermittelt,
+nicht Ihr eigener Standort. Nach Angaben des Anbieters werden Server-Logdateien
+nach 90 Tagen gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO
+(berechtigtes Interesse an der Anzeige des aktuellen Wetters). Für die Schweiz
+besteht ein Angemessenheitsbeschluss der EU-Kommission. Weitere Informationen:
+[open-meteo.com/en/terms](https://open-meteo.com/en/terms).
 
 ## 5. Ihre Rechte
 
