@@ -1,6 +1,6 @@
 # @3dcity/city-layer
 
-Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](https://www.3dcity.live) city websites (`3dcity-aachen`, `3dcity-duesseldorf`, `3dcity-utrecht`, ...).
+Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](https://3dcity.live) city websites (`3dcity-aachen`, `3dcity-duesseldorf`, `3dcity-utrecht`, ...).
 
 ## What this layer provides
 
@@ -9,6 +9,7 @@ Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](h
 - Shared Marpos Studio section block implementations (`BlocksCitySpecialsBlock`, `BlocksCityHighlightsBlock`, `BlocksCityImpressionsBlock`, `BlocksCityControlsBlock`, `BlocksCitySourcesBlock`)
 - Shared Tailwind CSS v4 + Nuxt UI dark theme (`app/assets/css/main.css`)
 - Shared `/api/xmas` proxy route (`server/api/xmas.get.ts`)
+- Shared SEO/LLM output: canonical, `hreflang`, Open Graph, JSON-LD, `/robots.txt`, `/sitemap.xml`, `/llms.txt`
 - Shared Nuxt Content collection factory (`@3dcity/city-layer/content` -> `defineCityContentConfig({ locales })`)
 
 ## Usage in a city repository
@@ -18,7 +19,7 @@ Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](h
 ```json
 {
   "dependencies": {
-    "@3dcity/city-layer": "github:mvb78/3dcity-city-layer#v1.0.2"
+    "@3dcity/city-layer": "github:mvb78/3dcity-city-layer#v1.3.0"
   }
 }
 ```
@@ -29,6 +30,7 @@ Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](h
 export default defineNuxtConfig({
   extends: ['@3dcity/city-layer'],
   i18n: {
+    baseUrl: 'https://aachen.3dcity.live',
     defaultLocale: 'de',
     locales: [
       { code: 'de', language: 'de-DE', name: 'Deutsch', label: 'DE' },
@@ -47,6 +49,15 @@ export default defineCityContentConfig({
   locales: ['de', 'en']
 })
 ```
+
+## SEO & LLM discoverability
+
+Each city only has to provide two things:
+
+1. `i18n.baseUrl` in its `nuxt.config.ts` (see above): the public origin used for canonical, `hreflang`, Open Graph, sitemap and `llms.txt` URLs. Override with `NUXT_PUBLIC_I18N_BASE_URL`.
+2. `public/images/og.jpg` (1200×630): the preview image for shared links.
+
+Titles and descriptions come from the city's content files. `/llms.txt` describes the city website and points to the `llms.txt` of the 3D world (`NUXT_PUBLIC_ENGINE_URL`), which lists all places. City repositories that use `nuxt generate` should add `/robots.txt`, `/sitemap.xml` and `/llms.txt` to their `nitro.prerender.routes`.
 
 ## Overriding a city block or component
 

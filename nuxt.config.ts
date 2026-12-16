@@ -19,7 +19,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       engineUrl: process.env.NUXT_PUBLIC_ENGINE_URL || 'http://localhost:5173',
-      portalUrl: process.env.NUXT_PUBLIC_PORTAL_URL || (process.env.NODE_ENV === 'production' ? 'https://www.3dcity.live' : 'http://localhost:3030')
+      portalUrl: process.env.NUXT_PUBLIC_PORTAL_URL || (process.env.NODE_ENV === 'production' ? 'https://3dcity.live' : 'http://localhost:3030')
     }
   },
   app: {
