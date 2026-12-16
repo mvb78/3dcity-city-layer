@@ -55,7 +55,9 @@ useSeoMeta({
     const siteName = home.value?.hero.heading || '3DCITY.LIVE'
     return page.value?.title ? `${page.value.title} — ${siteName}` : siteName
   },
-  description: () => page.value?.description || home.value?.description || ''
+  description: () => page.value?.description || home.value?.description || '',
+  ogTitle: () => page.value?.title || home.value?.hero.heading || '3DCITY.LIVE',
+  ogDescription: () => page.value?.description || home.value?.description || ''
 })
 </script>
 

@@ -20,7 +20,7 @@ const weatherLine = computed(() => {
 })
 
 const portalHref = computed(() => {
-  const base = (config.public.portalUrl || 'https://www.3dcity.live').replace(/\/$/, '')
+  const base = (config.public.portalUrl || 'https://3dcity.live').replace(/\/$/, '')
   return locale.value === 'de' ? `${base}/` : `${base}/${locale.value}`
 })
 
@@ -62,7 +62,37 @@ onMounted(async () => {
 
 useSeoMeta({
   title: () => home.value?.title || '3DCITY.LIVE',
-  description: () => home.value?.description || ''
+  description: () => home.value?.description || '',
+  ogTitle: () => home.value?.title || '3DCITY.LIVE',
+  ogDescription: () => home.value?.description || '',
+  ogImageAlt: () => home.value?.hero.heading || '3DCITY.LIVE'
+})
+
+const { baseUrl, localeCodes } = useI18n()
+useJsonLd(() => home.value && {
+  '@type': 'WebApplication',
+  'name': home.value.hero.heading,
+  'description': home.value.description,
+  'url': `${baseUrl.value}${localePath('/')}`,
+  'image': `${baseUrl.value}/images/og.jpg`,
+  'applicationCategory': 'TravelApplication',
+  'operatingSystem': 'Any',
+  'browserRequirements': 'Requires JavaScript and WebGL 2',
+  'isAccessibleForFree': true,
+  'inLanguage': localeCodes.value,
+  'contentLocation': {
+    '@type': 'Place',
+    'geo': {
+      '@type': 'GeoCoordinates',
+      'latitude': home.value.hero.coordinates.lat,
+      'longitude': home.value.hero.coordinates.lon
+    }
+  },
+  'isPartOf': {
+    '@type': 'WebSite',
+    'name': '3DCITY.LIVE',
+    'url': `${(config.public.portalUrl || 'https://3dcity.live').replace(/\/$/, '')}/`
+  }
 })
 </script>
 
