@@ -22,7 +22,7 @@ referrer URL, and browser/OS identifier (user agent).
 
 Processing is based on Art. 6(1)(f) GDPR (legitimate interest in a secure and
 functional provision of this website, in particular for error analysis and the
-defence against attacks). Log files are deleted after 7 days. Data is not
+defence against attacks). Log files are deleted after 7 days. They are not
 transferred to third countries; the server is located within the European Union.
 
 ## 3. Cookies and local storage
@@ -40,6 +40,17 @@ browser settings at any time.
 No map tiles or fonts are loaded from third-party providers on this page. The
 linked 3D world is part of the same offering; its respective notices apply
 there. The respective operators are solely responsible for external links.
+
+### Weather data (Open-Meteo)
+
+To show the current temperature on the home page, your browser calls the
+Open-Meteo API directly (OpenMeteo GmbH, Hintere Schilligmatte 6, 6463 Bürglen,
+Switzerland). This transmits your IP address, technical details of your browser
+and the coordinates of the city shown, not your own location. According to the
+provider, server log files are deleted after 90 days. The legal basis is
+Art. 6(1)(f) GDPR (legitimate interest in showing the current weather). The EU
+Commission has issued an adequacy decision for Switzerland. Further information:
+[open-meteo.com/en/terms](https://open-meteo.com/en/terms).
 
 ## 5. Your rights
 
