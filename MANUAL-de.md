@@ -4,7 +4,7 @@
 
 ## 1. Was ist 3DCITY.LIVE?
 
-[3DCITY.LIVE](https://3dcity.live)  sind spielbare 3D-Welten realer Städte, die **komplett im Browser** laufen — ohne
+[3DCITY.LIVE](https://3dcity.live) sind spielbare 3D-Welten realer Städte, die **komplett im Browser** laufen — ohne
 Download, ohne Konto, ohne Installation. Du läufst oder fliegst als gewählte Figur durch die
 Gassen, erlebst die Stadt live um dich herum und kannst andere Besucher in Echtzeit sehen.
 
@@ -14,7 +14,7 @@ Live-Städte:
 |---|---|---|
 | Aachen | [aachen.3dcity-live](https://aachen.3dcity.live) | [world.aachen.3dcity.live](https://world.aachen.3dcity.live) |
 | Düsseldorf | [duesseldorf.3dcity.live](https://duesseldorf.3dcity.live) | [world.duesseldorf.3dcity.live](https://world.duesseldorf.3dcity.live) |
-| Utrecht | [utrecht.3dcity.live]  | `world.utrecht.3dcity.live` |
+| Utrecht | [utrecht.3dcity.live](https://utrecht.3dcity.live)  | [world.utrecht.3dcity.live](https://world.utrecht.3dcity.live) |
 
 Die Welten entstehen aus **freien, offenen Daten** (OpenStreetMap, amtliche 3D-
 Gebäudemodelle, Fahrpläne, Wetterstationen, …).
@@ -185,5 +185,4 @@ Fernblick, …).
 | Handy zeigt nichts / Browser-Tab stirbt | Nutze lite-Modus (`?lite=1`); die Handy-GPU hat wenig Speicher — die Welt verkleinert Texturen in lite automatisch. |
 | Multiplayer stört dich | `?mp=0` oder Menü → Welt → Spieler aus. |
 | WebGPU-Pfad zeigt graue Blöcke | Manche Shader-Programme sind noch nicht portiert — sie rendern als neutrale Farben und werden in der Statusmeldung gelistet. Nutze `?gfx=normal` für den vollen Look. |
-
 
