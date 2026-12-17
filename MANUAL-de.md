@@ -4,7 +4,7 @@
 
 ## 1. Was ist 3DCITY.LIVE?
 
-3DCITY.LIVE sind spielbare 3D-Welten realer Städte, die **komplett im Browser** laufen — ohne
+[3DCITY.LIVE](https://3dcity.live)  sind spielbare 3D-Welten realer Städte, die **komplett im Browser** laufen — ohne
 Download, ohne Konto, ohne Installation. Du läufst oder fliegst als gewählte Figur durch die
 Gassen, erlebst die Stadt live um dich herum und kannst andere Besucher in Echtzeit sehen.
 
@@ -12,12 +12,11 @@ Live-Städte:
 
 | Stadt | Website | 3D-Welt |
 |---|---|---|
-| Aachen | `aachen.3dcity.live` | `world.aachen.3dcity.live` |
-| Düsseldorf | `duesseldorf.3dcity.live` | `world.duesseldorf.3dcity.live` |
-| Utrecht | `utrecht.3dcity.live` (niederländisch standardmäßig) | `world.utrecht.3dcity.live` |
+| Aachen | [aachen.3dcity-live](https://aachen.3dcity.live) | [world.aachen.3dcity.live](https://world.aachen.3dcity.live) |
+| Düsseldorf | [duesseldorf.3dcity.live](https://duesseldorf.3dcity.live) | [world.duesseldorf.3dcity.live](https://world.duesseldorf.3dcity.live) |
+| Utrecht | [utrecht.3dcity.live]  | `world.utrecht.3dcity.live` |
 
-Unser Portal `www.3dcity.live` listet alle Städte und ihren Status (live / Vorschau / in
-Vorbereitung). Die Welten entstehen aus **freien, offenen Daten** (OpenStreetMap, amtliche 3D-
+Die Welten entstehen aus **freien, offenen Daten** (OpenStreetMap, amtliche 3D-
 Gebäudemodelle, Fahrpläne, Wetterstationen, …).
 
 ## 2. Voraussetzungen
