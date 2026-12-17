@@ -1,7 +1,6 @@
 # 3DCITY.LIVE — Manuel de l'utilisateur (Français)
 
-> Document compagnon de `TECHNICAL.md` (même dossier). Aussi disponible en
-> [English](MANUAL-en.md) · [Deutsch](MANUAL-de.md) · [Nederlands](MANUAL-nl.md).
+Aussi disponible en [English](MANUAL-en.md) · [Deutsch](MANUAL-de.md) · [Nederlands](MANUAL-nl.md).
 
 ## 1. Qu'est-ce que 3DCITY.LIVE ?
 

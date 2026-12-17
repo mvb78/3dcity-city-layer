@@ -1,7 +1,6 @@
 # 3DCITY.LIVE — Gebruikershandleiding (Nederlands)
 
-> Begeleidend document bij `TECHNICAL.md` (zelfde map). Ook beschikbaar in
-> [English](MANUAL-en.md) · [Deutsch](MANUAL-de.md) · [Français](MANUAL-fr.md).
+Ook beschikbaar in [English](MANUAL-en.md) · [Deutsch](MANUAL-de.md) · [Français](MANUAL-fr.md).
 
 ## 1. Wat is 3DCITY.LIVE?
 
