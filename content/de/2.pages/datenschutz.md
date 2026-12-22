@@ -31,7 +31,7 @@ findet nicht statt; der Serverstandort liegt in der Europäischen Union.
 Diese Website setzt **keine Tracking-Cookies** und verwendet **keine**
 Webanalyse- oder Marketing-Dienste. Es werden ausschließlich technisch notwendige
 Einträge im lokalen Speicher Ihres Browsers (`localStorage`) verwendet, etwa für
-die gewählte Sprache, den Fortschritt bei Stempel-Touren und die Markierung,
+die gewählte Sprache, das gewählte Design (hell oder dunkel), den Fortschritt bei Stempel-Touren und die Markierung,
 dass Ihnen die Einstiegsseite bereits gezeigt wurde. Diese Speicherung ist für
 die gewünschte Funktion der Website unbedingt erforderlich (Art. 6 Abs. 1 lit. f
 DSGVO bzw. § 25 Abs. 2 TDDDG) und enthält keine personenbezogenen

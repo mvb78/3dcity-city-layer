@@ -22,7 +22,7 @@ defineProps<{
     </h2>
     <p
       v-if="data.subtitle"
-      class="m-0 mb-5 max-w-[700px] text-[#9aa7b4]"
+      class="m-0 mb-5 max-w-[700px] text-city-muted"
     >
       {{ data.subtitle }}
     </p>
@@ -31,11 +31,11 @@ defineProps<{
       <div
         v-for="(ctrl, idx) in data.items"
         :key="idx"
-        class="flex items-center gap-2.5 rounded-xl border border-[#30363d] bg-[#161b22] px-3.5 py-3 text-sm text-[#9aa7b4]"
+        class="flex items-center gap-2.5 rounded-xl border border-city-line bg-city-surface shadow-city px-3.5 py-3 text-sm text-city-muted"
       >
         <UKbd
           size="md"
-          class="border-[#30363d] bg-[#21262d] font-semibold text-[#e6edf3]"
+          class="border-city-line bg-city-chip font-semibold text-city-ink"
         >
           {{ ctrl.keys }}
         </UKbd>

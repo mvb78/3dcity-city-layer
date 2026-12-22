@@ -19,7 +19,7 @@ defineProps<{
     <h2 class="m-0 mb-2 text-[clamp(24px,4vw,34px)] font-bold tracking-[-0.02em]">
       {{ data.title }}
     </h2>
-    <p class="m-0 max-w-[780px] text-[#9aa7b4]">
+    <p class="m-0 max-w-[780px] text-city-muted">
       {{ data.text }}
     </p>
   </section>

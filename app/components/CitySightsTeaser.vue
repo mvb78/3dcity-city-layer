@@ -23,7 +23,7 @@ const featured = computed(() =>
         </h2>
         <NuxtLink
           :to="localePath({ name: 'sights' })"
-          class="text-sm font-semibold text-[#ffb454] no-underline hover:underline"
+          class="text-sm font-semibold text-city-accent no-underline hover:underline"
         >
           {{ label('featuredAll') }} →
         </NuxtLink>
@@ -35,7 +35,7 @@ const featured = computed(() =>
         >
           <NuxtLink
             :to="localePath({ name: 'sights-slug', params: { slug: item.slug } })"
-            class="group block overflow-hidden rounded-xl border border-[#30363d] bg-[#161b22] no-underline hover:border-[#ffb454]"
+            class="group block overflow-hidden rounded-xl border border-city-line bg-city-surface shadow-city no-underline hover:border-city-accent"
           >
             <img
               :src="item.thumb"
@@ -45,7 +45,7 @@ const featured = computed(() =>
               loading="lazy"
               class="block aspect-video w-full object-cover"
             >
-            <span class="block px-3 py-2.5 text-sm font-semibold text-[#e6edf3] group-hover:text-[#ffb454]">
+            <span class="block px-3 py-2.5 text-sm font-semibold text-city-ink group-hover:text-city-accent">
               {{ item.name[locale] || item.name.de }}
             </span>
           </NuxtLink>
@@ -56,30 +56,30 @@ const featured = computed(() =>
     <NuxtLink
       v-if="features.tours"
       :to="localePath({ name: 'tours' })"
-      class="mt-6 flex items-center gap-3 rounded-xl border border-[#30363d] bg-[#161b22] px-4 py-3.5 no-underline hover:border-[#ffb454]"
+      class="mt-6 flex items-center gap-3 rounded-xl border border-city-line bg-city-surface shadow-city px-4 py-3.5 no-underline hover:border-city-accent"
     >
       <UIcon
         name="i-lucide-route"
-        class="size-5 shrink-0 text-[#ffb454]"
+        class="size-5 shrink-0 text-city-accent"
       />
       <span>
-        <span class="block text-[15px] font-semibold text-[#e6edf3]">{{ label('tourTeaser') }}</span>
-        <span class="block text-[13px] text-[#9aa7b4]">{{ label('tourTeaserText') }}</span>
+        <span class="block text-[15px] font-semibold text-city-ink">{{ label('tourTeaser') }}</span>
+        <span class="block text-[13px] text-city-muted">{{ label('tourTeaserText') }}</span>
       </span>
     </NuxtLink>
 
     <NuxtLink
       v-if="features.live"
       :to="localePath({ name: 'live-data' })"
-      class="mt-3 flex items-center gap-3 rounded-xl border border-[#30363d] bg-[#161b22] px-4 py-3.5 no-underline hover:border-[#ffb454]"
+      class="mt-3 flex items-center gap-3 rounded-xl border border-city-line bg-city-surface shadow-city px-4 py-3.5 no-underline hover:border-city-accent"
     >
       <UIcon
         name="i-lucide-radio"
-        class="size-5 shrink-0 text-[#ffb454]"
+        class="size-5 shrink-0 text-city-accent"
       />
       <span>
-        <span class="block text-[15px] font-semibold text-[#e6edf3]">{{ label('liveTeaser') }}</span>
-        <span class="block text-[13px] text-[#9aa7b4]">{{ label('liveTeaserText') }}</span>
+        <span class="block text-[15px] font-semibold text-city-ink">{{ label('liveTeaser') }}</span>
+        <span class="block text-[13px] text-city-muted">{{ label('liveTeaserText') }}</span>
       </span>
     </NuxtLink>
   </section>

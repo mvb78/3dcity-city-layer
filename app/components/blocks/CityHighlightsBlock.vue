@@ -50,7 +50,7 @@ const gridColsClass = computed(() =>
     </h2>
     <p
       v-if="data.subtitle"
-      class="m-0 mb-5 max-w-[700px] text-[#9aa7b4]"
+      class="m-0 mb-5 max-w-[700px] text-city-muted"
     >
       {{ data.subtitle }}
     </p>
@@ -62,16 +62,16 @@ const gridColsClass = computed(() =>
       <article
         v-for="item in resolvedItems"
         :key="item.slug"
-        class="rounded-2xl border border-[#30363d] bg-[#161b22] p-5"
+        class="rounded-2xl border border-city-line bg-city-surface shadow-city p-5"
       >
         <UIcon
           :name="item.icon"
-          class="size-7 text-[#ffb454]"
+          class="size-7 text-city-accent"
         />
-        <h3 class="mt-2.5 mb-1.5 text-[17px] font-semibold text-[#e6edf3]">
+        <h3 class="mt-2.5 mb-1.5 text-[17px] font-semibold text-city-ink">
           {{ pickLocale(item.title) }}
         </h3>
-        <p class="m-0 text-[14.5px] text-[#9aa7b4]">
+        <p class="m-0 text-[14.5px] text-city-muted">
           {{ pickLocale(item.description) }}
         </p>
       </article>

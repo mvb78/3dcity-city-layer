@@ -27,7 +27,7 @@ transferred to third countries; the server is located within the European Union.
 
 This website sets **no tracking cookies** and uses **no** web analytics or
 marketing services. Only technically necessary entries are stored in your
-browser's local storage (e.g. the selected language, stamp-tour progress and
+browser's local storage (e.g. the selected language, the chosen theme (light or dark), stamp-tour progress and
 the marker that the landing page has already been shown). This storage is
 strictly necessary for the desired functionality (Art. 6(1)(f) GDPR / § 25(2)
 TDDDG) and contains no tracking profiles. You can delete these entries in your

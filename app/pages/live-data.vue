@@ -85,18 +85,18 @@ useJsonLd(() => ({
         color="neutral"
         icon="i-lucide-arrow-left"
         size="sm"
-        class="mb-6 text-[#9aa7b4] hover:text-[#ffb454]"
+        class="mb-6 text-city-muted hover:text-city-accent"
       >
         {{ home?.footer.backToSiteLabel || label('back') }}
       </UButton>
 
-      <p class="m-0 text-xs font-bold tracking-[0.12em] text-[#ffb454] uppercase">
+      <p class="m-0 text-xs font-bold tracking-[0.12em] text-city-accent uppercase">
         {{ label('liveKicker') }}
       </p>
       <h1 class="mt-2 mb-3 text-[clamp(30px,5vw,48px)] leading-[1.05] font-bold tracking-[-0.02em]">
         {{ label('liveTitle') }}
       </h1>
-      <p class="m-0 mb-10 max-w-[720px] text-lg text-[#9aa7b4]">
+      <p class="m-0 mb-10 max-w-[720px] text-lg text-city-muted">
         {{ label('liveIntro', { city }) }}
       </p>
 
@@ -113,10 +113,10 @@ useJsonLd(() => ({
             v-for="item in entry.items"
             :id="item.slug"
             :key="item.slug"
-            class="rounded-xl border border-[#30363d] bg-[#161b22] p-5"
+            class="rounded-xl border border-city-line bg-city-surface shadow-city p-5"
           >
             <div class="flex items-start gap-3">
-              <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-[#ffb454]/12 text-[#ffb454]">
+              <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-city-accent/12 text-city-accent">
                 <UIcon
                   :name="item.icon"
                   class="size-5"
@@ -126,15 +126,15 @@ useJsonLd(() => ({
                 <h3 class="m-0 text-lg leading-tight font-bold">
                   {{ text(item.title) }}
                 </h3>
-                <p class="mt-0.5 mb-0 text-[13px] text-[#ffb454]">
+                <p class="mt-0.5 mb-0 text-[13px] text-city-accent">
                   {{ label('updated') }}: {{ text(item.interval) }}
                 </p>
               </div>
             </div>
-            <p class="mt-3 mb-4 text-[15px] leading-relaxed text-[#c3cdd6]">
+            <p class="mt-3 mb-4 text-[15px] leading-relaxed text-city-muted">
               {{ text(item.description) }}
             </p>
-            <h4 class="mb-2 text-xs font-bold tracking-[0.1em] text-[#9aa7b4] uppercase">
+            <h4 class="mb-2 text-xs font-bold tracking-[0.1em] text-city-muted uppercase">
               {{ label('sources') }}
             </h4>
             <ul class="m-0 flex list-none flex-col gap-2 p-0 text-[14px]">
@@ -147,25 +147,25 @@ useJsonLd(() => ({
                   :href="source.url"
                   target="_blank"
                   rel="noopener"
-                  class="font-semibold text-[#e6edf3] underline decoration-[#30363d] underline-offset-2 hover:text-[#ffb454]"
+                  class="font-semibold text-city-ink underline decoration-city-line underline-offset-2 hover:text-city-accent"
                 >{{ source.name }}</a>
-                <span class="text-[#9aa7b4]"> · {{ source.provider }}</span>
+                <span class="text-city-muted"> · {{ source.provider }}</span>
                 <span
                   v-if="source.fallback"
-                  class="ml-1 rounded-full border border-[#30363d] px-2 py-px text-[11px] text-[#9aa7b4]"
+                  class="ml-1 rounded-full border border-city-line px-2 py-px text-[11px] text-city-muted"
                 >{{ label('fallback') }}</span>
                 <br>
-                <span class="text-[13px] text-[#9aa7b4]">{{ label('license') }}: </span>
+                <span class="text-[13px] text-city-muted">{{ label('license') }}: </span>
                 <a
                   v-if="source.license && source.licenseUrl"
                   :href="source.licenseUrl"
                   target="_blank"
                   rel="noopener"
-                  class="text-[13px] text-[#9aa7b4] underline underline-offset-2 hover:text-[#ffb454]"
+                  class="text-[13px] text-city-muted underline underline-offset-2 hover:text-city-accent"
                 >{{ source.license }}</a>
                 <span
                   v-else
-                  class="text-[13px] text-[#9aa7b4]"
+                  class="text-[13px] text-city-muted"
                 >{{ source.license || label('noLicense') }}</span>
               </li>
             </ul>
@@ -173,7 +173,7 @@ useJsonLd(() => ({
         </ul>
       </section>
 
-      <p class="mb-6 max-w-[720px] text-sm text-[#9aa7b4]">
+      <p class="mb-6 max-w-[720px] text-sm text-city-muted">
         {{ label('liveNote') }}
       </p>
       <UButton
@@ -181,7 +181,7 @@ useJsonLd(() => ({
         external
         size="lg"
         icon="i-lucide-play"
-        class="rounded-xl bg-[#ffb454] px-5 py-3 font-extrabold text-[#141414] hover:bg-[#ffc478]"
+        class="rounded-xl bg-city-cta px-5 py-3 font-extrabold text-city-cta-ink hover:bg-city-cta-hover"
       >
         {{ label('liveWorld') }}
       </UButton>

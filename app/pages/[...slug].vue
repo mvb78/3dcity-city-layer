@@ -76,18 +76,18 @@ useSeoMeta({
           color="neutral"
           icon="i-lucide-arrow-left"
           size="sm"
-          class="mb-6 text-[#9aa7b4] hover:text-[#ffb454]"
+          class="mb-6 text-city-muted hover:text-city-accent"
         >
           {{ home?.footer.backToSiteLabel || '3DCITY.LIVE' }}
         </UButton>
 
-        <h1 class="m-0 mb-3 text-[clamp(28px,5vw,44px)] font-bold tracking-[-0.02em] text-[#e6edf3]">
+        <h1 class="m-0 mb-3 text-[clamp(28px,5vw,44px)] font-bold tracking-[-0.02em] text-city-ink">
           {{ page.title }}
         </h1>
 
         <p
           v-if="page.description"
-          class="m-0 mb-8 text-lg text-[#9aa7b4]"
+          class="m-0 mb-8 text-lg text-city-muted"
         >
           {{ page.description }}
         </p>

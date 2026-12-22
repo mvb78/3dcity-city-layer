@@ -13,8 +13,8 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   css: [layerCss],
   colorMode: {
-    preference: 'dark',
-    fallback: 'dark',
+    preference: 'light',
+    fallback: 'light',
     classSuffix: ''
   },
   runtimeConfig: {
@@ -28,7 +28,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       meta: [
-        { name: 'theme-color', content: '#0d1117' }
+        { name: 'theme-color', content: '#dcedf9' }
       ],
       link: [
         { rel: 'icon', href: '/icons/icon.svg', type: 'image/svg+xml' },
@@ -96,7 +96,8 @@ export default defineNuxtConfig({
         'lucide:route',
         'lucide:clock',
         'lucide:ruler',
-        'lucide:flag'
+        'lucide:flag',
+        'lucide:moon'
       ]
     }
   },

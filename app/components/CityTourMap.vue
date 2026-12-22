@@ -12,7 +12,7 @@ const path = (points: number[][]) => points.map(([x, y], i) => `${i ? 'L' : 'M'}
 </script>
 
 <template>
-  <figure class="relative m-0 overflow-hidden rounded-xl border border-[#30363d] bg-[#161b22]">
+  <figure class="relative m-0 overflow-hidden rounded-xl border border-city-line bg-city-surface shadow-city">
     <div class="relative">
       <img
         :src="src"
@@ -46,23 +46,23 @@ const path = (points: number[][]) => points.map(([x, y], i) => `${i ? 'L' : 'M'}
           v-if="pin.to"
           :to="pin.to"
           :title="pin.label"
-          :aria-label="pin.label"
-          class="absolute flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#0d1117] text-xs font-extrabold text-[#111] no-underline hover:scale-125"
-          :style="{ left: `${pin.x}%`, top: `${pin.y}%`, background: pin.color || '#ffb454' }"
+          :aria-label="`${index + 1}: ${pin.label}`"
+          class="absolute flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-xs font-extrabold text-white shadow-sm no-underline hover:scale-125"
+          :style="{ left: `${pin.x}%`, top: `${pin.y}%`, background: pin.color || '#e8590c' }"
         >
           {{ index + 1 }}
         </NuxtLink>
         <span
           v-else
           :title="pin.label"
-          class="absolute flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#0d1117] text-xs font-extrabold text-[#111]"
-          :style="{ left: `${pin.x}%`, top: `${pin.y}%`, background: pin.color || '#ffb454' }"
+          class="absolute flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-xs font-extrabold text-white shadow-sm"
+          :style="{ left: `${pin.x}%`, top: `${pin.y}%`, background: pin.color || '#e8590c' }"
         >{{ index + 1 }}</span>
       </template>
     </div>
     <figcaption
       v-if="caption"
-      class="px-4 py-2 text-xs text-[#9aa7b4]"
+      class="px-4 py-2 text-xs text-city-muted"
     >
       {{ caption }}
     </figcaption>

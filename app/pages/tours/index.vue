@@ -11,7 +11,7 @@ if (tours.value.length === 0) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found' })
 }
 
-const COLORS = ['#ffb454', '#58a6ff', '#7ee787', '#ff7b9c']
+const COLORS = ['#e8590c', '#1971c2', '#2f9e44', '#c2255c']
 const DASHES = [undefined, '14 10', '4 8', '20 6']
 const km = (metres: number) => new Intl.NumberFormat(locale.value, { maximumFractionDigits: 1 }).format(Math.round(metres / 100) / 10)
 const text = (map: Record<string, string>) => map[locale.value] || map.de || ''
@@ -78,18 +78,18 @@ useJsonLd(() => ({
         color="neutral"
         icon="i-lucide-arrow-left"
         size="sm"
-        class="mb-6 text-[#9aa7b4] hover:text-[#ffb454]"
+        class="mb-6 text-city-muted hover:text-city-accent"
       >
         {{ home?.footer.backToSiteLabel || label('back') }}
       </UButton>
 
-      <p class="m-0 text-xs font-bold tracking-[0.12em] text-[#ffb454] uppercase">
+      <p class="m-0 text-xs font-bold tracking-[0.12em] text-city-accent uppercase">
         {{ label('toursKicker', { city }) }}
       </p>
       <h1 class="mt-2 mb-3 text-[clamp(30px,5vw,48px)] leading-[1.05] font-bold tracking-[-0.02em]">
         {{ label('toursTitle') }}
       </h1>
-      <p class="m-0 mb-8 max-w-[720px] text-lg text-[#9aa7b4]">
+      <p class="m-0 mb-8 max-w-[720px] text-lg text-city-muted">
         {{ label('toursIntro', { city }) }}
       </p>
 
@@ -109,7 +109,7 @@ useJsonLd(() => ({
           :key="tour.slug"
           class="flex"
         >
-          <article class="flex w-full flex-col overflow-hidden rounded-xl border border-[#30363d] bg-[#161b22]">
+          <article class="flex w-full flex-col overflow-hidden rounded-xl border border-city-line bg-city-surface shadow-city">
             <NuxtLink
               :to="localePath({ name: 'tours-slug', params: { slug: tour.slug } })"
               class="group block no-underline"
@@ -124,23 +124,24 @@ useJsonLd(() => ({
                 class="block aspect-video w-full object-cover"
               >
               <span class="block px-5 pt-4">
-                <span class="mb-1 flex items-center gap-2 text-xs font-bold tracking-[0.12em] uppercase" :style="{ color: COLORS[index % COLORS.length] }">
+                <span class="mb-1 flex items-center gap-2 text-xs font-bold tracking-[0.12em] text-city-accent uppercase">
+                  <span class="size-2.5 rounded-full" :style="{ background: COLORS[index % COLORS.length] }" aria-hidden="true" />
                   {{ tour.badge }} {{ label('tourStops', { n: tour.stops.length }) }}
                 </span>
-                <span class="block text-[22px] leading-tight font-bold text-[#e6edf3] group-hover:text-[#ffb454]">{{ text(tour.title) }}</span>
-                <span class="mt-1 block text-[15px] text-[#9aa7b4]">{{ text(tour.sub) }}</span>
+                <span class="block text-[22px] leading-tight font-bold text-city-ink group-hover:text-city-accent">{{ text(tour.title) }}</span>
+                <span class="mt-1 block text-[15px] text-city-muted">{{ text(tour.sub) }}</span>
               </span>
             </NuxtLink>
-            <p class="m-0 flex flex-wrap gap-x-4 gap-y-1 px-5 pt-3 text-[13.5px] text-[#c3cdd6]">
-              <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-clock" class="size-4 text-[#ffb454]" />{{ label('tourMinutes', { n: tour.minutes }) }}</span>
-              <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-ruler" class="size-4 text-[#ffb454]" />{{ label('tourKm', { n: km(tour.metres) }) }}</span>
-              <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-flag" class="size-4 text-[#ffb454]" />{{ label('tourStops', { n: tour.stops.length }) }}</span>
+            <p class="m-0 flex flex-wrap gap-x-4 gap-y-1 px-5 pt-3 text-[13.5px] text-city-muted">
+              <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-clock" class="size-4 text-city-accent" />{{ label('tourMinutes', { n: tour.minutes }) }}</span>
+              <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-ruler" class="size-4 text-city-accent" />{{ label('tourKm', { n: km(tour.metres) }) }}</span>
+              <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-flag" class="size-4 text-city-accent" />{{ label('tourStops', { n: tour.stops.length }) }}</span>
             </p>
-            <ol class="m-0 flex list-none flex-wrap gap-1.5 p-0 px-5 pt-3 text-[13px] text-[#9aa7b4]">
+            <ol class="m-0 flex list-none flex-wrap gap-1.5 p-0 px-5 pt-3 text-[13px] text-city-muted">
               <li
                 v-for="stop in tour.stops"
                 :key="stop.name.de"
-                class="rounded-full border border-[#30363d] px-2.5 py-0.5"
+                class="rounded-full border border-city-line px-2.5 py-0.5"
               >
                 {{ stop.stamp }} {{ text(stop.name) }}
               </li>
@@ -148,7 +149,7 @@ useJsonLd(() => ({
             <div class="mt-auto flex flex-wrap gap-3 p-5">
               <NuxtLink
                 :to="localePath({ name: 'tours-slug', params: { slug: tour.slug } })"
-                class="rounded-xl border border-[#30363d] px-4 py-2.5 text-sm font-bold text-[#e6edf3] no-underline hover:border-[#ffb454] hover:text-[#ffb454]"
+                class="rounded-xl border border-city-line px-4 py-2.5 text-sm font-bold text-city-ink no-underline hover:border-city-accent hover:text-city-accent"
               >
                 {{ label('tourDetails') }}
               </NuxtLink>
@@ -156,7 +157,7 @@ useJsonLd(() => ({
                 :to="tourLink(tour)"
                 external
                 icon="i-lucide-play"
-                class="rounded-xl bg-[#ffb454] px-4 py-2.5 text-sm font-extrabold text-[#141414] hover:bg-[#ffc478]"
+                class="rounded-xl bg-city-cta px-4 py-2.5 text-sm font-extrabold text-city-cta-ink hover:bg-city-cta-hover"
               >
                 {{ label('tourStart') }}
               </UButton>
@@ -165,7 +166,7 @@ useJsonLd(() => ({
         </li>
       </ul>
 
-      <p class="mt-8 max-w-[720px] text-[13.5px] text-[#9aa7b4]">
+      <p class="mt-8 max-w-[720px] text-[13.5px] text-city-muted">
         {{ label('tourNote') }}
       </p>
     </main>

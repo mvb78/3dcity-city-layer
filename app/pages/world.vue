@@ -27,11 +27,11 @@ await navigateTo(engineSrc.value, { external: true, redirectCode: 302 })
 </script>
 
 <template>
-  <div class="flex h-[100dvh] items-center justify-center bg-[#0d1117] text-[#9aa7b4]">
+  <div class="flex h-[100dvh] items-center justify-center bg-city-bg text-city-muted">
     <ULink
       :to="engineSrc"
       external
-      class="hover:text-[#ffb454]"
+      class="hover:text-city-accent"
     >
       Weiter zur 3D-Welt …
     </ULink>

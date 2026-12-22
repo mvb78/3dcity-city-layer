@@ -39,7 +39,7 @@ function isExternal(url: string) {
 </script>
 
 <template>
-  <footer class="mt-auto border-t border-[#30363d] px-5 pt-6 pb-11 text-center text-[13.5px] text-[#9aa7b4]">
+  <footer class="mt-auto border-t border-city-line px-5 pt-6 pb-11 text-center text-[13.5px] text-city-muted">
     <p class="m-0">
       {{ footer }}
     </p>
@@ -57,7 +57,7 @@ function isExternal(url: string) {
         variant="link"
         color="neutral"
         size="xs"
-        class="text-[#9aa7b4] hover:text-[#ffb454]"
+        class="text-city-muted hover:text-city-accent"
       >
         {{ entry.label }}
       </UButton>
@@ -69,7 +69,7 @@ function isExternal(url: string) {
         variant="link"
         color="neutral"
         size="xs"
-        class="text-[#9aa7b4] hover:text-[#ffb454]"
+        class="text-city-muted hover:text-city-accent"
       >
         {{ link.label }}
       </UButton>
