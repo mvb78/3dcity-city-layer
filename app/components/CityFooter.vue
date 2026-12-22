@@ -25,6 +25,13 @@ const mergedLinks = computed(() => {
   return [...links, ...legal.filter(entry => !links.some(link => link.to === entry.to))]
 })
 
+const features = await useCityFeatures()
+const label = useCityLabel()
+const cityPages = computed(() => [
+  ...(features.value.sights ? [{ label: label('navSights'), name: 'sights' }] : []),
+  ...(features.value.live ? [{ label: label('navLive'), name: 'live-data' }] : [])
+])
+
 function isExternal(url: string) {
   return /^https?:\/\//i.test(url) || url.startsWith('mailto:')
 }
@@ -39,9 +46,20 @@ function isExternal(url: string) {
       {{ credits }}
     </p>
     <div
-      v-if="mergedLinks.length > 0"
+      v-if="mergedLinks.length > 0 || cityPages.length > 0"
       class="mt-3 flex flex-wrap items-center justify-center gap-3"
     >
+      <UButton
+        v-for="entry in cityPages"
+        :key="entry.name"
+        :to="localePath({ name: entry.name })"
+        variant="link"
+        color="neutral"
+        size="xs"
+        class="text-[#9aa7b4] hover:text-[#ffb454]"
+      >
+        {{ entry.label }}
+      </UButton>
       <UButton
         v-for="link in mergedLinks"
         :key="`${link.label}-${link.to}`"

@@ -1,0 +1,128 @@
+#!/usr/bin/env node
+/**
+ * Maps from OpenStreetMap data as plain pictures, so a visitor's browser never calls a tile server:
+ *
+ *   node render-maps.mjs
+ *
+ * Reads content/7.sights, writes public/images/sights/<slug>-map.webp (800x450, about 440 m wide) and
+ * public/images/sights/_overview.webp. The OSM answer is kept in .data/osm-maps.json; delete it for
+ * fresh data. Credit on the page: © OpenStreetMap contributors (ODbL). Needs Google Chrome.
+ */
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { launchChrome } from './chrome.mjs'
+import { OVERVIEW, overviewFrame, projection } from './geo.mjs'
+
+const CACHE = '.data/osm-maps.json'
+const OUT = 'public/images/sights'
+const sights = fs.readdirSync('content/7.sights').filter(f => f.endsWith('.json'))
+  .map(f => JSON.parse(fs.readFileSync(path.join('content/7.sights', f), 'utf8'))).filter(s => s.page)
+const frame = overviewFrame(sights)
+
+async function loadOsm() {
+  const p = projection(frame.lat, frame.lon)
+  const [w, h] = [OVERVIEW.width, OVERVIEW.height].map(v => v / 2 * frame.metresPerPixel + 300)
+  const bbox = [p.lat(h), p.lon(-w), p.lat(-h), p.lon(w)].map(v => v.toFixed(5)).join(',')
+  if (fs.existsSync(CACHE)) {
+    const cached = JSON.parse(fs.readFileSync(CACHE, 'utf8'))
+    if (cached.bbox === bbox) return cached.elements
+  }
+  const query = `[out:json][timeout:90][bbox:${bbox}];(way["building"];relation["building"];`
+    + 'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|pedestrian|service|footway|path|steps|cycleway)$"];'
+    + 'way["railway"="rail"];way["leisure"~"^(park|garden)$"];relation["leisure"="park"];way["landuse"~"^(grass|forest|cemetery|recreation_ground|meadow)$"];'
+    + 'relation["landuse"="forest"];way["natural"~"^(water|wood)$"];relation["natural"="water"];way["waterway"~"^(river|canal)$"];);out geom qt;'
+  for (const host of ['https://overpass-api.de', 'https://overpass.kumi.systems', 'https://overpass.private.coffee']) {
+    const r = await fetch(`${host}/api/interpreter`, {
+      method: 'POST', body: new URLSearchParams({ data: query }),
+      headers: { 'user-agent': '3dcity-city-layer render-maps', 'accept': 'application/json' }, signal: AbortSignal.timeout(120000)
+    }).catch(e => console.warn(String(e.cause || e)))
+    const doc = r?.ok ? await r.json().catch(() => null) : null
+    if (!doc?.elements?.length) { console.warn(`${host}: no data (HTTP ${r?.status})`); continue }
+    const flat = g => g.flatMap(q => [Math.round(q.lat * 1e6) / 1e6, Math.round(q.lon * 1e6) / 1e6])
+    const elements = doc.elements.map((e) => {
+      const t = e.tags || {}
+      const kind = t.building ? 'building' : t.natural === 'water' ? 'water' : t.waterway ? 'river' : t.railway ? 'rail'
+        : t.highway ? (t.highway === 'pedestrian' && t.area === 'yes' ? 'plaza' : t.highway) : 'green'
+      const rings = e.type === 'relation' ? (e.members || []).filter(m => m.geometry).map(m => flat(m.geometry)) : [flat(e.geometry || [])]
+      return { kind, name: t.highway ? t.name : undefined, rings }
+    })
+    fs.mkdirSync('.data', { recursive: true })
+    fs.writeFileSync(CACHE, JSON.stringify({ bbox, elements }))
+    return elements
+  }
+  throw new Error('no Overpass server answered')
+}
+
+/** Runs in the page. */
+function draw({ lat, lon, metresPerPixel, width, height, labels }) {
+  const c = document.querySelector('canvas')
+  c.width = width; c.height = height
+  const g = c.getContext('2d')
+  const kx = 111320 * Math.cos(lat * Math.PI / 180) / metresPerPixel, ky = 111132 / metresPerPixel
+  const px = r => { const o = []; for (let i = 0; i < r.length; i += 2) o.push([width / 2 + (r[i + 1] - lon) * kx, height / 2 + (lat - r[i]) * ky]); return o }
+  const visible = pts => pts.some(([x, y]) => x > -300 && y > -300 && x < width + 300 && y < height + 300)
+  const shapes = window.OSM.map(e => ({ ...e, pts: e.rings.map(px) })).filter(e => e.pts.some(visible))
+  const trace = (e) => { g.beginPath(); for (const r of e.pts) r.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)) }
+  const fill = (kind, color) => { g.fillStyle = color; for (const e of shapes) if (e.kind === kind) { trace(e); g.fill('evenodd') } }
+  const line = (kinds, metres, color, min) => {
+    g.strokeStyle = color; g.lineWidth = Math.max(min, metres / metresPerPixel); g.lineCap = g.lineJoin = 'round'
+    for (const e of shapes) if (kinds.includes(e.kind)) { trace(e); g.stroke() }
+  }
+  g.fillStyle = '#161b22'; g.fillRect(0, 0, width, height)
+  fill('green', '#1b3326'); fill('water', '#16405f'); line(['river'], 8, '#16405f', 1.5); fill('plaza', '#3a3f49')
+  line(['footway', 'path', 'steps', 'cycleway'], 1.6, '#2f3742', 0.4)
+  line(['service'], 3, '#2f3742', 0.5)
+  line(['pedestrian', 'living_street'], 6, '#3a3f49', 1)
+  line(['residential', 'unclassified'], 6.5, '#424b58', 1)
+  line(['tertiary', 'secondary'], 9, '#515c6b', 1.6)
+  line(['primary', 'trunk', 'motorway'], 11, '#66717f', 2.2)
+  line(['rail'], 1.6, '#8b6f4a', 1)
+  fill('building', '#2a323d')
+  if (metresPerPixel < 1) { g.strokeStyle = '#3b4552'; g.lineWidth = 1; for (const e of shapes) if (e.kind === 'building') { trace(e); g.stroke() } }
+  if (!labels) return
+  // Street names on their longest visible segment, each once, without overlaps.
+  const best = new Map()
+  for (const e of shapes) {
+    if (!e.name) continue
+    for (const r of e.pts) for (let i = 1; i < r.length; i++) {
+      const [x1, y1] = r[i - 1], [x2, y2] = r[i], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, len = Math.hypot(x2 - x1, y2 - y1)
+      if (mx < 60 || my < 20 || mx > width - 60 || my > height - 20) continue
+      if (len > (best.get(e.name)?.len || 0)) best.set(e.name, { len, mx, my, a: Math.atan2(y2 - y1, x2 - x1) })
+    }
+  }
+  g.font = '600 13px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 4; g.strokeStyle = '#0d1117'; g.fillStyle = '#c9d3dd'
+  const placed = [[width / 2, height / 2, 34]]
+  for (const [name, b] of [...best].sort((p, q) => q[1].len - p[1].len)) {
+    const half = g.measureText(name).width / 2
+    if (b.len < half * 0.9 || placed.some(([x, y, r]) => Math.hypot(x - b.mx, y - b.my) < r + half)) continue
+    placed.push([b.mx, b.my, half])
+    const a = Math.abs(b.a) > Math.PI / 2 ? b.a + Math.PI : b.a
+    g.save(); g.translate(b.mx, b.my); g.rotate(a); g.strokeText(name, 0, 0); g.fillText(name, 0, 0); g.restore()
+  }
+}
+
+const elements = await loadOsm()
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), '3dcity-map-'))
+fs.writeFileSync(path.join(dir, 'osm.js'), `window.OSM=${JSON.stringify(elements)}`)
+fs.writeFileSync(path.join(dir, 'map.html'), '<!doctype html><meta charset="utf-8"><style>body{margin:0}canvas{display:block}</style><canvas></canvas><script src="osm.js"></script>')
+fs.mkdirSync(OUT, { recursive: true })
+const chrome = await launchChrome({ port: 9341 })
+const url = pathToFileURL(path.join(dir, 'map.html')).href
+const open = async (width, height) => {
+  const page = await chrome.tab(width, height)
+  await page.send('Page.navigate', { url })
+  if (!await page.waitFor('!!window.OSM', 30000)) throw new Error('map page did not load')
+  return async (file, view) => {
+    await page.evaluate(`(${draw})(${JSON.stringify({ ...view, width, height })}); new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))))`)
+    await page.shot(path.join(OUT, file), { quality: 80 })
+  }
+}
+await (await open(OVERVIEW.width, OVERVIEW.height))('_overview.webp', frame)
+const small = await open(800, 450)
+for (const s of sights) await small(`${s.slug}-map.webp`, { lat: s.lat, lon: s.lon, metresPerPixel: 0.55, labels: true })
+await chrome.close()
+fs.rmSync(dir, { recursive: true, force: true })
+console.log(`${sights.length} maps and the overview`)
+process.exit(0)

@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import { CITY_I18N_PAGES } from './shared/routes'
 
 const layerCss = fileURLToPath(new URL('./app/assets/css/main.css', import.meta.url))
 
@@ -18,6 +19,8 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
+      // Display name of the city for the sights and live-data pages; derived from the engine URL when empty.
+      cityName: process.env.NUXT_PUBLIC_CITY_NAME || '',
       engineUrl: process.env.NUXT_PUBLIC_ENGINE_URL || 'http://localhost:5173',
       portalUrl: process.env.NUXT_PUBLIC_PORTAL_URL || (process.env.NODE_ENV === 'production' ? 'https://3dcity.live' : 'http://localhost:3030')
     }
@@ -39,9 +42,36 @@ export default defineNuxtConfig({
       scan: true,
       icons: [
         'lucide:arrow-left',
+        'lucide:activity',
+        'lucide:users',
+        'lucide:building-2',
+        'lucide:leaf',
+        'lucide:cloud-rain',
+        'lucide:sun',
+        'lucide:droplets',
+        'lucide:thermometer',
+        'lucide:tram-front',
+        'lucide:ship',
+        'lucide:car',
+        'lucide:compass',
+        'lucide:map-pin',
+        'lucide:zap',
+        'lucide:wind',
+        'lucide:utensils',
+        'lucide:trophy',
+        'lucide:triangle-alert',
+        'lucide:trash-2',
+        'lucide:train-front',
+        'lucide:traffic-cone',
+        'lucide:square-parking',
+        'lucide:plane',
+        'lucide:flower',
+        'lucide:calendar-days',
+        'lucide:bike',
         'lucide:arrow-up-right',
         'lucide:award',
         'lucide:bus',
+        'lucide:chevron-right',
         'lucide:camera',
         'lucide:cloud-sun',
         'lucide:database',
@@ -68,7 +98,10 @@ export default defineNuxtConfig({
   },
   i18n: {
     strategy: 'prefix_except_default',
-    detectBrowserLanguage: false
+    detectBrowserLanguage: false,
+    // Localised URLs of the sights and live-data pages (see shared/routes.ts).
+    customRoutes: 'config',
+    pages: CITY_I18N_PAGES
   },
   // /world redirects to the engine subdomain (preserving query params),
   // so it must not be prerendered to a static page.

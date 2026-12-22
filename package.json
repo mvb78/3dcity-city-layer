@@ -1,6 +1,6 @@
 {
   "name": "@3dcity/city-layer",
-  "version": "1.3.3",
+  "version": "1.4.0",
   "description": "Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for 3DCITY.LIVE city websites",
   "type": "module",
   "license": "MIT",
@@ -12,11 +12,13 @@
     ".": "./nuxt.config.ts",
     "./nuxt.config": "./nuxt.config.ts",
     "./content": "./shared/content.ts",
-    "./types": "./shared/types.ts"
+    "./types": "./shared/types.ts",
+    "./routes": "./shared/routes.ts"
   },
   "files": [
     "app",
     "content",
+    "scripts",
     "server",
     "shared",
     "nuxt.config.ts",

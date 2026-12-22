@@ -1,5 +1,7 @@
 import { queryCollection } from '@nuxt/content/server'
 import type { CityHomeDoc, HighlightItem, SpecialItem } from '../../shared/types'
+import type { SightItem } from '../../shared/city-data'
+import { cityPath } from '../../shared/routes'
 
 const byOrder = (a: { order?: number }, b: { order?: number }) => (a.order ?? 10) - (b.order ?? 10)
 
@@ -19,6 +21,13 @@ export default defineEventHandler(async (event) => {
   const specials: SpecialItem[] = (await query(event, 'specials').all())
     .filter((item: SpecialItem) => item.visible !== false && item.kind !== 'xmas').sort(byOrder)
 
+  const sights: SightItem[] = (await query(event, 'sights').all())
+    .filter((item: SightItem) => item.page).sort(byOrder)
+  const liveCount = Number(await query(event, 'liveData').count())
+  const prefix = lang === defaultLocale ? '' : `/${lang}`
+  const sightsIndex = `${base}${prefix}${cityPath('sights', lang, defaultLocale)}`
+  const liveIndex = `${base}${prefix}${cityPath('liveData', lang, defaultLocale)}`
+
   const lines = [
     `# ${home?.hero.heading || '3DCITY.LIVE'}`,
     '',
@@ -35,6 +44,23 @@ export default defineEventHandler(async (event) => {
     '',
     ...highlights.map(item => `- **${item.title[lang]}**: ${item.description[lang]}`),
     '',
+    ...(sights.length > 0
+      ? [
+          '## Sights',
+          '',
+          `- [All sights](${sightsIndex}): directory by category with a link into the 3D world for every place`,
+          ...sights.map(item => `- [${item.name[lang] || item.name.de}](${sightsIndex}/${item.slug}): ${item.kind[lang] || item.kind.de}`),
+          ''
+        ]
+      : []),
+    ...(liveCount > 0
+      ? [
+          '## Live data',
+          '',
+          `- [The city in real time](${liveIndex}): every live data feed of the 3D world with source, licence and update interval`,
+          ''
+        ]
+      : []),
     '## Languages',
     '',
     ...locales.map(locale => `- [${locale}](${base}${locale === defaultLocale ? '/' : `/${locale}`})`),

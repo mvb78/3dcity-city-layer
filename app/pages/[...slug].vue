@@ -63,7 +63,7 @@ useSeoMeta({
 
 <template>
   <div class="flex flex-1 flex-col">
-    <CityLanguageSwitcher />
+    <CityChrome />
 
     <main
       v-if="page"
