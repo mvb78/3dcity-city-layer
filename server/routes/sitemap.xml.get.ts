@@ -1,6 +1,9 @@
 import { queryCollection } from '@nuxt/content/server'
 import { cityPath } from '../../shared/routes'
 
+// Date this server started, i.e. the last deploy; every page ships with it as `lastmod`.
+const LASTMOD = new Date().toISOString().slice(0, 10)
+
 export default defineEventHandler(async (event) => {
   const { base, defaultLocale, locales } = siteConfig(event)
 
@@ -53,6 +56,7 @@ export default defineEventHandler(async (event) => {
     return [...available].map(([locale, path]) => [
       '  <url>',
       `    <loc>${href(path, locale)}</loc>`,
+      `    <lastmod>${LASTMOD}</lastmod>`,
       ...alternates,
       '  </url>'
     ].join('\n'))
