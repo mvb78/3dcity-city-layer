@@ -9,8 +9,12 @@ export type SightListItem = Omit<SightItem, 'texts'>
 
 const LIST_FIELDS = ['slug', 'name', 'order', 'featured', 'page', 'category', 'kind', 'lat', 'lon', 'image', 'thumb', 'pin'] as const
 
+/** Name of the city in the current language (`cityNames`), else its display name (`cityName`). */
 export function useCityName(): string {
   const config = useRuntimeConfig()
+  const { locale } = useI18n()
+  const own = (config.public.cityNames as Record<string, string> | undefined)?.[locale.value]
+  if (own) return own
   const set = String(config.public.cityName || '')
   if (set) return set
   const host = String(config.public.engineUrl || '').match(/\/\/(?:world\.)?([a-z-]+)\./)?.[1] || ''

@@ -6,6 +6,8 @@ export interface SightText {
   url: string
   rev?: number
   translated?: boolean
+  /** Language of the article a translation was made from; German when missing. */
+  from?: string
 }
 
 export interface SightItem {
@@ -27,6 +29,7 @@ export interface SightItem {
   pin?: { x: number, y: number }
   note?: string
   texts: Record<string, SightText>
+  updated?: string
 }
 
 export interface LiveSource {
@@ -47,6 +50,7 @@ export interface LiveFeature {
   description: Localized
   interval: Localized
   sources: LiveSource[]
+  updated?: string
 }
 
 export const SIGHT_CATEGORIES = [
@@ -94,4 +98,5 @@ export interface TourItem {
   route: number[][]
   routeAll: number[][]
   stops: TourStop[]
+  updated?: string
 }

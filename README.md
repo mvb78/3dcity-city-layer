@@ -24,7 +24,7 @@ Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](h
 ```json
 {
   "dependencies": {
-    "@3dcity/city-layer": "github:mvb78/3dcity-city-layer#v1.3.1"
+    "@3dcity/city-layer": "github:mvb78/3dcity-city-layer#v1.7.0"
   }
 }
 ```
@@ -61,7 +61,7 @@ All city pages share the design language of the portal (3dcity.live): light by d
 
 - Tokens are CSS variables in `app/assets/css/main.css` (`--city-bg`, `--city-surface`, `--city-line`, `--city-ink`, `--city-muted`, `--city-accent`, `--city-cta`, `--sky-*`), exposed to Tailwind as `bg-city-surface`, `text-city-ink`, `border-city-line`, `shadow-city`, `text-sky-ink` and so on. Use these in new components, never hex colours; the `html.dark` block redefines them for the dark theme.
 - Text colours meet WCAG AA in both themes (`--city-accent` is a dark orange on light and amber on dark; the bright `--city-cta` is only used as button background with `--city-cta-ink` text).
-- `render-maps.mjs` draws the maps in a light palette to match. City repositories re-run `npm run sights:maps` (and `tours:maps`) once after updating the layer to get light maps.
+- `render-maps.mjs` draws the maps in a light palette to match. Close-up maps always show buildings; sections wider than 1.2 m per pixel leave them out. City repositories re-run `npm run sights:maps` (and `tours:maps`) once after updating the layer to get light maps.
 
 ## Live data and sights
 
@@ -74,9 +74,9 @@ node node_modules/@3dcity/city-layer/scripts/render-maps.mjs      # OpenStreetMa
 node node_modules/@3dcity/city-layer/scripts/capture-sights.mjs --world=https://world.<city>.3dcity.live   # pictures from the 3D world
 ```
 
-Hand-made parts live in `sights.config.json` of the city repository, by sight slug: `texts` (translation of the German Wikipedia text where the other language has no article), `rev` (revision of the translated German text), `names`, `category`, `kind` (label per language, if the engine's is wrong), `page` (`false` = directory only), `image` (`false` = no picture), `view` (camera `{e, n, up, yaw, pitch}` for the picture). A page exists only for sights with a Wikipedia text. Texts are shown with attribution and licence (CC BY-SA 4.0); a language without text falls back to German, marked and `noindex`.
+Hand-made parts live in `sights.config.json` of the city repository, by sight slug: `wiki` (Wikipedia article per language, e.g. `{ "nl": "Jacobikerk (Utrecht)" }`, where the world has no article or the wrong one; the sync reads these introductions from Wikipedia itself and stops if a title does not exist exactly like that), `texts` (translation where the other language has no article), `from` (language of the translated article, German when missing), `rev` (revision of the translated text; the sync warns when the article has changed), `names`, `category`, `kind` (label per language, if the engine's is wrong), `page` (`false` = directory only), `image` (`false` = no picture), `view` (camera `{e, n, up, yaw, pitch}` for the picture). A page exists only for sights with a Wikipedia text. Texts are shown with attribution and licence (CC BY-SA 4.0); a language without text falls back to German (or the first language there is), marked and `noindex`.
 
-Set `runtimeConfig.public.cityName` (or `NUXT_PUBLIC_CITY_NAME`) to the display name of the city. Localised URLs are defined in `shared/routes.ts`. Pictures are taken in the world with `?gfx=max`; maps are built from OpenStreetMap data (ODbL) with attribution on every page. Live-data licences are researched per source (`scripts/live-catalogue.mjs`); where a source states no open licence, the page says so.
+Set `runtimeConfig.public.cityName` (or `NUXT_PUBLIC_CITY_NAME`) to the display name of the city. Where the name differs by language, keep it in `city.names.json` of the city repository (`{ "fr": "Aix-la-Chapelle", "nl": "Aken" }`) and import it as `runtimeConfig.public.cityNames`; the pages and the sync script both use it. Localised URLs are defined in `shared/routes.ts`. Pictures are taken in the world with `?gfx=max`; maps are built from OpenStreetMap data (ODbL) with attribution on every page. Live-data licences are researched per source (`scripts/live-catalogue.mjs`); where a source states no open licence, the page says so.
 
 ## Tours
 
@@ -93,7 +93,7 @@ node node_modules/@3dcity/city-layer/scripts/sync-world.mjs --world=…    # aga
 
 Each city only has to provide two things:
 
-1. `i18n.baseUrl` in its `nuxt.config.ts` (see above): the public origin used for canonical, `hreflang`, Open Graph, sitemap and `llms.txt` URLs. The sitemap also lists the live-data and sight pages (with `hreflang`) and gives every URL a `lastmod` (date of the last deploy or build); `llms.txt` lists all sights, the tours and the live-data page. Tour pages carry `TouristTrip` (with the stops as `itinerary`) and `BreadcrumbList` JSON-LD. Sight pages carry `TouristAttraction` and `BreadcrumbList` JSON-LD, the directory an `ItemList`, the live-data page an `ItemList` of `Dataset`. Override with `NUXT_PUBLIC_I18N_BASE_URL`.
+1. `i18n.baseUrl` in its `nuxt.config.ts` (see above): the public origin used for canonical, `hreflang`, Open Graph, sitemap and `llms.txt` URLs. The sitemap also lists the live-data and sight pages (with `hreflang`) and gives every URL a `lastmod`, the day its content last changed: `updated: "YYYY-MM-DD"` in the front matter of home, content and legal pages (change it with the text), and `updated` in the generated sights, tours and live data, which `sync-world.mjs` sets only when an entry really changed. Without `updated` there is no `lastmod`; `llms.txt` lists all sights, the tours and the live-data page. Tour pages carry `TouristTrip` (with the stops as `itinerary`) and `BreadcrumbList` JSON-LD. Sight pages carry `TouristAttraction` and `BreadcrumbList` JSON-LD (no claim about admission: we have no source for it), the directory an `ItemList`, the live-data page an `ItemList` of `Dataset`. The language switcher consists of real links to the same page in the other languages. Override with `NUXT_PUBLIC_I18N_BASE_URL`.
 2. `public/images/og.jpg` (1200×630): the preview image for shared links.
 
 `/images/**` and `/icons/**` are cached for one day. Titles and descriptions come from the city's content files. `/llms.txt` describes the city website and points to the `llms.txt` of the 3D world (`NUXT_PUBLIC_ENGINE_URL`), which lists all places. City repositories that use `nuxt generate` should add `/robots.txt`, `/sitemap.xml` and `/llms.txt` to their `nitro.prerender.routes`.

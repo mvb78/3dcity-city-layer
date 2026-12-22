@@ -53,7 +53,6 @@ useJsonLd(() => {
         'description': description.value,
         'url': pageUrl.value,
         'inLanguage': locale.value,
-        'touristType': text(item.sub),
         'isAccessibleForFree': true,
         'image': imageUrl.value,
         'provider': { '@type': 'Organization', 'name': '3DCITY.LIVE' },

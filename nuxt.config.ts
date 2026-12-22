@@ -21,6 +21,8 @@ export default defineNuxtConfig({
     public: {
       // Display name of the city for the sights and live-data pages; derived from the engine URL when empty.
       cityName: process.env.NUXT_PUBLIC_CITY_NAME || '',
+      // Name in other languages where it differs, e.g. { fr: 'Aix-la-Chapelle', nl: 'Aken' }.
+      cityNames: {} as Record<string, string>,
       engineUrl: process.env.NUXT_PUBLIC_ENGINE_URL || 'http://localhost:5173',
       portalUrl: process.env.NUXT_PUBLIC_PORTAL_URL || (process.env.NODE_ENV === 'production' ? 'https://3dcity.live' : 'http://localhost:3030')
     }

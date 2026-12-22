@@ -1,6 +1,7 @@
 ---
 title: Impressum
 description: De Duitse tekst hieronder is juridisch bindend.
+updated: "2026-12-22"
 ---
 
 > De Duitse tekst hieronder is juridisch bindend.

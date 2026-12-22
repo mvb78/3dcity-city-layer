@@ -17,14 +17,16 @@ const L: Record<string, Dict> = {
     sightsIntro: 'Zu jedem Ort gibt es eine Seite mit Text, Bild, Karte und dem Link direkt an die Stelle in der 3D-Welt. Weitere Orte, wie Gedenktafeln, Brunnen und Kunstwerke, stehen im Verzeichnis darunter.',
     sightsMeta: '{n} Sehenswürdigkeiten in {city} mit Beschreibung, Bild, Karte und direktem Link in die 3D-Welt, dazu ein Verzeichnis weiterer Orte.',
     directory: 'Verzeichnis', directoryIntro: 'Alle Orte der 3D-Welt nach Kategorie. Mit Seite, wenn es einen Text gibt, sonst mit Link in die Welt.',
-    allPlaces: 'Alle Orte', places: '{n} Orte',
+    allPlaces: 'Alle Orte', places: '{n} Orte', places_one: '{n} Ort',
     visit: 'In der 3D-Welt besuchen', visitShort: 'In der Welt',
     onMap: 'Lage', mapAlt: 'Karte der Umgebung von {name}',
     overviewAlt: 'Übersichtskarte der Altstadt von {city} mit den Sehenswürdigkeiten',
     nearby: 'In der Nähe', allSights: 'Alle Sehenswürdigkeiten',
     textFrom: 'Text', wikipedia: 'Wikipedia', authors: 'Autor:innen', version: 'Version',
-    translatedNote: 'Übersetzung des deutschen Wikipedia-Texts, weil es in dieser Sprache keinen Artikel gibt.',
-    germanNote: 'Dieser Text ist nur auf Deutsch verfügbar.',
+    translatedNote: 'Übersetzung des {language} Wikipedia-Texts, weil es in dieser Sprache keinen Artikel gibt.',
+    otherLanguageNote: 'Dieser Text ist nur auf {language} verfügbar.',
+    from_de: 'deutschen', from_en: 'englischen', from_nl: 'niederländischen',
+    in_de: 'Deutsch', in_en: 'Englisch', in_nl: 'Niederländisch',
     inscription: 'Inschrift (OpenStreetMap)', readMore: 'Weiterlesen bei Wikipedia',
     mapCredit: 'Karte', osm: 'OpenStreetMap-Mitwirkende', odbl: 'ODbL',
     imageCaption: 'Blick auf {name} in der 3D-Welt von {city}',
@@ -34,6 +36,7 @@ const L: Record<string, Dict> = {
     toursTitle: 'Stempel-Touren', toursKicker: 'Touren in {city}',
     toursIntro: 'Geführte Spaziergänge durch {city}: Stopp für Stopp zu Fuß in der 3D-Welt, mit Text, einer Frage zum genauen Hinsehen und einem Stempel pro Ort. Am Ende wartet eine Urkunde zum Teilen.',
     toursMeta: '{n} Stempel-Touren durch {city} in der 3D-Welt: Stopps, Strecke, Dauer und Karte, mit Direktlink zum Start der Tour.',
+    toursMeta_one: '{n} Stempel-Tour durch {city} in der 3D-Welt: Stopps, Strecke, Dauer und Karte, mit Direktlink zum Start der Tour.',
     tourMeta: '{title} in {city}: Stempel-Tour mit {n} Stopps, ca. {km} km und {min} Minuten zu Fuß in der 3D-Welt. {sub}.',
     tourStops: '{n} Stopps', tourMinutes: 'ca. {n} Min.', tourKm: '{n} km',
     tourStart: 'Tour in der 3D-Welt starten', tourDetails: 'Zur Tour',
@@ -64,14 +67,16 @@ const L: Record<string, Dict> = {
     sightsIntro: 'Each place has a page with text, picture, map and a link straight to the spot in the 3D world. More places, such as plaques, fountains and artworks, are in the directory below.',
     sightsMeta: '{n} sights in {city} with description, picture, map and a direct link into the 3D world, plus a directory of more places.',
     directory: 'Directory', directoryIntro: 'All places in the 3D world by category. With a page where there is a text, otherwise with a link into the world.',
-    allPlaces: 'All places', places: '{n} places',
+    allPlaces: 'All places', places: '{n} places', places_one: '{n} place',
     visit: 'Visit in the 3D world', visitShort: 'In the world',
     onMap: 'Location', mapAlt: 'Map of the surroundings of {name}',
     overviewAlt: 'Overview map of the old town of {city} with the sights',
     nearby: 'Nearby', allSights: 'All sights',
     textFrom: 'Text', wikipedia: 'Wikipedia', authors: 'authors', version: 'version',
-    translatedNote: 'Translation of the German Wikipedia text, because there is no article in this language.',
-    germanNote: 'This text is only available in German.',
+    translatedNote: 'Translation of the {language} Wikipedia text, because there is no article in this language.',
+    otherLanguageNote: 'This text is only available in {language}.',
+    from_de: 'German', from_en: 'English', from_nl: 'Dutch',
+    in_de: 'German', in_en: 'English', in_nl: 'Dutch',
     inscription: 'Inscription (OpenStreetMap)', readMore: 'Read more on Wikipedia',
     mapCredit: 'Map', osm: 'OpenStreetMap contributors', odbl: 'ODbL',
     imageCaption: 'View of {name} in the 3D world of {city}',
@@ -81,6 +86,7 @@ const L: Record<string, Dict> = {
     toursTitle: 'Stamp tours', toursKicker: 'Tours in {city}',
     toursIntro: 'Guided walks through {city}: stop by stop on foot in the 3D world, with a text, a question that makes you look closely and a stamp for every place. A certificate to share waits at the end.',
     toursMeta: '{n} stamp tours through {city} in the 3D world: stops, route, duration and map, with a direct link to start the tour.',
+    toursMeta_one: '{n} stamp tour through {city} in the 3D world: stops, route, duration and map, with a direct link to start the tour.',
     tourMeta: '{title} in {city}: stamp tour with {n} stops, about {km} km and {min} minutes on foot in the 3D world. {sub}.',
     tourStops: '{n} stops', tourMinutes: 'about {n} min', tourKm: '{n} km',
     tourStart: 'Start the tour in the 3D world', tourDetails: 'View the tour',
@@ -111,14 +117,16 @@ const L: Record<string, Dict> = {
     sightsIntro: 'Chaque lieu a sa page avec texte, image, carte et un lien direct vers l’endroit dans le monde 3D. D’autres lieux, comme plaques, fontaines et œuvres d’art, figurent dans l’annuaire ci-dessous.',
     sightsMeta: '{n} curiosités de {city} avec description, image, carte et lien direct vers le monde 3D, plus un annuaire d’autres lieux.',
     directory: 'Annuaire', directoryIntro: 'Tous les lieux du monde 3D par catégorie. Avec une page quand il y a un texte, sinon avec un lien vers le monde.',
-    allPlaces: 'Tous les lieux', places: '{n} lieux',
+    allPlaces: 'Tous les lieux', places: '{n} lieux', places_one: '{n} lieu',
     visit: 'Visiter dans le monde 3D', visitShort: 'Dans le monde',
     onMap: 'Situation', mapAlt: 'Carte des environs : {name}',
     overviewAlt: 'Carte du centre historique de {city} avec les curiosités',
     nearby: 'À proximité', allSights: 'Toutes les curiosités',
     textFrom: 'Texte', wikipedia: 'Wikipédia', authors: 'auteurs', version: 'version',
-    translatedNote: 'Traduction du texte allemand de Wikipédia, faute d’article dans cette langue.',
-    germanNote: 'Ce texte n’est disponible qu’en allemand.',
+    translatedNote: 'Traduction du texte {language} de Wikipédia, faute d’article dans cette langue.',
+    otherLanguageNote: 'Ce texte n’est disponible qu’en {language}.',
+    from_de: 'allemand', from_en: 'anglais', from_nl: 'néerlandais',
+    in_de: 'allemand', in_en: 'anglais', in_nl: 'néerlandais',
     inscription: 'Inscription (OpenStreetMap)', readMore: 'Lire la suite sur Wikipédia',
     mapCredit: 'Carte', osm: 'contributeurs d’OpenStreetMap', odbl: 'ODbL',
     imageCaption: '{name} dans le monde 3D de {city}',
@@ -128,6 +136,7 @@ const L: Record<string, Dict> = {
     toursTitle: 'Visites à tampons', toursKicker: 'Visites à {city}',
     toursIntro: 'Promenades guidées à travers {city} : étape après étape à pied dans le monde 3D, avec un texte, une question pour bien observer et un tampon par lieu. Un diplôme à partager vous attend à la fin.',
     toursMeta: '{n} visites à tampons à {city} dans le monde 3D : étapes, parcours, durée et carte, avec un lien direct pour démarrer la visite.',
+    toursMeta_one: '{n} visite à tampons à {city} dans le monde 3D : étapes, parcours, durée et carte, avec un lien direct pour démarrer la visite.',
     tourMeta: '{title} à {city} : visite à tampons en {n} étapes, environ {km} km et {min} minutes à pied dans le monde 3D. {sub}.',
     tourStops: '{n} étapes', tourMinutes: 'env. {n} min', tourKm: '{n} km',
     tourStart: 'Commencer la visite dans le monde 3D', tourDetails: 'Voir la visite',
@@ -158,14 +167,16 @@ const L: Record<string, Dict> = {
     sightsIntro: 'Elke plek heeft een pagina met tekst, beeld, kaart en een link recht naar die plek in de 3D-wereld. Meer plekken, zoals plaquettes, fonteinen en kunstwerken, staan in het overzicht hieronder.',
     sightsMeta: '{n} bezienswaardigheden in {city} met beschrijving, beeld, kaart en directe link naar de 3D-wereld, plus een overzicht van meer plekken.',
     directory: 'Overzicht', directoryIntro: 'Alle plekken in de 3D-wereld per categorie. Met een pagina als er een tekst is, anders met een link naar de wereld.',
-    allPlaces: 'Alle plekken', places: '{n} plekken',
+    allPlaces: 'Alle plekken', places: '{n} plekken', places_one: '{n} plek',
     visit: 'Bezoek in de 3D-wereld', visitShort: 'In de wereld',
     onMap: 'Ligging', mapAlt: 'Kaart van de omgeving van {name}',
     overviewAlt: 'Overzichtskaart van de binnenstad van {city} met de bezienswaardigheden',
     nearby: 'In de buurt', allSights: 'Alle bezienswaardigheden',
     textFrom: 'Tekst', wikipedia: 'Wikipedia', authors: 'auteurs', version: 'versie',
-    translatedNote: 'Vertaling van de Duitse Wikipedia-tekst, omdat er in deze taal geen artikel is.',
-    germanNote: 'Deze tekst is alleen in het Duits beschikbaar.',
+    translatedNote: 'Vertaling van de {language} Wikipedia-tekst, omdat er in deze taal geen artikel is.',
+    otherLanguageNote: 'Deze tekst is alleen in het {language} beschikbaar.',
+    from_de: 'Duitse', from_en: 'Engelse', from_nl: 'Nederlandse',
+    in_de: 'Duits', in_en: 'Engels', in_nl: 'Nederlands',
     inscription: 'Opschrift (OpenStreetMap)', readMore: 'Verder lezen op Wikipedia',
     mapCredit: 'Kaart', osm: 'OpenStreetMap-bijdragers', odbl: 'ODbL',
     imageCaption: '{name} in de 3D-wereld van {city}',
@@ -175,6 +186,7 @@ const L: Record<string, Dict> = {
     toursTitle: 'Stempelrondes', toursKicker: 'Rondes in {city}',
     toursIntro: 'Begeleide wandelingen door {city}: stop voor stop te voet in de 3D-wereld, met een tekst, een vraag om goed te kijken en een stempel per plek. Aan het eind wacht een oorkonde om te delen.',
     toursMeta: '{n} stempelrondes door {city} in de 3D-wereld: stops, route, duur en kaart, met een directe link om de ronde te starten.',
+    toursMeta_one: '{n} stempelronde door {city} in de 3D-wereld: stops, route, duur en kaart, met een directe link om de ronde te starten.',
     tourMeta: '{title} in {city}: stempelronde met {n} stops, ongeveer {km} km en {min} minuten lopen in de 3D-wereld. {sub}.',
     tourStops: '{n} stops', tourMinutes: 'ca. {n} min.', tourKm: '{n} km',
     tourStart: 'Start de ronde in de 3D-wereld', tourDetails: 'Naar de ronde',
@@ -192,8 +204,15 @@ const L: Record<string, Dict> = {
   }
 }
 
-/** Interface string in the given language (German as fallback), with {placeholders} filled in. */
+/**
+ * Interface string in the given language (German as fallback), with {placeholders} filled in.
+ * `<key>_one` is used when `n` is 1; French "de" is elided before a vowel ("d’Utrecht").
+ */
 export function cityLabel(locale: string, key: string, vars: Record<string, string | number> = {}): string {
-  const raw = L[locale]?.[key] ?? L.de![key] ?? key
-  return raw.replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ''))
+  const find = (name: string) => L[locale]?.[name] ?? L.de![name]
+  const raw = (vars.n === 1 ? find(`${key}_one`) : undefined) ?? find(key) ?? key
+  const text = locale === 'fr'
+    ? raw.replace(/\bde \{(\w+)\}/g, (all, name) => /^[aeiouyàâéèêëîïôœùû]/i.test(String(vars[name] ?? '')) ? `d’{${name}}` : all)
+    : raw
+  return text.replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ''))
 }
