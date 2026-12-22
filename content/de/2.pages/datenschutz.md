@@ -1,6 +1,7 @@
 ---
 title: Datenschutz
 description: Datenschutzerklärung gemäß DSGVO
+updated: "2026-12-22"
 ---
 
 ## 1. Verantwortliche Stelle

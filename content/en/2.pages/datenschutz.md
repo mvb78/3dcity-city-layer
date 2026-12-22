@@ -1,6 +1,7 @@
 ---
 title: Privacy Policy
 description: Privacy policy pursuant to the GDPR — the German version is authoritative
+updated: "2026-12-22"
 ---
 
 ## 1. Controller

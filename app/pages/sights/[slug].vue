@@ -28,11 +28,12 @@ const all = await useSightList()
 
 const name = (item: { name: Record<string, string> }) => item.name[locale.value] || item.name.de || ''
 const own = computed(() => sight.value!.texts[locale.value])
-// A language without its own text shows the German one, marked as such and kept out of the index.
-const shown = computed(() => own.value || sight.value!.texts.de)
-const isGerman = computed(() => !own.value && locale.value !== 'de')
+// A language without its own text shows the German one (or the first there is), marked as such and kept out of the index.
+const fallbackLang = computed(() => sight.value!.texts.de ? 'de' : Object.keys(sight.value!.texts)[0] || 'de')
+const shown = computed(() => own.value || sight.value!.texts[fallbackLang.value])
+const isForeign = computed(() => !own.value)
 const paragraphs = computed(() => (shown.value?.text || '').split('\n').filter(Boolean))
-const textLang = computed(() => isGerman.value ? 'de' : locale.value)
+const textLang = computed(() => isForeign.value ? fallbackLang.value : locale.value)
 
 const wikiOrigin = computed(() => shown.value ? new URL(shown.value.url).origin : '')
 const historyUrl = computed(() => shown.value ? `${shown.value.url}${shown.value.url.includes('?') ? '&' : '?'}action=history` : '')
@@ -71,7 +72,7 @@ useSeoMeta({
   ogImageWidth: () => sight.value!.image ? 1280 : 1200,
   ogImageHeight: () => sight.value!.image ? 720 : 630,
   ogImageAlt: () => label('imageCaption', { name: name(sight.value!), city }),
-  robots: () => isGerman.value ? 'noindex, follow' : 'index, follow'
+  robots: () => isForeign.value ? 'noindex, follow' : 'index, follow'
 })
 
 useJsonLd(() => {
@@ -85,8 +86,6 @@ useJsonLd(() => {
         'description': description.value,
         'url': pageUrl.value,
         'inLanguage': textLang.value,
-        'touristType': item.kind[locale.value] || item.kind.de,
-        'isAccessibleForFree': true,
         'geo': { '@type': 'GeoCoordinates', 'latitude': item.lat, 'longitude': item.lon },
         ...(item.image ? { image: imageUrl.value } : {}),
         'sameAs': [
@@ -178,16 +177,16 @@ useJsonLd(() => {
           </div>
 
           <p
-            v-if="isGerman"
+            v-if="isForeign"
             class="rounded-lg border border-city-line px-3 py-2 text-sm text-city-muted"
           >
-            {{ label('germanNote') }}
+            {{ label('otherLanguageNote', { language: label(`in_${fallbackLang}`) }) }}
           </p>
           <p
             v-else-if="shown?.translated"
             class="rounded-lg border border-city-line px-3 py-2 text-sm text-city-muted"
           >
-            {{ label('translatedNote') }}
+            {{ label('translatedNote', { language: label(`from_${shown.from || 'de'}`) }) }}
           </p>
 
           <p

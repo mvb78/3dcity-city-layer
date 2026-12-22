@@ -10,16 +10,22 @@
  *
  * These folders are generated: do not edit them, run this again. What is made by hand lives in
  * `sights.config.json` of the city repository, by sight slug:
- *   { "texts": { "en": "…" }, "names": { "en": "…" }, "category": "…", "kind": { "de": "…" }, "page": false, "image": false, "view": {…} }
- * `texts` are translations of the German Wikipedia text, used only where Wikipedia has no article
- * in that language; `rev` is the German revision they were made from. For the tours it is
+ *   { "wiki": { "nl": "…" }, "texts": { "en": "…" }, "from": "nl", "names": { "en": "…" }, "category": "…", "kind": { "de": "…" }, "page": false, "image": false, "view": {…} }
+ * `wiki` names the Wikipedia articles by language where the world has none or the wrong one; they
+ * replace the world's texts of that place. `texts` are translations, used only where Wikipedia has
+ * no article in that language; `from` is the language they were made from (German when missing) and
+ * `rev` the revision of that article. `city.names.json` holds the name of the city by language where
+ * it differs ({ "fr": "Aix-la-Chapelle" }). Every entry gets `updated`, the day its content last
+ * changed (position on the maps aside): the sitemap shows it. For the tours it is
  * `tours.config.json`, by tour id: { "query": "hour=21.5", "slug": "…", "views": { "2": {…} } }.
  */
 import { overviewFrame, overviewPin, utmToLatLon } from './geo.mjs'
+import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { liveFeatures } from './live-catalogue.mjs'
 import { tourPages } from './tours.mjs'
+import { fetchArticles } from './wikipedia.mjs'
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split(/=(.*)/s)))
 const WORLD = String(args.world || '').replace(/\/+$/, '')
@@ -86,8 +92,24 @@ function categoryOf(kind, name) {
   return 'landmarks'
 }
 
+const TODAY = new Date().toISOString().slice(0, 10)
+// Fields that move when another place joins the map: no change of the entry itself.
+const LAYOUT = new Set(['updated', 'order', 'pin', 'pinAll', 'frameAll', 'routeAll'])
+const contentOf = item => JSON.stringify(item, (key, value) => LAYOUT.has(key) ? undefined : value)
+
+/** Day the content of an entry last changed: kept from the file on disk (else its last commit) while nothing changed. */
+function updatedOf(file, item) {
+  if (!fs.existsSync(file)) return TODAY
+  const old = JSON.parse(fs.readFileSync(file, 'utf8'))
+  if (contentOf(old) !== contentOf(item)) return TODAY
+  if (old.updated) return old.updated
+  try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', file], { encoding: 'utf8' }).trim() || TODAY }
+  catch { return TODAY }
+}
+
 function writeAll(dir, items) {
   fs.mkdirSync(dir, { recursive: true })
+  items = items.map(i => ({ ...i, updated: updatedOf(path.join(dir, `${i.slug}.json`), i) }))
   for (const f of fs.readdirSync(dir)) if (f.endsWith('.json')) fs.rmSync(path.join(dir, f))
   for (const i of items) fs.writeFileSync(path.join(dir, `${i.slug}.json`), JSON.stringify(i, null, 2) + '\n')
 }
@@ -102,11 +124,13 @@ const live = liveFeatures(profile, {
   trains: !!rail?.trains?.trips?.length,
   waste: !!waste?.streets?.length,
   events: !!events?.events?.length
-})
+}, fs.existsSync('city.names.json') ? JSON.parse(fs.readFileSync('city.names.json', 'utf8')) : {})
 writeAll('content/8.live-data', live)
 
 const configFile = 'sights.config.json'
 const config = fs.existsSync(configFile) ? JSON.parse(fs.readFileSync(configFile, 'utf8')) : {}
+const wanted = Object.values(config).flatMap(c => Object.entries(c.wiki || {}))
+const wiki = await fetchArticles(wanted)
 const items = new Map()
 for (const s of sights.items) {
   const slug = slugify(s.name || s.title)
@@ -114,19 +138,24 @@ for (const s of sights.items) {
   const c = config[slug] || {}
   const texts = {}
   const names = {}
-  const articles = { de: s, ...s.i18n }
+  const articles = c.wiki
+    ? Object.fromEntries(Object.entries(c.wiki).map(([lang, title]) => [lang, wiki.get(`${lang}:${title}`)]))
+    : { de: s, ...s.i18n }
+  const from = c.from || 'de'
+  const source = articles[from]
   for (const lang of LANGS) {
     const a = articles[lang]
     // "Theater Aachen (Aachen)" -> "Theater Aachen"
     names[lang] = c.names?.[lang] || (lang !== 'de' && a?.title ? a.title.replace(/ \([^)]*\)$/, '') : s.name)
     if (a?.text && a.url) texts[lang] = { text: a.text.trim(), title: a.title, url: a.url, ...(a.rev ? { rev: a.rev } : {}) }
-    else if (c.texts?.[lang] && s.text) {
-      texts[lang] = { text: c.texts[lang], title: s.title, url: s.url, ...(s.rev ? { rev: s.rev } : {}), translated: true }
+    else if (c.texts?.[lang] && source?.text) {
+      texts[lang] = { text: c.texts[lang], title: source.title, url: source.url, ...(source.rev ? { rev: source.rev } : {}), translated: true, ...(from !== 'de' ? { from } : {}) }
     }
   }
-  if (c.texts && c.rev && s.rev && c.rev !== s.rev) console.warn(`${slug}: German article changed (${c.rev} -> ${s.rev}), check the translations`)
+  if (c.texts && c.rev && source?.rev && c.rev !== source.rev) console.warn(`${slug}: ${from} article changed (${c.rev} -> ${source.rev}), check the translations`)
   const [lat, lon] = utmToLatLon(s.e, s.n, profile.utmZone || 32)
   const note = String(s.note || '').replace(/^inscription:\s*/i, '').replace(/\s+/g, ' ').trim()
+  const qid = c.wiki ? source?.qid || Object.values(articles)[0]?.qid : s.qid
   const page = c.page ?? Object.keys(texts).length > 0
   const image = `/images/sights/${slug}.webp`
   items.set(slug, {
@@ -134,13 +163,15 @@ for (const s of sights.items) {
     category: c.category || categoryOf(s.kind, s.name),
     kind: Object.fromEntries(LANGS.map(l => [l, c.kind?.[l] || kindIn(s.kind, l)])),
     lat, lon, e: s.e, n: s.n,
-    ...(s.qid ? { wikidata: s.qid } : {}),
+    ...(qid ? { wikidata: qid } : {}),
     ...(page && c.image !== false && fs.existsSync(`public${image}`) ? { image, thumb: `/images/sights/${slug}-s.webp` } : {}),
     ...(page && fs.existsSync(`public/images/sights/${slug}-map.webp`) ? { map: `/images/sights/${slug}-map.webp` } : {}),
     ...(note && !/^https?:/.test(note) ? { note: note.length > 220 ? note.slice(0, 217).replace(/\s+\S*$/, '') + ' …' : note } : {}),
     texts: page ? texts : {}
   })
 }
+const lostConfig = Object.keys(config).filter(slug => !items.has(slug))
+if (lostConfig.length) console.warn(`in sights.config.json, but not in the world: ${lostConfig.join(', ')}`)
 const pages = [...items.values()].filter(i => i.page)
 // Position on the overview map (same section as render-maps.mjs), in percent.
 if (pages.length) {

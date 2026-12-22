@@ -28,6 +28,17 @@ const tours = fs.existsSync('content/9.tours')
 // `--tours` needs the tour sections only, a much smaller box than the one around all sights (Overpass times out on big ones).
 const frames = process.argv.includes('--tours') && tours.length ? tours.flatMap(t => [t.frame, t.frameAll]) : [frame, ...tours.flatMap(t => [t.frame, t.frameAll])]
 
+const SMALL = { width: 800, height: 450, metresPerPixel: 0.55 }
+/** Above this many metres per pixel a map shows no buildings, footpaths and service roads. */
+const COARSE = 1.2
+
+/** "south,west,north,east" of a map section with a margin in metres. */
+function boxOf({ lat, lon, metresPerPixel }, { width, height }, margin) {
+  const p = projection(lat, lon)
+  const [w, h] = [width, height].map(v => v / 2 * metresPerPixel + margin)
+  return [p.lat(h), p.lon(-w), p.lat(-h), p.lon(w)].map(v => v.toFixed(5)).join(',')
+}
+
 async function loadOsm() {
   // One request for all maps: the box around every section.
   const box = frames.map((f) => {
@@ -36,14 +47,22 @@ async function loadOsm() {
     return [p.lat(h), p.lon(-w), p.lat(-h), p.lon(w)]
   })
   const bbox = [Math.min(...box.map(b => b[0])), Math.min(...box.map(b => b[1])), Math.max(...box.map(b => b[2])), Math.max(...box.map(b => b[3]))].map(v => v.toFixed(5)).join(',')
-  // A section of more than 1.2 m per pixel (a long tour) leaves out buildings, footpaths and service roads: the query stays small enough for Overpass.
-  const coarse = Math.max(...frames.map(f => f.metresPerPixel)) > 1.2
-  const key = `${bbox}${coarse ? ' coarse' : ''}`
+  // With a wide section (a long tour, sights far apart) the details are asked for around the close-up
+  // maps only: the query stays small enough for Overpass, and those maps still show their buildings.
+  const coarse = Math.max(...frames.map(f => f.metresPerPixel)) > COARSE
+  const closeUps = !coarse
+    ? []
+    : [
+        ...(process.argv.includes('--tours') ? [] : sights.map(s => boxOf({ ...s, metresPerPixel: SMALL.metresPerPixel }, SMALL, 40))),
+        ...tours.map(t => t.frame).filter(f => f.metresPerPixel <= COARSE).map(f => boxOf(f, OVERVIEW, 40))
+      ]
+  const detail = closeUps.map(b => `way["building"](${b});relation["building"](${b});way["highway"~"^(service|footway|path|steps|cycleway)$"](${b});`).join('')
+  const key = `${bbox}${coarse ? ` coarse ${closeUps.join(' ')}` : ''}`
   if (fs.existsSync(CACHE)) {
     const cached = JSON.parse(fs.readFileSync(CACHE, 'utf8'))
     if (cached.bbox === key) return cached.elements
   }
-  const query = `[out:json][timeout:90][bbox:${bbox}];(${coarse ? '' : 'way["building"];relation["building"];'}`
+  const query = `[out:json][timeout:90][bbox:${bbox}];(${coarse ? detail : 'way["building"];relation["building"];'}`
     + `way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|pedestrian${coarse ? '' : '|service|footway|path|steps|cycleway'})$"];`
     + 'way["railway"="rail"];way["leisure"~"^(park|garden)$"];relation["leisure"="park"];way["landuse"~"^(grass|forest|cemetery|recreation_ground|meadow)$"];'
     + 'relation["landuse"="forest"];way["natural"~"^(water|wood)$"];relation["natural"="water"];way["waterway"~"^(river|canal)$"];);out geom qt;'
@@ -70,7 +89,7 @@ async function loadOsm() {
 }
 
 /** Runs in the page. */
-function draw({ lat, lon, metresPerPixel, width, height, labels }) {
+function draw({ lat, lon, metresPerPixel, width, height, labels, coarse }) {
   const c = document.querySelector('canvas')
   c.width = width; c.height = height
   const g = c.getContext('2d')
@@ -87,14 +106,16 @@ function draw({ lat, lon, metresPerPixel, width, height, labels }) {
   // Light palette, matching the light city and portal pages.
   g.fillStyle = '#eef2f5'; g.fillRect(0, 0, width, height)
   fill('green', '#d3e8c6'); fill('water', '#b4d5ee'); line(['river'], 8, '#b4d5ee', 1.5); fill('plaza', '#e3e7ea')
-  line(['footway', 'path', 'steps', 'cycleway'], 1.6, '#d3d9df', 0.4)
-  line(['service'], 3, '#ffffff', 0.5)
+  if (!coarse) {
+    line(['footway', 'path', 'steps', 'cycleway'], 1.6, '#d3d9df', 0.4)
+    line(['service'], 3, '#ffffff', 0.5)
+  }
   line(['pedestrian', 'living_street'], 6, '#f9fafb', 1)
   line(['residential', 'unclassified'], 6.5, '#ffffff', 1)
   line(['tertiary', 'secondary'], 9, '#fff3d6', 1.6)
   line(['primary', 'trunk', 'motorway'], 11, '#fbd9a6', 2.2)
   line(['rail'], 1.6, '#9aa5b1', 1)
-  fill('building', '#dde2e8')
+  if (!coarse) fill('building', '#dde2e8')
   if (metresPerPixel < 1) { g.strokeStyle = '#c3cad3'; g.lineWidth = 1; for (const e of shapes) if (e.kind === 'building') { trace(e); g.stroke() } }
   if (!labels) return
   // Street names on their longest visible segment, each once, without overlaps.
@@ -130,14 +151,14 @@ const open = async (width, height) => {
   await page.send('Page.navigate', { url })
   if (!await page.waitFor('!!window.OSM', 30000)) throw new Error('map page did not load')
   return async (file, view) => {
-    await page.evaluate(`(${draw})(${JSON.stringify({ ...view, width, height })}); new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))))`)
+    await page.evaluate(`(${draw})(${JSON.stringify({ ...view, width, height, coarse: view.metresPerPixel > COARSE })}); new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))))`)
     await page.shot(path.join(OUT, file), { quality: 80 })
   }
 }
 const onlyTours = process.argv.includes('--tours')
 if (!onlyTours) await (await open(OVERVIEW.width, OVERVIEW.height))('_overview.webp', frame)
-const small = await open(800, 450)
-for (const s of onlyTours ? [] : sights) await small(`${s.slug}-map.webp`, { lat: s.lat, lon: s.lon, metresPerPixel: 0.55, labels: true })
+const small = await open(SMALL.width, SMALL.height)
+for (const s of onlyTours ? [] : sights) await small(`${s.slug}-map.webp`, { lat: s.lat, lon: s.lon, metresPerPixel: SMALL.metresPerPixel, labels: true })
 if (tours.length) {
   fs.mkdirSync('public/images/tours', { recursive: true })
   const big = await open(OVERVIEW.width, OVERVIEW.height)

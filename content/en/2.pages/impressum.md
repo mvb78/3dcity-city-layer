@@ -1,6 +1,7 @@
 ---
 title: Imprint
 description: Provider identification pursuant to § 5 DDG (German Digital Services Act)
+updated: "2026-12-22"
 ---
 
 ## Information pursuant to § 5 DDG

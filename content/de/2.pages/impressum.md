@@ -1,6 +1,7 @@
 ---
 title: Impressum
 description: Anbieterkennzeichnung gemäß § 5 DDG
+updated: "2026-12-22"
 ---
 
 ## Angaben gemäß § 5 DDG

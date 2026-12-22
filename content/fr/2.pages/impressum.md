@@ -1,6 +1,7 @@
 ---
 title: Mentions légales
 description: La version allemande ci-dessous fait foi en cas de divergence.
+updated: "2026-12-22"
 ---
 
 > La version allemande ci-dessous fait foi en cas de divergence.

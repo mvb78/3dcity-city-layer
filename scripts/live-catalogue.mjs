@@ -46,9 +46,11 @@ function timetable(p) {
   return { ...known, ...license }
 }
 
-/** `files` says what the running world has: { trams, trains, waste, events } */
-export function liveFeatures(p, files) {
+/** `files` says what the running world has: { trams, trains, waste, events }; `names` the city's name by language where it differs. */
+export function liveFeatures(p, files, names = {}) {
   const city = p.name
+  const fr = names.fr || city, nl = names.nl || city
+  const deFr = /^[aeiouyàâéèêëîïôœùû]/i.test(fr) ? `d’${fr}` : `de ${fr}`
   const src = p.sources || {}
   const gtfs = timetable(p)
   const german = p.timezone === 'Europe/Berlin'
@@ -61,8 +63,8 @@ export function liveFeatures(p, files) {
     {
       de: `Temperatur, Wolken, Wind, Regen und Schnee in ${city} bestimmen Himmel, Licht und nasse Straßen. Die Sonne steht nach der echten Uhrzeit.`,
       en: `Temperature, clouds, wind, rain and snow in ${city} drive the sky, the light and wet streets. The sun follows the real clock.`,
-      fr: `Température, nuages, vent, pluie et neige à ${city} déterminent le ciel, la lumière et les rues mouillées. Le soleil suit l’heure réelle.`,
-      nl: `Temperatuur, wolken, wind, regen en sneeuw in ${city} bepalen de lucht, het licht en natte straten. De zon volgt de echte klok.`
+      fr: `Température, nuages, vent, pluie et neige à ${fr} déterminent le ciel, la lumière et les rues mouillées. Le soleil suit l’heure réelle.`,
+      nl: `Temperatuur, wolken, wind, regen en sneeuw in ${nl} bepalen de lucht, het licht en natte straten. De zon volgt de echte klok.`
     },
     [
       { name: 'Open-Meteo', provider: 'Open-Meteo', url: 'https://open-meteo.com/', ...CCBY },
@@ -207,8 +209,8 @@ export function liveFeatures(p, files) {
       {
         de: `Flugzeuge im Umkreis von rund 55 km um ${city} fliegen dort, wo sie wirklich sind, bei Bedarf mit Kondensstreifen.`,
         en: `Aircraft within about 55 km of ${city} fly where they really are, with contrails when conditions fit.`,
-        fr: `Les avions à moins de 55 km environ de ${city} volent à leur position réelle, avec traînées si les conditions s’y prêtent.`,
-        nl: `Vliegtuigen binnen ongeveer 55 km van ${city} vliegen waar ze echt zijn, met condenssporen als het weer ernaar is.`
+        fr: `Les avions à moins de 55 km environ ${deFr} volent à leur position réelle, avec traînées si les conditions s’y prêtent.`,
+        nl: `Vliegtuigen binnen ongeveer 55 km van ${nl} vliegen waar ze echt zijn, met condenssporen als het weer ernaar is.`
       },
       [
         { name: 'adsb.lol', provider: 'adsb.lol', url: 'https://www.adsb.lol/', ...ODBL },
