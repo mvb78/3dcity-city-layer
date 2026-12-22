@@ -25,7 +25,8 @@ const frame = overviewFrame(sights)
 const tours = fs.existsSync('content/9.tours')
   ? fs.readdirSync('content/9.tours').filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join('content/9.tours', f), 'utf8')))
   : []
-const frames = [frame, ...tours.flatMap(t => [t.frame, t.frameAll])]
+// `--tours` needs the tour sections only, a much smaller box than the one around all sights (Overpass times out on big ones).
+const frames = process.argv.includes('--tours') && tours.length ? tours.flatMap(t => [t.frame, t.frameAll]) : [frame, ...tours.flatMap(t => [t.frame, t.frameAll])]
 
 async function loadOsm() {
   // One request for all maps: the box around every section.
@@ -35,12 +36,15 @@ async function loadOsm() {
     return [p.lat(h), p.lon(-w), p.lat(-h), p.lon(w)]
   })
   const bbox = [Math.min(...box.map(b => b[0])), Math.min(...box.map(b => b[1])), Math.max(...box.map(b => b[2])), Math.max(...box.map(b => b[3]))].map(v => v.toFixed(5)).join(',')
+  // A section of more than 1.2 m per pixel (a long tour) leaves out buildings, footpaths and service roads: the query stays small enough for Overpass.
+  const coarse = Math.max(...frames.map(f => f.metresPerPixel)) > 1.2
+  const key = `${bbox}${coarse ? ' coarse' : ''}`
   if (fs.existsSync(CACHE)) {
     const cached = JSON.parse(fs.readFileSync(CACHE, 'utf8'))
-    if (cached.bbox === bbox) return cached.elements
+    if (cached.bbox === key) return cached.elements
   }
-  const query = `[out:json][timeout:90][bbox:${bbox}];(way["building"];relation["building"];`
-    + 'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|pedestrian|service|footway|path|steps|cycleway)$"];'
+  const query = `[out:json][timeout:90][bbox:${bbox}];(${coarse ? '' : 'way["building"];relation["building"];'}`
+    + `way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|pedestrian${coarse ? '' : '|service|footway|path|steps|cycleway'})$"];`
     + 'way["railway"="rail"];way["leisure"~"^(park|garden)$"];relation["leisure"="park"];way["landuse"~"^(grass|forest|cemetery|recreation_ground|meadow)$"];'
     + 'relation["landuse"="forest"];way["natural"~"^(water|wood)$"];relation["natural"="water"];way["waterway"~"^(river|canal)$"];);out geom qt;'
   for (const host of ['https://overpass-api.de', 'https://overpass.kumi.systems', 'https://overpass.private.coffee']) {
@@ -59,7 +63,7 @@ async function loadOsm() {
       return { kind, name: t.highway ? t.name : undefined, rings }
     })
     fs.mkdirSync('.data', { recursive: true })
-    fs.writeFileSync(CACHE, JSON.stringify({ bbox, elements }))
+    fs.writeFileSync(CACHE, JSON.stringify({ bbox: key, elements }))
     return elements
   }
   throw new Error('no Overpass server answered')
