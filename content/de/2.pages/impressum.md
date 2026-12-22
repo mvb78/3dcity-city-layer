@@ -3,8 +3,6 @@ title: Impressum
 description: Anbieterkennzeichnung gemäß § 5 DDG
 ---
 
-# Impressum
-
 ## Angaben gemäß § 5 DDG
 
 Michael van Bonn  

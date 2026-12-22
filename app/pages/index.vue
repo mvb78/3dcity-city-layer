@@ -153,9 +153,9 @@ useJsonLd(() => home.value && {
           <p class="mt-2 mb-0 text-[13px] text-[#9aa7b4]">
             {{ home.hero.livebar }}
           </p>
+          <!-- Keeps its line before the weather arrives, so nothing jumps. -->
           <p
-            v-if="weatherLine"
-            class="mt-2 mb-0 text-[13px] font-medium text-[#ffb454]"
+            class="mt-2 mb-0 min-h-[1lh] text-[13px] font-medium text-[#ffb454]"
           >
             {{ weatherLine }}
           </p>

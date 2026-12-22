@@ -73,6 +73,9 @@ export default defineNuxtConfig({
   // /world redirects to the engine subdomain (preserving query params),
   // so it must not be prerendered to a static page.
   routeRules: {
+    // Pictures keep their file names, so cache for a day only.
+    '/images/**': { headers: { 'cache-control': 'public, max-age=86400' } },
+    '/icons/**': { headers: { 'cache-control': 'public, max-age=86400' } },
     '/world': { prerender: false },
     '/en/world': { prerender: false },
     '/fr/world': { prerender: false },

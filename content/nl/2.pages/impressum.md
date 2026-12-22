@@ -5,7 +5,7 @@ description: De Duitse tekst hieronder is juridisch bindend.
 
 > De Duitse tekst hieronder is juridisch bindend.
 
-# Impressum
+## Impressum
 
 ## Angaben gemäß § 5 DDG
 

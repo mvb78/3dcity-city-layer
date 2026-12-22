@@ -5,7 +5,7 @@ description: De Duitse tekst hieronder is juridisch bindend.
 
 > De Duitse tekst hieronder is juridisch bindend.
 
-# Datenschutzerklärung
+## Datenschutzerklärung
 
 ## 1. Verantwortliche Stelle
 

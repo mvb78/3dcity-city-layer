@@ -5,7 +5,7 @@ description: La version allemande ci-dessous fait foi en cas de divergence.
 
 > La version allemande ci-dessous fait foi en cas de divergence.
 
-# Datenschutzerklärung
+## Datenschutzerklärung
 
 ## 1. Verantwortliche Stelle
 

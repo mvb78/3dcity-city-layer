@@ -3,8 +3,6 @@ title: Privacy Policy
 description: Privacy policy pursuant to the GDPR — the German version is authoritative
 ---
 
-# Privacy Policy
-
 ## 1. Controller
 
 Michael van Bonn  

@@ -3,8 +3,6 @@ title: Imprint
 description: Provider identification pursuant to § 5 DDG (German Digital Services Act)
 ---
 
-# Imprint
-
 ## Information pursuant to § 5 DDG
 
 Michael van Bonn  
