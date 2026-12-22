@@ -7,7 +7,7 @@ Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](h
 - Shared pages (`app/pages/index.vue`, `app/pages/world.vue`, `app/pages/[...slug].vue`)
 - Shared UI & MDC components (`CityFooter`, `CityLanguageSwitcher`, `SectionRenderer`, `CityHeroIntro`, `Callout`, `CitySections`)
 - Shared Marpos Studio section block implementations (`BlocksCitySpecialsBlock`, `BlocksCityHighlightsBlock`, `BlocksCityImpressionsBlock`, `BlocksCityControlsBlock`, `BlocksCitySourcesBlock`)
-- Shared Tailwind CSS v4 + Nuxt UI dark theme (`app/assets/css/main.css`)
+- Shared Tailwind CSS v4 + Nuxt UI design (`app/assets/css/main.css`): same look as the portal, see "Design" below
 - Shared `/api/xmas` proxy route (`server/api/xmas.get.ts`)
 - Shared legal pages in `content/<locale>/2.pages/` (imprint, privacy). Data processing the privacy page must name, keep both in step: [Open-Meteo](https://open-meteo.com/en/terms) is called from the visitor's browser for the temperature on the home page, and the 3D world shows other visitors live (multiplayer: name, figure, position, held in memory only)
 - Page **Live-Daten** (`/live-daten`, `/en/live-data`, `/fr/donnees-en-direct`, `/nl/live-data`): every live data feed of the 3D world with source, licence and update interval
@@ -54,6 +54,14 @@ export default defineCityContentConfig({
   locales: ['de', 'en']
 })
 ```
+
+## Design
+
+All city pages share the design language of the portal (3dcity.live): light by default, a sky band at the top whose colour follows the visitor's local hour (`data-mood` = day / evening / night on `<html>`, set before first paint by the head script in `app/app.vue`), white cards with a soft shadow (`shadow-city`), orange accent, system font. Dark is the visitor's choice (button in the top bar, `CityThemeToggle`; stored by Nuxt colour mode in `localStorage`, so the choice is per site, not shared with the portal).
+
+- Tokens are CSS variables in `app/assets/css/main.css` (`--city-bg`, `--city-surface`, `--city-line`, `--city-ink`, `--city-muted`, `--city-accent`, `--city-cta`, `--sky-*`), exposed to Tailwind as `bg-city-surface`, `text-city-ink`, `border-city-line`, `shadow-city`, `text-sky-ink` and so on. Use these in new components, never hex colours; the `html.dark` block redefines them for the dark theme.
+- Text colours meet WCAG AA in both themes (`--city-accent` is a dark orange on light and amber on dark; the bright `--city-cta` is only used as button background with `--city-cta-ink` text).
+- `render-maps.mjs` draws the maps in a light palette to match. City repositories re-run `npm run sights:maps` (and `tours:maps`) once after updating the layer to get light maps.
 
 ## Live data and sights
 

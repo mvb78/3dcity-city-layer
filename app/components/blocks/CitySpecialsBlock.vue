@@ -67,7 +67,7 @@ function renderDays(item: SpecialItem): string {
     <div v-if="data.eyebrow || data.title">
       <p
         v-if="data.eyebrow"
-        class="m-0 mb-1 text-xs font-bold tracking-[0.12em] text-[#ffb454] uppercase"
+        class="m-0 mb-1 text-xs font-bold tracking-[0.12em] text-city-accent uppercase"
       >
         {{ data.eyebrow }}
       </p>
@@ -82,18 +82,18 @@ function renderDays(item: SpecialItem): string {
     <article
       v-for="item in resolvedItems"
       :key="item.slug"
-      class="grid grid-cols-1 overflow-hidden rounded-[20px] border border-[#b98a2f] bg-[linear-gradient(120deg,#2e130c,#12241a_55%,#0d1117)] sm:grid-cols-[1.2fr_0.8fr]"
+      class="grid grid-cols-1 overflow-hidden rounded-[20px] border border-[var(--city-special-line)] bg-[linear-gradient(120deg,var(--city-special-from),var(--city-special-to))] shadow-city sm:grid-cols-[1.2fr_0.8fr]"
     >
       <div class="p-7">
-        <h2 class="m-0 mb-2 text-[clamp(22px,3.4vw,30px)] font-bold tracking-[-0.02em] text-[#e6edf3]">
+        <h2 class="m-0 mb-2 text-[clamp(22px,3.4vw,30px)] font-bold tracking-[-0.02em] text-city-ink">
           {{ pickLocale(item.title) }}
         </h2>
-        <p class="m-0 mb-2 text-[#f3e2c7]">
+        <p class="m-0 mb-2 text-city-muted">
           {{ renderDescription(item) }}
         </p>
         <p
           v-if="renderDays(item)"
-          class="m-0 mb-4 font-bold text-[#ffb454]"
+          class="m-0 mb-4 font-bold text-city-accent"
         >
           {{ renderDays(item) }}
         </p>
@@ -104,7 +104,7 @@ function renderDays(item: SpecialItem): string {
             color="primary"
             variant="solid"
             :icon="item.icon || 'i-lucide-sparkles'"
-            class="rounded-xl bg-[#ffb454] px-5 py-3 font-extrabold text-[#141414] hover:bg-[#ffc478]"
+            class="rounded-xl bg-city-cta px-5 py-3 font-extrabold text-city-cta-ink hover:bg-city-cta-hover"
           >
             {{ pickLocale(item.ctaLabel) }}
           </UButton>

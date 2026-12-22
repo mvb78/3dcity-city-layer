@@ -76,24 +76,24 @@ useJsonLd(() => ({
         color="neutral"
         icon="i-lucide-arrow-left"
         size="sm"
-        class="mb-6 text-[#9aa7b4] hover:text-[#ffb454]"
+        class="mb-6 text-city-muted hover:text-city-accent"
       >
         {{ home?.footer.backToSiteLabel || label('back') }}
       </UButton>
 
-      <p class="m-0 text-xs font-bold tracking-[0.12em] text-[#ffb454] uppercase">
+      <p class="m-0 text-xs font-bold tracking-[0.12em] text-city-accent uppercase">
         {{ label('sightsKicker', { city }) }}
       </p>
       <h1 class="mt-2 mb-3 text-[clamp(30px,5vw,48px)] leading-[1.05] font-bold tracking-[-0.02em]">
         {{ label('sightsTitle') }}
       </h1>
-      <p class="m-0 mb-8 max-w-[720px] text-lg text-[#9aa7b4]">
+      <p class="m-0 mb-8 max-w-[720px] text-lg text-city-muted">
         {{ label('sightsIntro') }}
       </p>
 
       <figure
         v-if="overview.length > 0"
-        class="relative m-0 mb-8 overflow-hidden rounded-xl border border-[#30363d] bg-[#161b22]"
+        class="relative m-0 mb-8 overflow-hidden rounded-xl border border-city-line bg-city-surface shadow-city"
       >
         <img
           src="/images/sights/_overview.webp"
@@ -108,10 +108,10 @@ useJsonLd(() => ({
           :to="localePath({ name: 'sights-slug', params: { slug: item.slug } })"
           :title="name(item)"
           :aria-label="name(item)"
-          class="absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#0d1117] bg-[#ffb454] hover:scale-150 hover:bg-white"
+          class="absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-city-cta hover:scale-150 hover:bg-city-accent"
           :style="{ left: `${item.pin!.x}%`, top: `${item.pin!.y}%` }"
         />
-        <figcaption class="px-4 py-2 text-xs text-[#9aa7b4]">
+        <figcaption class="px-4 py-2 text-xs text-city-muted">
           {{ label('mapCredit') }}: © {{ label('osm') }} ({{ label('odbl') }})
         </figcaption>
       </figure>
@@ -124,9 +124,9 @@ useJsonLd(() => ({
           v-for="entry in categories"
           :key="entry.key"
           :href="`#${entry.key}`"
-          class="rounded-full border border-[#30363d] px-3 py-1 text-[13px] font-semibold text-[#c3cdd6] no-underline hover:border-[#ffb454] hover:text-[#ffb454]"
+          class="rounded-full border border-city-line px-3 py-1 text-[13px] font-semibold text-city-muted no-underline hover:border-city-accent hover:text-city-accent"
         >
-          {{ label(`cat_${entry.key}`) }} <span class="text-[#9aa7b4]">{{ entry.items.length }}</span>
+          {{ label(`cat_${entry.key}`) }} <span class="text-city-muted">{{ entry.items.length }}</span>
         </a>
       </nav>
 
@@ -141,7 +141,7 @@ useJsonLd(() => ({
           >
             <NuxtLink
               :to="localePath({ name: 'sights-slug', params: { slug: item.slug } })"
-              class="group block h-full overflow-hidden rounded-xl border border-[#30363d] bg-[#161b22] no-underline hover:border-[#ffb454]"
+              class="group block h-full overflow-hidden rounded-xl border border-city-line bg-city-surface shadow-city no-underline hover:border-city-accent"
             >
               <img
                 v-if="item.thumb"
@@ -153,8 +153,8 @@ useJsonLd(() => ({
                 class="block aspect-video w-full object-cover"
               >
               <span class="block p-3.5">
-                <span class="block text-[16px] leading-tight font-bold text-[#e6edf3] group-hover:text-[#ffb454]">{{ name(item) }}</span>
-                <span class="mt-1 block text-[13px] text-[#9aa7b4]">{{ item.kind[locale] || item.kind.de }}</span>
+                <span class="block text-[16px] leading-tight font-bold text-city-ink group-hover:text-city-accent">{{ name(item) }}</span>
+                <span class="mt-1 block text-[13px] text-city-muted">{{ item.kind[locale] || item.kind.de }}</span>
               </span>
             </NuxtLink>
           </li>
@@ -164,7 +164,7 @@ useJsonLd(() => ({
       <h2 class="mb-1 text-2xl font-bold">
         {{ label('directory') }}
       </h2>
-      <p class="mt-0 mb-6 text-[15px] text-[#9aa7b4]">
+      <p class="mt-0 mb-6 text-[15px] text-city-muted">
         {{ label('directoryIntro') }}
       </p>
 
@@ -176,30 +176,30 @@ useJsonLd(() => ({
       >
         <h3 class="mb-3 text-lg font-bold">
           {{ label(`cat_${entry.key}`) }}
-          <span class="text-sm font-normal text-[#9aa7b4]">· {{ label('places', { n: entry.items.length }) }}</span>
+          <span class="text-sm font-normal text-city-muted">· {{ label('places', { n: entry.items.length }) }}</span>
         </h3>
         <ul class="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-1 p-0 sm:grid-cols-2 md:grid-cols-3">
           <li
             v-for="item in entry.items"
             :key="item.slug"
-            class="flex items-baseline justify-between gap-2 border-b border-[#21262d] py-1.5 text-[14.5px]"
+            class="flex items-baseline justify-between gap-2 border-b border-city-line py-1.5 text-[14.5px]"
           >
             <NuxtLink
               v-if="item.page"
               :to="localePath({ name: 'sights-slug', params: { slug: item.slug } })"
-              class="font-semibold text-[#e6edf3] no-underline hover:text-[#ffb454]"
+              class="font-semibold text-city-ink no-underline hover:text-city-accent"
             >
               {{ name(item) }}
             </NuxtLink>
             <span
               v-else
-              class="text-[#c3cdd6]"
+              class="text-city-muted"
             >{{ name(item) }}</span>
             <a
               :href="worldLink(item.slug)"
               :aria-label="`${label('visit')}: ${name(item)}`"
               :title="label('visit')"
-              class="shrink-0 text-xs font-semibold text-[#9aa7b4] no-underline hover:text-[#ffb454]"
+              class="shrink-0 text-xs font-semibold text-city-muted no-underline hover:text-city-accent"
             >{{ label('visitShort') }} ↗</a>
           </li>
         </ul>

@@ -54,7 +54,7 @@ function openLightbox(item: ImpressionItem) {
     </h2>
     <p
       v-if="data.subtitle"
-      class="m-0 mb-5 max-w-[700px] text-[#9aa7b4]"
+      class="m-0 mb-5 max-w-[700px] text-city-muted"
     >
       {{ data.subtitle }}
     </p>
@@ -63,7 +63,7 @@ function openLightbox(item: ImpressionItem) {
       <figure
         v-for="item in resolvedItems"
         :key="item.slug"
-        class="group m-0 cursor-zoom-in overflow-hidden rounded-2xl border border-[#30363d] bg-[#161b22]"
+        class="group m-0 cursor-zoom-in overflow-hidden rounded-2xl border border-city-line bg-city-surface shadow-city"
         @click="openLightbox(item)"
       >
         <div class="overflow-hidden">
@@ -74,7 +74,7 @@ function openLightbox(item: ImpressionItem) {
             class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
           >
         </div>
-        <figcaption class="px-3.5 py-2.5 text-sm text-[#9aa7b4]">
+        <figcaption class="px-3.5 py-2.5 text-sm text-city-muted">
           {{ pickLocale(item.caption) }}
         </figcaption>
       </figure>
@@ -83,7 +83,7 @@ function openLightbox(item: ImpressionItem) {
     <UModal
       v-model:open="lightboxOpen"
       :title="activeItem?.caption || ''"
-      :ui="{ content: 'max-w-5xl bg-[#0d1117] ring-[#30363d]' }"
+      :ui="{ content: 'max-w-5xl bg-city-bg ring-city-line' }"
     >
       <template #body>
         <img

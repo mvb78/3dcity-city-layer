@@ -2,15 +2,90 @@
 @import "@nuxt/ui";
 @source "../..";
 
+/*
+ * Design tokens, shared with the portal (3dcity.live). Light is the default; .dark is a deliberate
+ * choice of the visitor (button top right, remembered by Nuxt colour mode). The sky band at the
+ * top follows the visitor's local hour (data-mood on <html>, set before first paint in app.vue).
+ */
 :root {
+  --city-bg: #f4f9fd;
+  --city-surface: #ffffff;
+  --city-line: #d9e5ef;
+  --city-ink: #12263a;
+  --city-muted: #475d73;
+  --city-accent: #c2410c;
+  --city-cta: #ff8a1f;
+  --city-cta-hover: #ffa24d;
+  --city-cta-ink: #1a1208;
+  --city-chip: #eaf3fa;
+  --city-shadow: 0 1px 2px rgb(18 38 58 / 6%), 0 8px 24px -6px rgb(18 38 58 / 12%);
+  --city-special-from: #fff1e0;
+  --city-special-to: #eaf4ee;
+  --city-special-line: #f0b27a;
+
+  --sky-from: #9fd1f2;
+  --sky-to: #f4f9fd;
+  --sky-ink: #0f2a43;
+  --sky-muted: #28496a;
+  --sky-brand: #d9480f;
+  --sky-cloud: 0.9;
+}
+
+html[data-mood="evening"] {
+  --sky-from: #f7b27f;
+  --sky-to: #fdf1e6;
+  --sky-ink: #3a1d0c;
+  --sky-muted: #6a3c20;
+  --sky-brand: #b83a05;
+  --sky-cloud: 0.75;
+}
+
+html[data-mood="night"] {
+  --sky-from: #1d2f58;
+  --sky-to: #34508a;
+  --sky-ink: #f2f6fb;
+  --sky-muted: #cbd8ea;
+  --sky-brand: #ffb454;
+  --sky-cloud: 0.12;
+}
+
+html.dark {
   color-scheme: dark;
-  --city-bg: #0d1117;
-  --city-card: #161b22;
-  --city-line: #30363d;
-  --city-text: #e6edf3;
-  --city-muted: #9aa7b4;
+  --city-bg: #0f1829;
+  --city-surface: #172338;
+  --city-line: #29395a;
+  --city-ink: #e9eff6;
+  --city-muted: #a9b9cc;
   --city-accent: #ffb454;
-  --city-accent-hover: #ffc478;
+  --city-chip: #1e2d47;
+  --city-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 28px -8px rgb(0 0 0 / 45%);
+  --city-special-from: #2e1a12;
+  --city-special-to: #14261f;
+  --city-special-line: #b98a2f;
+
+  --sky-from: #1d2f58;
+  --sky-to: #0f1829;
+  --sky-ink: #f2f6fb;
+  --sky-muted: #cbd8ea;
+  --sky-brand: #ffb454;
+  --sky-cloud: 0.1;
+}
+
+@theme inline {
+  --color-city-bg: var(--city-bg);
+  --color-city-surface: var(--city-surface);
+  --color-city-line: var(--city-line);
+  --color-city-ink: var(--city-ink);
+  --color-city-muted: var(--city-muted);
+  --color-city-accent: var(--city-accent);
+  --color-city-cta: var(--city-cta);
+  --color-city-cta-hover: var(--city-cta-hover);
+  --color-city-cta-ink: var(--city-cta-ink);
+  --color-city-chip: var(--city-chip);
+  --color-sky-ink: var(--sky-ink);
+  --color-sky-muted: var(--sky-muted);
+  --color-sky-brand: var(--sky-brand);
+  --shadow-city: var(--city-shadow);
 }
 
 html {
@@ -21,21 +96,76 @@ html,
 body {
   margin: 0;
   background-color: var(--city-bg);
-  color: var(--city-text);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--city-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--city-accent);
+  outline-offset: 2px;
+}
+
+/* ---- Sky band: the top of every page ---------------------------------- */
+.city-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 520px;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 70%, var(--city-bg) 100%),
+    linear-gradient(180deg, var(--sky-from) 0%, var(--sky-to) 100%);
+}
+
+.city-sky::before,
+.city-sky::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  background: #fff;
+  filter: blur(28px);
+  opacity: calc(var(--sky-cloud) * 0.8);
+}
+
+.city-sky::before {
+  top: 14%;
+  left: -8%;
+  width: 46%;
+  height: 90px;
+  animation: city-drift 140s linear infinite alternate;
+}
+
+.city-sky::after {
+  top: 40%;
+  right: -10%;
+  width: 38%;
+  height: 70px;
+  animation: city-drift 180s linear infinite alternate-reverse;
+}
+
+@keyframes city-drift {
+  from { transform: translateX(-6%); }
+  to { transform: translateX(14%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city-sky::before,
+  .city-sky::after {
+    animation: none;
+  }
 }
 
 .city-hero-prose p {
   margin: 0;
-  font-size: clamp(17px, 2.4vw, 22px);
-  color: #f0f3f6;
-  max-width: 620px;
-  text-shadow: 0 1px 12px #000;
+  font-size: clamp(17px, 2.4vw, 21px);
+  color: var(--sky-muted);
+  max-width: 600px;
 }
 
 .city-prose {
-  color: var(--city-text);
+  color: var(--city-ink);
 }
 
 .city-prose h2 {

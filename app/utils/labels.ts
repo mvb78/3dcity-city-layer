@@ -3,6 +3,7 @@ type Dict = Record<string, string>
 
 const L: Record<string, Dict> = {
   de: {
+    themeLight: 'Helles Design', themeDark: 'Dunkles Design',
     navSights: 'Sehenswürdigkeiten', navLive: 'Live-Daten', mainNav: 'Hauptnavigation',
     back: 'Zur Startseite',
     liveTitle: 'Die Stadt in Echtzeit', liveKicker: 'Live-Daten',
@@ -49,6 +50,7 @@ const L: Record<string, Dict> = {
     cat_gates: 'Tore und Türme', cat_culture: 'Kultur', cat_art: 'Kunst im Stadtraum', cat_memorials: 'Gedenken'
   },
   en: {
+    themeLight: 'Light theme', themeDark: 'Dark theme',
     navSights: 'Sights', navLive: 'Live data', mainNav: 'Main navigation',
     back: 'Back to home',
     liveTitle: 'The city in real time', liveKicker: 'Live data',
@@ -95,6 +97,7 @@ const L: Record<string, Dict> = {
     cat_gates: 'Gates and towers', cat_culture: 'Culture', cat_art: 'Public art', cat_memorials: 'Remembrance'
   },
   fr: {
+    themeLight: 'Thème clair', themeDark: 'Thème sombre',
     navSights: 'Curiosités', navLive: 'Données en direct', mainNav: 'Navigation principale',
     back: 'Retour à l’accueil',
     liveTitle: 'La ville en temps réel', liveKicker: 'Données en direct',
@@ -141,6 +144,7 @@ const L: Record<string, Dict> = {
     cat_gates: 'Portes et tours', cat_culture: 'Culture', cat_art: 'Art dans l’espace public', cat_memorials: 'Mémoire'
   },
   nl: {
+    themeLight: 'Licht thema', themeDark: 'Donker thema',
     navSights: 'Bezienswaardigheden', navLive: 'Live data', mainNav: 'Hoofdnavigatie',
     back: 'Terug naar home',
     liveTitle: 'De stad in realtime', liveKicker: 'Live data',

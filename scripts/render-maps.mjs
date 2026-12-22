@@ -80,17 +80,18 @@ function draw({ lat, lon, metresPerPixel, width, height, labels }) {
     g.strokeStyle = color; g.lineWidth = Math.max(min, metres / metresPerPixel); g.lineCap = g.lineJoin = 'round'
     for (const e of shapes) if (kinds.includes(e.kind)) { trace(e); g.stroke() }
   }
-  g.fillStyle = '#161b22'; g.fillRect(0, 0, width, height)
-  fill('green', '#1b3326'); fill('water', '#16405f'); line(['river'], 8, '#16405f', 1.5); fill('plaza', '#3a3f49')
-  line(['footway', 'path', 'steps', 'cycleway'], 1.6, '#2f3742', 0.4)
-  line(['service'], 3, '#2f3742', 0.5)
-  line(['pedestrian', 'living_street'], 6, '#3a3f49', 1)
-  line(['residential', 'unclassified'], 6.5, '#424b58', 1)
-  line(['tertiary', 'secondary'], 9, '#515c6b', 1.6)
-  line(['primary', 'trunk', 'motorway'], 11, '#66717f', 2.2)
-  line(['rail'], 1.6, '#8b6f4a', 1)
-  fill('building', '#2a323d')
-  if (metresPerPixel < 1) { g.strokeStyle = '#3b4552'; g.lineWidth = 1; for (const e of shapes) if (e.kind === 'building') { trace(e); g.stroke() } }
+  // Light palette, matching the light city and portal pages.
+  g.fillStyle = '#eef2f5'; g.fillRect(0, 0, width, height)
+  fill('green', '#d3e8c6'); fill('water', '#b4d5ee'); line(['river'], 8, '#b4d5ee', 1.5); fill('plaza', '#e3e7ea')
+  line(['footway', 'path', 'steps', 'cycleway'], 1.6, '#d3d9df', 0.4)
+  line(['service'], 3, '#ffffff', 0.5)
+  line(['pedestrian', 'living_street'], 6, '#f9fafb', 1)
+  line(['residential', 'unclassified'], 6.5, '#ffffff', 1)
+  line(['tertiary', 'secondary'], 9, '#fff3d6', 1.6)
+  line(['primary', 'trunk', 'motorway'], 11, '#fbd9a6', 2.2)
+  line(['rail'], 1.6, '#9aa5b1', 1)
+  fill('building', '#dde2e8')
+  if (metresPerPixel < 1) { g.strokeStyle = '#c3cad3'; g.lineWidth = 1; for (const e of shapes) if (e.kind === 'building') { trace(e); g.stroke() } }
   if (!labels) return
   // Street names on their longest visible segment, each once, without overlaps.
   const best = new Map()
@@ -102,7 +103,7 @@ function draw({ lat, lon, metresPerPixel, width, height, labels }) {
       if (len > (best.get(e.name)?.len || 0)) best.set(e.name, { len, mx, my, a: Math.atan2(y2 - y1, x2 - x1) })
     }
   }
-  g.font = '600 13px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 4; g.strokeStyle = '#0d1117'; g.fillStyle = '#c9d3dd'
+  g.font = '600 13px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,0.9)'; g.fillStyle = '#3d5266'
   const placed = [[width / 2, height / 2, 34]]
   for (const [name, b] of [...best].sort((p, q) => q[1].len - p[1].len)) {
     const half = g.measureText(name).width / 2

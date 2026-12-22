@@ -118,11 +118,11 @@ useJsonLd(() => {
     >
       <nav
         aria-label="Breadcrumb"
-        class="mb-5 flex flex-wrap items-center gap-1.5 text-sm text-[#9aa7b4]"
+        class="mb-5 flex flex-wrap items-center gap-1.5 text-sm text-city-muted"
       >
         <NuxtLink
           :to="localePath('/')"
-          class="text-[#9aa7b4] no-underline hover:text-[#ffb454]"
+          class="text-city-muted no-underline hover:text-city-accent"
         >
           {{ label('breadcrumbHome') }}
         </NuxtLink>
@@ -132,13 +132,13 @@ useJsonLd(() => {
         />
         <NuxtLink
           :to="localePath({ name: 'sights' })"
-          class="text-[#9aa7b4] no-underline hover:text-[#ffb454]"
+          class="text-city-muted no-underline hover:text-city-accent"
         >
           {{ label('sightsTitle') }}
         </NuxtLink>
       </nav>
 
-      <p class="m-0 text-xs font-bold tracking-[0.12em] text-[#ffb454] uppercase">
+      <p class="m-0 text-xs font-bold tracking-[0.12em] text-city-accent uppercase">
         {{ sight.kind[locale] || sight.kind.de }}
       </p>
       <h1 class="mt-2 mb-6 text-[clamp(30px,5vw,48px)] leading-[1.05] font-bold tracking-[-0.02em]">
@@ -147,7 +147,7 @@ useJsonLd(() => {
 
       <figure
         v-if="sight.image"
-        class="m-0 mb-8 overflow-hidden rounded-xl border border-[#30363d] bg-[#161b22]"
+        class="m-0 mb-8 overflow-hidden rounded-xl border border-city-line bg-city-surface shadow-city"
       >
         <img
           :src="sight.image"
@@ -157,7 +157,7 @@ useJsonLd(() => {
           fetchpriority="high"
           class="block aspect-video w-full object-cover"
         >
-        <figcaption class="px-4 py-2 text-xs text-[#9aa7b4]">
+        <figcaption class="px-4 py-2 text-xs text-city-muted">
           {{ label('imageCaption', { name: name(sight), city }) }}
         </figcaption>
       </figure>
@@ -166,7 +166,7 @@ useJsonLd(() => {
         <article>
           <div
             :lang="textLang"
-            class="text-[17px] leading-[1.7] text-[#d0d9e1]"
+            class="text-[17px] leading-[1.7] text-city-ink"
           >
             <p
               v-for="(paragraph, index) in paragraphs"
@@ -179,45 +179,45 @@ useJsonLd(() => {
 
           <p
             v-if="isGerman"
-            class="rounded-lg border border-[#30363d] px-3 py-2 text-sm text-[#9aa7b4]"
+            class="rounded-lg border border-city-line px-3 py-2 text-sm text-city-muted"
           >
             {{ label('germanNote') }}
           </p>
           <p
             v-else-if="shown?.translated"
-            class="rounded-lg border border-[#30363d] px-3 py-2 text-sm text-[#9aa7b4]"
+            class="rounded-lg border border-city-line px-3 py-2 text-sm text-city-muted"
           >
             {{ label('translatedNote') }}
           </p>
 
           <p
             v-if="shown"
-            class="mt-4 text-[13px] leading-relaxed text-[#9aa7b4]"
+            class="mt-4 text-[13px] leading-relaxed text-city-muted"
           >
             {{ label('textFrom') }}:
             <a
               :href="shown.url"
               target="_blank"
               rel="noopener"
-              class="text-[#9aa7b4] underline underline-offset-2 hover:text-[#ffb454]"
+              class="text-city-muted underline underline-offset-2 hover:text-city-accent"
             >{{ label('wikipedia') }}, „{{ shown.title }}“</a>,
             <a
               :href="historyUrl"
               target="_blank"
               rel="noopener"
-              class="text-[#9aa7b4] underline underline-offset-2 hover:text-[#ffb454]"
+              class="text-city-muted underline underline-offset-2 hover:text-city-accent"
             >{{ label('authors') }}</a><template v-if="versionUrl">,
               <a
                 :href="versionUrl"
                 target="_blank"
                 rel="noopener"
-                class="text-[#9aa7b4] underline underline-offset-2 hover:text-[#ffb454]"
+                class="text-city-muted underline underline-offset-2 hover:text-city-accent"
               >{{ label('version') }}</a></template>,
             <a
               href="https://creativecommons.org/licenses/by-sa/4.0/"
               target="_blank"
               rel="noopener"
-              class="text-[#9aa7b4] underline underline-offset-2 hover:text-[#ffb454]"
+              class="text-city-muted underline underline-offset-2 hover:text-city-accent"
             >CC BY-SA 4.0</a>
           </p>
         </article>
@@ -228,14 +228,14 @@ useJsonLd(() => {
             external
             size="xl"
             icon="i-lucide-play"
-            class="justify-center rounded-xl bg-[#ffb454] px-5 py-3.5 font-extrabold text-[#141414] hover:bg-[#ffc478]"
+            class="justify-center rounded-xl bg-city-cta px-5 py-3.5 font-extrabold text-city-cta-ink hover:bg-city-cta-hover"
           >
             {{ label('visit') }}
           </UButton>
 
           <figure
             v-if="sight.map"
-            class="m-0 overflow-hidden rounded-xl border border-[#30363d] bg-[#161b22]"
+            class="m-0 overflow-hidden rounded-xl border border-city-line bg-city-surface shadow-city"
           >
             <div class="relative">
               <img
@@ -248,10 +248,10 @@ useJsonLd(() => {
               >
               <span
                 aria-hidden="true"
-                class="absolute top-1/2 left-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[#0d1117] bg-[#ffb454] shadow-[0_0_0_3px_rgba(255,180,84,0.35)]"
+                class="absolute top-1/2 left-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white bg-city-cta shadow-[0_0_0_3px_rgba(255,180,84,0.35)]"
               />
             </div>
-            <figcaption class="px-3 py-2 text-xs text-[#9aa7b4]">
+            <figcaption class="px-3 py-2 text-xs text-city-muted">
               {{ label('mapCredit') }}: © {{ label('osm') }} ({{ label('odbl') }})
             </figcaption>
           </figure>
@@ -272,7 +272,7 @@ useJsonLd(() => {
           >
             <NuxtLink
               :to="localePath({ name: 'sights-slug', params: { slug: item.slug } })"
-              class="group block overflow-hidden rounded-xl border border-[#30363d] bg-[#161b22] no-underline hover:border-[#ffb454]"
+              class="group block overflow-hidden rounded-xl border border-city-line bg-city-surface shadow-city no-underline hover:border-city-accent"
             >
               <img
                 v-if="item.thumb"
@@ -283,14 +283,14 @@ useJsonLd(() => {
                 loading="lazy"
                 class="block aspect-video w-full object-cover"
               >
-              <span class="block px-3 py-2.5 text-sm font-semibold text-[#e6edf3] group-hover:text-[#ffb454]">{{ name(item) }}</span>
+              <span class="block px-3 py-2.5 text-sm font-semibold text-city-ink group-hover:text-city-accent">{{ name(item) }}</span>
             </NuxtLink>
           </li>
         </ul>
         <p class="mt-5">
           <NuxtLink
             :to="localePath({ name: 'sights' })"
-            class="font-semibold text-[#ffb454] no-underline hover:underline"
+            class="font-semibold text-city-accent no-underline hover:underline"
           >
             ← {{ label('allSights') }}
           </NuxtLink>

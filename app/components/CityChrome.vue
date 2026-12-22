@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Fixed top bar shared by the layer's own pages: logo pill, section nav, language switcher.
+// Fixed top bar shared by the layer's own pages: logo pill, section nav, language switcher, theme button.
 const config = useRuntimeConfig()
 const { locale } = useI18n()
 const portalHref = computed(() => {
@@ -12,11 +12,14 @@ const portalHref = computed(() => {
   <div>
     <a
       :href="portalHref"
-      class="fixed top-3 left-3 z-20 rounded-full border border-[#30363d] bg-[#0d1117]/80 px-3.5 py-1.5 text-[13px] font-extrabold tracking-[0.04em] text-[#e6edf3] no-underline backdrop-blur-md hover:border-[#ffb454]"
+      class="fixed top-3 left-3 z-20 rounded-full border border-city-line bg-city-surface/90 px-3.5 py-1.5 text-[13px] font-extrabold tracking-[0.04em] text-city-ink no-underline shadow-city backdrop-blur-sm hover:border-city-accent"
     >
-      3D<b class="text-[#ffb454]">CITY</b>.LIVE
+      3D<b class="text-city-accent">CITY</b>.LIVE
     </a>
     <CityNav />
-    <CityLanguageSwitcher />
+    <div class="fixed top-3 right-3 z-20 flex items-center gap-2">
+      <CityLanguageSwitcher />
+      <CityThemeToggle />
+    </div>
   </div>
 </template>

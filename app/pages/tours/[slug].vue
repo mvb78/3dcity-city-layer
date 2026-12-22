@@ -97,11 +97,11 @@ useJsonLd(() => {
     >
       <nav
         aria-label="Breadcrumb"
-        class="mb-5 flex flex-wrap items-center gap-1.5 text-sm text-[#9aa7b4]"
+        class="mb-5 flex flex-wrap items-center gap-1.5 text-sm text-city-muted"
       >
         <NuxtLink
           :to="localePath('/')"
-          class="text-[#9aa7b4] no-underline hover:text-[#ffb454]"
+          class="text-city-muted no-underline hover:text-city-accent"
         >
           {{ label('breadcrumbHome') }}
         </NuxtLink>
@@ -111,26 +111,26 @@ useJsonLd(() => {
         />
         <NuxtLink
           :to="localePath({ name: 'tours' })"
-          class="text-[#9aa7b4] no-underline hover:text-[#ffb454]"
+          class="text-city-muted no-underline hover:text-city-accent"
         >
           {{ label('toursTitle') }}
         </NuxtLink>
       </nav>
 
-      <p class="m-0 text-xs font-bold tracking-[0.12em] text-[#ffb454] uppercase">
+      <p class="m-0 text-xs font-bold tracking-[0.12em] text-city-accent uppercase">
         {{ tour.badge }} {{ label('toursKicker', { city }) }}
       </p>
       <h1 class="mt-2 mb-2 text-[clamp(30px,5vw,48px)] leading-[1.05] font-bold tracking-[-0.02em]">
         {{ text(tour.title) }}
       </h1>
-      <p class="m-0 mb-5 text-lg text-[#9aa7b4]">
+      <p class="m-0 mb-5 text-lg text-city-muted">
         {{ text(tour.sub) }}
       </p>
 
-      <p class="m-0 mb-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-[#c3cdd6]">
-        <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-flag" class="size-4 text-[#ffb454]" />{{ label('tourStops', { n: tour.stops.length }) }}</span>
-        <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-clock" class="size-4 text-[#ffb454]" />{{ label('tourMinutes', { n: tour.minutes }) }}</span>
-        <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-ruler" class="size-4 text-[#ffb454]" />{{ label('tourKm', { n: km }) }}</span>
+      <p class="m-0 mb-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-city-muted">
+        <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-flag" class="size-4 text-city-accent" />{{ label('tourStops', { n: tour.stops.length }) }}</span>
+        <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-clock" class="size-4 text-city-accent" />{{ label('tourMinutes', { n: tour.minutes }) }}</span>
+        <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-ruler" class="size-4 text-city-accent" />{{ label('tourKm', { n: km }) }}</span>
       </p>
 
       <UButton
@@ -138,7 +138,7 @@ useJsonLd(() => {
         external
         size="xl"
         icon="i-lucide-play"
-        class="mb-8 rounded-xl bg-[#ffb454] px-6 py-3.5 font-extrabold text-[#141414] hover:bg-[#ffc478]"
+        class="mb-8 rounded-xl bg-city-cta px-6 py-3.5 font-extrabold text-city-cta-ink hover:bg-city-cta-hover"
       >
         {{ label('tourStart') }}
       </UButton>
@@ -153,7 +153,7 @@ useJsonLd(() => {
               v-for="(stop, index) in tour.stops"
               :id="`stop-${index + 1}`"
               :key="stop.name.de"
-              class="scroll-mt-24 overflow-hidden rounded-xl border border-[#30363d] bg-[#161b22]"
+              class="scroll-mt-24 overflow-hidden rounded-xl border border-city-line bg-city-surface shadow-city"
             >
               <img
                 v-if="stop.image"
@@ -165,19 +165,19 @@ useJsonLd(() => {
                 class="block aspect-video w-full object-cover"
               >
               <div class="p-5">
-                <p class="m-0 text-xs font-bold tracking-[0.12em] text-[#ffb454] uppercase">
+                <p class="m-0 text-xs font-bold tracking-[0.12em] text-city-accent uppercase">
                   {{ label('tourStopN', { n: index + 1 }) }} · {{ stop.stamp }}
                 </p>
                 <h3 class="mt-1 mb-2 text-xl font-bold">
                   {{ text(stop.name) }}
                 </h3>
-                <p class="m-0 text-[16.5px] leading-[1.65] text-[#d0d9e1]">
+                <p class="m-0 text-[16.5px] leading-[1.65] text-city-ink">
                   {{ text(stop.text) }}
                 </p>
                 <NuxtLink
                   v-if="stop.sight"
                   :to="localePath({ name: 'sights-slug', params: { slug: stop.sight } })"
-                  class="mt-3 inline-block text-sm font-semibold text-[#ffb454] no-underline hover:underline"
+                  class="mt-3 inline-block text-sm font-semibold text-city-accent no-underline hover:underline"
                 >
                   {{ label('tourMore') }} →
                 </NuxtLink>
@@ -191,19 +191,19 @@ useJsonLd(() => {
             v-if="tour.map"
             :src="tour.map"
             :alt="label('tourMapAlt', { title: text(tour.title) })"
-            :routes="[{ points: tour.route, color: '#ffb454' }]"
+            :routes="[{ points: tour.route, color: '#e8590c' }]"
             :pins="tour.stops.map((stop, index) => ({ x: stop.pin.x, y: stop.pin.y, label: text(stop.name), to: `#stop-${index + 1}` }))"
             :caption="`${label('mapCredit')}: © ${label('osm')} (${label('odbl')})`"
           />
 
-          <div class="rounded-xl border border-[#30363d] bg-[#161b22] p-4 text-[14.5px] text-[#c3cdd6]">
-            <h2 class="mt-0 mb-2 text-base font-bold text-[#e6edf3]">
+          <div class="rounded-xl border border-city-line bg-city-surface shadow-city p-4 text-[14.5px] text-city-muted">
+            <h2 class="mt-0 mb-2 text-base font-bold text-city-ink">
               {{ label('tourHowTitle') }}
             </h2>
             <p class="m-0 leading-relaxed">
               {{ label('tourHow') }}
             </p>
-            <p class="mt-3 mb-0 text-[13px] text-[#9aa7b4]">
+            <p class="mt-3 mb-0 text-[13px] text-city-muted">
               {{ label('tourNote') }}
             </p>
           </div>
@@ -224,10 +224,10 @@ useJsonLd(() => {
           >
             <NuxtLink
               :to="localePath({ name: 'tours-slug', params: { slug: item.slug } })"
-              class="group block rounded-xl border border-[#30363d] bg-[#161b22] px-4 py-3.5 no-underline hover:border-[#ffb454]"
+              class="group block rounded-xl border border-city-line bg-city-surface shadow-city px-4 py-3.5 no-underline hover:border-city-accent"
             >
-              <span class="block font-bold text-[#e6edf3] group-hover:text-[#ffb454]">{{ item.badge }} {{ text(item.title) }}</span>
-              <span class="block text-[13px] text-[#9aa7b4]">{{ text(item.sub) }}</span>
+              <span class="block font-bold text-city-ink group-hover:text-city-accent">{{ item.badge }} {{ text(item.title) }}</span>
+              <span class="block text-[13px] text-city-muted">{{ text(item.sub) }}</span>
             </NuxtLink>
           </li>
         </ul>
@@ -235,7 +235,7 @@ useJsonLd(() => {
       <p class="mt-6">
         <NuxtLink
           :to="localePath({ name: 'tours' })"
-          class="font-semibold text-[#ffb454] no-underline hover:underline"
+          class="font-semibold text-city-accent no-underline hover:underline"
         >
           ← {{ label('allTours') }}
         </NuxtLink>

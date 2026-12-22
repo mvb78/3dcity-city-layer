@@ -96,57 +96,58 @@ useJsonLd(() => home.value && {
     <CityChrome />
 
     <template v-if="home">
-      <header class="relative grid min-h-[88svh] place-items-end justify-items-start bg-black">
-        <img
-          :src="home.hero.image"
-          :alt="home.hero.imageAlt"
-          class="absolute inset-0 h-full w-full object-cover object-[32%_center] opacity-92"
-          fetchpriority="high"
-        >
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.4),transparent_35%,rgba(13,17,23,0.9)_88%)]"
-        />
-        <div class="relative z-10 max-w-[760px] px-6 pt-28 pb-14">
-          <UBadge
-            variant="solid"
-            color="primary"
-            class="rounded-full bg-[#ffb454] px-2.5 py-1 text-xs font-bold tracking-[0.12em] text-[#111] uppercase"
-          >
-            {{ home.hero.kicker }}
-          </UBadge>
-
-          <h1 class="mt-4 mb-3 text-[clamp(38px,7vw,76px)] leading-[1.02] font-bold tracking-[-0.03em] text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.95)]">
-            {{ home.hero.heading }}
-          </h1>
-
-          <ContentRenderer :value="home" />
-
-          <div class="mt-5 flex flex-wrap gap-3">
-            <UButton
-              :to="localePath('/world')"
-              size="xl"
-              color="primary"
+      <header class="px-5 pt-32 pb-14 md:pt-28 md:pb-20">
+        <div class="mx-auto grid max-w-[1080px] grid-cols-1 items-center gap-8 md:grid-cols-[1.05fr_0.95fr] md:gap-10">
+          <div class="flex flex-col justify-center">
+            <UBadge
               variant="solid"
-              icon="i-lucide-play"
-              class="rounded-xl bg-[#ffb454] px-6 py-3.5 text-lg font-extrabold text-[#141414] hover:bg-[#ffc478]"
+              color="primary"
+              class="w-fit rounded-full bg-city-cta px-2.5 py-1 text-xs font-bold tracking-[0.12em] text-city-cta-ink uppercase"
             >
-              {{ home.hero.ctaLabel }}
-            </UButton>
+              {{ home.hero.kicker }}
+            </UBadge>
+
+            <h1 class="mt-4 mb-3 text-[clamp(38px,7vw,68px)] leading-none font-extrabold tracking-[-0.03em] text-sky-ink">
+              {{ home.hero.heading }}
+            </h1>
+
+            <ContentRenderer :value="home" />
+
+            <div class="mt-5 flex flex-wrap gap-3">
+              <UButton
+                :to="localePath('/world')"
+                size="xl"
+                color="primary"
+                variant="solid"
+                icon="i-lucide-play"
+                class="rounded-xl bg-city-cta px-6 py-3.5 text-lg font-extrabold text-city-cta-ink hover:bg-city-cta-hover"
+              >
+                {{ home.hero.ctaLabel }}
+              </UButton>
+            </div>
+
+            <p class="mt-3 mb-0 text-[13px] text-sky-muted">
+              {{ home.hero.note }}
+            </p>
+            <p class="mt-2 mb-0 text-[13px] text-sky-muted">
+              {{ home.hero.livebar }}
+            </p>
+            <!-- Keeps its line before the weather arrives, so nothing jumps. -->
+            <p class="mt-2 mb-0 min-h-[1lh] text-[13px] font-semibold text-sky-brand">
+              {{ weatherLine }}
+            </p>
           </div>
 
-          <p class="mt-3 mb-0 text-[13px] text-[#9aa7b4]">
-            {{ home.hero.note }}
-          </p>
-          <p class="mt-2 mb-0 text-[13px] text-[#9aa7b4]">
-            {{ home.hero.livebar }}
-          </p>
-          <!-- Keeps its line before the weather arrives, so nothing jumps. -->
-          <p
-            class="mt-2 mb-0 min-h-[1lh] text-[13px] font-medium text-[#ffb454]"
-          >
-            {{ weatherLine }}
-          </p>
+          <figure class="m-0 overflow-hidden rounded-3xl border border-city-line bg-city-surface p-3 shadow-city">
+            <img
+              :src="home.hero.image"
+              :alt="home.hero.imageAlt"
+              width="1280"
+              height="720"
+              class="block aspect-video w-full rounded-2xl object-cover"
+              fetchpriority="high"
+            >
+          </figure>
         </div>
       </header>
 
