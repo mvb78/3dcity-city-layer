@@ -41,6 +41,14 @@ export default defineEventHandler(async (event) => {
     pages.push(new Map(available.map(locale => [locale, `${cityPath('sights', locale, defaultLocale)}/${item.slug}`])))
   }
 
+  const tours: Array<{ slug: string }> = await (queryCollection as any)(event, 'tours').select('slug').all()
+  if (tours.length > 0) {
+    pages.push(new Map(locales.map(locale => [locale, cityPath('tours', locale, defaultLocale)])))
+    for (const item of tours) {
+      pages.push(new Map(locales.map(locale => [locale, `${cityPath('tours', locale, defaultLocale)}/${item.slug}`])))
+    }
+  }
+
   const href = (path: string, locale: string) => {
     const prefix = locale === defaultLocale ? '' : `/${locale}`
     return escapeXml(`${base}${prefix}${path === '/' && prefix ? '' : path}`)

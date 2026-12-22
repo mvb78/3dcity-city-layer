@@ -92,7 +92,11 @@ export default defineNuxtConfig({
         'lucide:star',
         'lucide:trees',
         'lucide:x',
-        'lucide:zoom-in'
+        'lucide:zoom-in',
+        'lucide:route',
+        'lucide:clock',
+        'lucide:ruler',
+        'lucide:flag'
       ]
     }
   },

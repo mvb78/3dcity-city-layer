@@ -1,6 +1,6 @@
 import { queryCollection } from '@nuxt/content/server'
 import type { CityHomeDoc, HighlightItem, SpecialItem } from '../../shared/types'
-import type { SightItem } from '../../shared/city-data'
+import type { SightItem, TourItem } from '../../shared/city-data'
 import { cityPath } from '../../shared/routes'
 
 const byOrder = (a: { order?: number }, b: { order?: number }) => (a.order ?? 10) - (b.order ?? 10)
@@ -23,9 +23,11 @@ export default defineEventHandler(async (event) => {
 
   const sights: SightItem[] = (await query(event, 'sights').all())
     .filter((item: SightItem) => item.page).sort(byOrder)
+  const tours: TourItem[] = (await query(event, 'tours').all()).sort(byOrder)
   const liveCount = Number(await query(event, 'liveData').count())
   const prefix = lang === defaultLocale ? '' : `/${lang}`
   const sightsIndex = `${base}${prefix}${cityPath('sights', lang, defaultLocale)}`
+  const toursIndex = `${base}${prefix}${cityPath('tours', lang, defaultLocale)}`
   const liveIndex = `${base}${prefix}${cityPath('liveData', lang, defaultLocale)}`
 
   const lines = [
@@ -50,6 +52,15 @@ export default defineEventHandler(async (event) => {
           '',
           `- [All sights](${sightsIndex}): directory by category with a link into the 3D world for every place`,
           ...sights.map(item => `- [${item.name[lang] || item.name.de}](${sightsIndex}/${item.slug}): ${item.kind[lang] || item.kind.de}`),
+          ''
+        ]
+      : []),
+    ...(tours.length > 0
+      ? [
+          '## Stamp tours',
+          '',
+          `- [All tours](${toursIndex}): guided walks through the city with stops, route, duration and a link that starts the tour in the 3D world`,
+          ...tours.map(item => `- [${item.title[lang] || item.title.de}](${toursIndex}/${item.slug}): ${item.sub[lang] || item.sub.de}, ${item.stops.length} stops, about ${item.minutes} min on foot (start in the 3D world: ${world}/?${item.worldQuery}&lang=${lang})`),
           ''
         ]
       : []),

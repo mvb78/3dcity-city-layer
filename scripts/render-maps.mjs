@@ -5,8 +5,9 @@
  *   node render-maps.mjs
  *
  * Reads content/7.sights, writes public/images/sights/<slug>-map.webp (800x450, about 440 m wide) and
- * public/images/sights/_overview.webp. The OSM answer is kept in .data/osm-maps.json; delete it for
- * fresh data. Credit on the page: © OpenStreetMap contributors (ODbL). Needs Google Chrome.
+ * public/images/sights/_overview.webp; for the tours (content/9.tours) public/images/tours/<slug>-map.webp and, with
+ * several tours, _overview.webp. The OSM answer is kept in .data/osm-maps.json; delete it for
+ * fresh data. `--tours` renders only the tour maps. Credit on the page: © OpenStreetMap contributors (ODbL). Needs Google Chrome.
  */
 import fs from 'node:fs'
 import os from 'node:os'
@@ -20,11 +21,20 @@ const OUT = 'public/images/sights'
 const sights = fs.readdirSync('content/7.sights').filter(f => f.endsWith('.json'))
   .map(f => JSON.parse(fs.readFileSync(path.join('content/7.sights', f), 'utf8'))).filter(s => s.page)
 const frame = overviewFrame(sights)
+// Maps of the stamp tours (content/9.tours, written by sync-world.mjs): one per tour and one of all.
+const tours = fs.existsSync('content/9.tours')
+  ? fs.readdirSync('content/9.tours').filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join('content/9.tours', f), 'utf8')))
+  : []
+const frames = [frame, ...tours.flatMap(t => [t.frame, t.frameAll])]
 
 async function loadOsm() {
-  const p = projection(frame.lat, frame.lon)
-  const [w, h] = [OVERVIEW.width, OVERVIEW.height].map(v => v / 2 * frame.metresPerPixel + 300)
-  const bbox = [p.lat(h), p.lon(-w), p.lat(-h), p.lon(w)].map(v => v.toFixed(5)).join(',')
+  // One request for all maps: the box around every section.
+  const box = frames.map((f) => {
+    const p = projection(f.lat, f.lon)
+    const [w, h] = [OVERVIEW.width, OVERVIEW.height].map(v => v / 2 * f.metresPerPixel + 300)
+    return [p.lat(h), p.lon(-w), p.lat(-h), p.lon(w)]
+  })
+  const bbox = [Math.min(...box.map(b => b[0])), Math.min(...box.map(b => b[1])), Math.max(...box.map(b => b[2])), Math.max(...box.map(b => b[3]))].map(v => v.toFixed(5)).join(',')
   if (fs.existsSync(CACHE)) {
     const cached = JSON.parse(fs.readFileSync(CACHE, 'utf8'))
     if (cached.bbox === bbox) return cached.elements
@@ -119,10 +129,19 @@ const open = async (width, height) => {
     await page.shot(path.join(OUT, file), { quality: 80 })
   }
 }
-await (await open(OVERVIEW.width, OVERVIEW.height))('_overview.webp', frame)
+const onlyTours = process.argv.includes('--tours')
+if (!onlyTours) await (await open(OVERVIEW.width, OVERVIEW.height))('_overview.webp', frame)
 const small = await open(800, 450)
-for (const s of sights) await small(`${s.slug}-map.webp`, { lat: s.lat, lon: s.lon, metresPerPixel: 0.55, labels: true })
+for (const s of onlyTours ? [] : sights) await small(`${s.slug}-map.webp`, { lat: s.lat, lon: s.lon, metresPerPixel: 0.55, labels: true })
+if (tours.length) {
+  fs.mkdirSync('public/images/tours', { recursive: true })
+  const big = await open(OVERVIEW.width, OVERVIEW.height)
+  const dir = OUT.replace(/sights$/, 'tours')
+  // `open` writes below OUT; tour maps go next to it.
+  for (const t of tours) await big(path.relative(OUT, path.join(dir, `${t.slug}-map.webp`)), { ...t.frame, labels: true })
+  if (tours.length > 1) await big(path.relative(OUT, path.join(dir, '_overview.webp')), { ...tours[0].frameAll, labels: true })
+}
 await chrome.close()
 fs.rmSync(dir, { recursive: true, force: true })
-console.log(`${sights.length} maps and the overview`)
+console.log(`${sights.length} maps and the overview, ${tours.length} tour maps`)
 process.exit(0)

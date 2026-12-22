@@ -12,7 +12,8 @@ Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](h
 - Shared legal pages in `content/<locale>/2.pages/` (imprint, privacy). Data processing the privacy page must name, keep both in step: [Open-Meteo](https://open-meteo.com/en/terms) is called from the visitor's browser for the temperature on the home page, and the 3D world shows other visitors live (multiplayer: name, figure, position, held in memory only)
 - Page **Live-Daten** (`/live-daten`, `/en/live-data`, `/fr/donnees-en-direct`, `/nl/live-data`): every live data feed of the 3D world with source, licence and update interval
 - Pages **Sehenswürdigkeiten** (`/sehenswuerdigkeiten`, `/en/sights`, `/fr/curiosites`, `/nl/bezienswaardigheden`): directory by category plus one page per sight with Wikipedia text, picture from the 3D world, map and a link straight to the place in the world; a teaser on the home page, `CityNav` in the top bar and footer links
-- Scripts for the city repositories (`scripts/`): `sync-world.mjs`, `capture-sights.mjs`, `render-maps.mjs`
+- Pages **Touren** (`/touren`, `/en/tours`, `/fr/visites`, `/nl/tours`): overview with map of all stamp tours of the city, plus one page per tour (`/touren/<slug>`) with the stops in order (text, picture from the 3D world, link to the sight page), route map, length, duration and a button that opens the 3D world at the first stop and starts the tour (`?tour=<id>`)
+- Scripts for the city repositories (`scripts/`): `sync-world.mjs`, `capture-sights.mjs`, `capture-tours.mjs`, `render-maps.mjs`
 - Shared SEO/LLM output: canonical, `hreflang`, Open Graph, JSON-LD, `/robots.txt`, `/sitemap.xml`, `/llms.txt`
 - Shared Nuxt Content collection factory (`@3dcity/city-layer/content` -> `defineCityContentConfig({ locales })`)
 
@@ -56,7 +57,7 @@ export default defineCityContentConfig({
 
 ## Live data and sights
 
-Both sections only appear (navigation, footer, home teaser, sitemap) when the city has content in the generated folders `content/8.live-data/` and `content/7.sights/`. Nothing there is edited by hand: the scripts derive it from the running 3D world of the city (`/cityprofile.json`, `/sights.json`), so the website cannot claim data the world does not have.
+The sections only appear (navigation, footer, home teaser, sitemap) when the city has content in the generated folders `content/8.live-data/`, `content/7.sights/` and `content/9.tours/`. Nothing there is edited by hand: the scripts derive it from the running 3D world of the city (`/cityprofile.json`, `/sights.json`), so the website cannot claim data the world does not have.
 
 ```bash
 # in the city repository
@@ -69,11 +70,22 @@ Hand-made parts live in `sights.config.json` of the city repository, by sight sl
 
 Set `runtimeConfig.public.cityName` (or `NUXT_PUBLIC_CITY_NAME`) to the display name of the city. Localised URLs are defined in `shared/routes.ts`. Pictures are taken in the world with `?gfx=max`; maps are built from OpenStreetMap data (ODbL) with attribution on every page. Live-data licences are researched per source (`scripts/live-catalogue.mjs`); where a source states no open licence, the page says so.
 
+## Tours
+
+The tour pages come from the stamp tours of the 3D world (`/tours.json`, kept in `cities/<city>/tours.json` of `3dcity-engine`), so texts are not kept twice. `sync-world.mjs` writes `content/9.tours/` (generated, do not edit). A city without tours gets no tour pages. Length and duration are worked out from the footpath network of the world (`/walkways.json`, OpenStreetMap) plus one minute per stop. Hand-made parts live in `tours.config.json` of the city repository, by tour id: `query` (added to the world link and to the pictures, e.g. `hour=20.5` for an evening tour), `slug`, `views` (camera `yaw`/`pitch`/`e`/`n` for a stop number whose standing point looks at a wall).
+
+```bash
+node node_modules/@3dcity/city-layer/scripts/sync-world.mjs --world=https://world.<city>.3dcity.live
+node node_modules/@3dcity/city-layer/scripts/render-maps.mjs --tours     # tour maps only
+node node_modules/@3dcity/city-layer/scripts/capture-tours.mjs --world=https://world.<city>.3dcity.live [--only=slug] [--stops=3]
+node node_modules/@3dcity/city-layer/scripts/sync-world.mjs --world=…    # again, to pick up pictures and maps
+```
+
 ## SEO & LLM discoverability
 
 Each city only has to provide two things:
 
-1. `i18n.baseUrl` in its `nuxt.config.ts` (see above): the public origin used for canonical, `hreflang`, Open Graph, sitemap and `llms.txt` URLs. The sitemap also lists the live-data and sight pages (with `hreflang`) and gives every URL a `lastmod` (date of the last deploy or build); `llms.txt` lists all sights and the live-data page. Sight pages carry `TouristAttraction` and `BreadcrumbList` JSON-LD, the directory an `ItemList`, the live-data page an `ItemList` of `Dataset`. Override with `NUXT_PUBLIC_I18N_BASE_URL`.
+1. `i18n.baseUrl` in its `nuxt.config.ts` (see above): the public origin used for canonical, `hreflang`, Open Graph, sitemap and `llms.txt` URLs. The sitemap also lists the live-data and sight pages (with `hreflang`) and gives every URL a `lastmod` (date of the last deploy or build); `llms.txt` lists all sights, the tours and the live-data page. Tour pages carry `TouristTrip` (with the stops as `itinerary`) and `BreadcrumbList` JSON-LD. Sight pages carry `TouristAttraction` and `BreadcrumbList` JSON-LD, the directory an `ItemList`, the live-data page an `ItemList` of `Dataset`. Override with `NUXT_PUBLIC_I18N_BASE_URL`.
 2. `public/images/og.jpg` (1200×630): the preview image for shared links.
 
 `/images/**` and `/icons/**` are cached for one day. Titles and descriptions come from the city's content files. `/llms.txt` describes the city website and points to the `llms.txt` of the 3D world (`NUXT_PUBLIC_ENGINE_URL`), which lists all places. City repositories that use `nuxt generate` should add `/robots.txt`, `/sitemap.xml` and `/llms.txt` to their `nitro.prerender.routes`.

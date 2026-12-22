@@ -52,3 +52,46 @@ export interface LiveFeature {
 export const SIGHT_CATEGORIES = [
   'landmarks', 'churches', 'museums', 'squares', 'fountains', 'gates', 'culture', 'art', 'memorials'
 ] as const
+
+export interface TourStop {
+  name: Localized
+  text: Localized
+  stamp: string
+  lat: number
+  lon: number
+  at: { e: number, n: number }
+  look: { e: number, n: number }
+  /** Slug of the sight page of this stop, if the sight has one. */
+  sight?: string
+  image?: string
+  thumb?: string
+  /** Position in percent on the map of the tour and on the map of all tours. */
+  pin: { x: number, y: number }
+  pinAll: { x: number, y: number }
+}
+
+export interface MapFrame {
+  lat: number
+  lon: number
+  metresPerPixel: number
+}
+
+export interface TourItem {
+  slug: string
+  /** Id of the tour in the 3D world (`?tour=<id>`). */
+  id: string
+  order: number
+  badge: string
+  title: Localized
+  sub: Localized
+  metres: number
+  minutes: number
+  /** Query of the link that opens the world at the first stop and starts the tour. */
+  worldQuery: string
+  map?: string
+  frame: MapFrame
+  frameAll: MapFrame
+  route: number[][]
+  routeAll: number[][]
+  stops: TourStop[]
+}
