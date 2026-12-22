@@ -29,6 +29,7 @@ const features = await useCityFeatures()
 const label = useCityLabel()
 const cityPages = computed(() => [
   ...(features.value.sights ? [{ label: label('navSights'), name: 'sights' }] : []),
+  ...(features.value.tours ? [{ label: label('navTours'), name: 'tours' }] : []),
   ...(features.value.live ? [{ label: label('navLive'), name: 'live-data' }] : [])
 ])
 

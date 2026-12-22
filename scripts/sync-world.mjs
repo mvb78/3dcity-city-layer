@@ -1,22 +1,25 @@
 #!/usr/bin/env node
 /**
- * Writes the content of "Live data" and "Sights" from the running 3D world of the city:
+ * Writes the content of "Live data", "Sights" and "Tours" from the running 3D world of the city:
  *
  *   node sync-world.mjs --world=https://world.aachen.3dcity.live
  *
  *   /cityprofile.json -> content/8.live-data/<slug>.json (see live-catalogue.mjs)
  *   /sights.json      -> content/7.sights/<slug>.json
+ *   /tours.json       -> content/9.tours/<slug>.json (see tours.mjs), only in cities with tours
  *
- * Both folders are generated: do not edit them, run this again. What is made by hand lives in
+ * These folders are generated: do not edit them, run this again. What is made by hand lives in
  * `sights.config.json` of the city repository, by sight slug:
  *   { "texts": { "en": "…" }, "names": { "en": "…" }, "category": "…", "kind": { "de": "…" }, "page": false, "image": false, "view": {…} }
  * `texts` are translations of the German Wikipedia text, used only where Wikipedia has no article
- * in that language; `rev` is the German revision they were made from.
+ * in that language; `rev` is the German revision they were made from. For the tours it is
+ * `tours.config.json`, by tour id: { "query": "hour=21.5", "slug": "…", "views": { "2": {…} } }.
  */
-import { overviewFrame, overviewPin } from './geo.mjs'
+import { overviewFrame, overviewPin, utmToLatLon } from './geo.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { liveFeatures } from './live-catalogue.mjs'
+import { tourPages } from './tours.mjs'
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split(/=(.*)/s)))
 const WORLD = String(args.world || '').replace(/\/+$/, '')
@@ -32,19 +35,6 @@ const get = async (file) => {
 /** Same rule as poiSlugify in 3dcity-engine (server/server.mjs), so ?poi=<slug> finds the place. */
 const slugify = s => String(s ?? '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
-
-function utmToLatLon(e, n, zone) {
-  const a = 6378137, f = 1 / 298.257223563, k0 = 0.9996, e2 = f * (2 - f), ep2 = e2 / (1 - e2)
-  const x = e - 500000, mu = n / k0 / (a * (1 - e2 / 4 - 3 * e2 ** 2 / 64 - 5 * e2 ** 3 / 256))
-  const e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2))
-  const phi = mu + (3 * e1 / 2 - 27 * e1 ** 3 / 32) * Math.sin(2 * mu) + (21 * e1 ** 2 / 16 - 55 * e1 ** 4 / 32) * Math.sin(4 * mu)
-    + (151 * e1 ** 3 / 96) * Math.sin(6 * mu)
-  const s = Math.sin(phi), c = Math.cos(phi), t = Math.tan(phi)
-  const N = a / Math.sqrt(1 - e2 * s ** 2), T = t ** 2, C = ep2 * c ** 2, R = a * (1 - e2) / (1 - e2 * s ** 2) ** 1.5, D = x / (N * k0)
-  const lat = phi - (N * t / R) * (D ** 2 / 2 - (5 + 3 * T + 10 * C - 4 * C ** 2 - 9 * ep2) * D ** 4 / 24)
-  const lon = (D - (1 + 2 * T + C) * D ** 3 / 6) / c
-  return [lat * 180 / Math.PI, zone * 6 - 183 + lon * 180 / Math.PI].map(v => Math.round(v * 1e6) / 1e6)
-}
 
 // Kinds of the info boards; German is the key the engine uses.
 const KIND = {
@@ -159,8 +149,16 @@ if (pages.length) {
 }
 writeAll('content/7.sights', [...items.values()])
 
+const [tourDoc, walk] = await Promise.all(['tours.json', 'walkways.json'].map(get))
+const tours = tourPages({
+  doc: tourDoc?.city === profile.slug ? tourDoc : null, walk, sights: items, zone: profile.utmZone || 32, slugify, langs: LANGS,
+  config: fs.existsSync('tours.config.json') ? JSON.parse(fs.readFileSync('tours.config.json', 'utf8')) : {}
+})
+if (tours.length || fs.existsSync('content/9.tours')) writeAll('content/9.tours', tours)
+
 console.log(`${profile.name}: ${live.length} live features, ${items.size} sights, ${pages.length} with a page`)
 for (const l of LANGS) console.log(`  ${l}: ${pages.filter(i => i.texts[l]).length} texts, ${pages.filter(i => i.texts[l]?.translated).length} translated`)
 if (unknownKinds.size) console.warn('kinds without translation:', [...unknownKinds].join(', '))
 const noImage = pages.filter(i => !i.image)
 if (noImage.length) console.warn(`${noImage.length} pages without image: run capture-sights.mjs, then this script again`)
+for (const t of tours) console.log(`tour ${t.slug}: ${t.stops.length} stops, ${t.metres} m, ${t.minutes} min, ${t.stops.filter(i => i.image).length} pictures${t.map ? '' : ', no map'}`)

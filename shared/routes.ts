@@ -1,6 +1,6 @@
 /**
  * Localised paths of the pages the layer adds. Used by the i18n config (route names
- * `live-data`, `sights`, `sights-slug`) and by the server routes (sitemap, llms.txt).
+ * `live-data`, `sights`, `sights-slug`, `tours`, `tours-slug`) and by the server routes (sitemap, llms.txt).
  */
 export const CITY_PATHS = {
   liveData: {
@@ -14,6 +14,12 @@ export const CITY_PATHS = {
     en: '/sights',
     fr: '/curiosites',
     nl: '/bezienswaardigheden'
+  },
+  tours: {
+    de: '/touren',
+    en: '/tours',
+    fr: '/visites',
+    nl: '/tours'
   }
 } as const satisfies Record<string, Record<string, string>>
 
@@ -23,6 +29,10 @@ export const CITY_I18N_PAGES: Record<string, Record<string, string>> = {
   'sights': { ...CITY_PATHS.sights },
   'sights-slug': Object.fromEntries(
     Object.entries(CITY_PATHS.sights).map(([code, path]) => [code, `${path}/[slug]`])
+  ),
+  'tours': { ...CITY_PATHS.tours },
+  'tours-slug': Object.fromEntries(
+    Object.entries(CITY_PATHS.tours).map(([code, path]) => [code, `${path}/[slug]`])
   )
 }
 

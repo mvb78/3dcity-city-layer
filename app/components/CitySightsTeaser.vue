@@ -12,7 +12,7 @@ const featured = computed(() =>
 
 <template>
   <section
-    v-if="featured.length > 0 || features.live"
+    v-if="featured.length > 0 || features.live || features.tours"
     class="pt-14"
     :aria-label="label('featuredTitle')"
   >
@@ -54,9 +54,24 @@ const featured = computed(() =>
     </template>
 
     <NuxtLink
+      v-if="features.tours"
+      :to="localePath({ name: 'tours' })"
+      class="mt-6 flex items-center gap-3 rounded-xl border border-[#30363d] bg-[#161b22] px-4 py-3.5 no-underline hover:border-[#ffb454]"
+    >
+      <UIcon
+        name="i-lucide-route"
+        class="size-5 shrink-0 text-[#ffb454]"
+      />
+      <span>
+        <span class="block text-[15px] font-semibold text-[#e6edf3]">{{ label('tourTeaser') }}</span>
+        <span class="block text-[13px] text-[#9aa7b4]">{{ label('tourTeaserText') }}</span>
+      </span>
+    </NuxtLink>
+
+    <NuxtLink
       v-if="features.live"
       :to="localePath({ name: 'live-data' })"
-      class="mt-6 flex items-center gap-3 rounded-xl border border-[#30363d] bg-[#161b22] px-4 py-3.5 no-underline hover:border-[#ffb454]"
+      class="mt-3 flex items-center gap-3 rounded-xl border border-[#30363d] bg-[#161b22] px-4 py-3.5 no-underline hover:border-[#ffb454]"
     >
       <UIcon
         name="i-lucide-radio"

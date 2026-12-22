@@ -8,6 +8,7 @@ const getRouteBaseName = useRouteBaseName()
 
 const items = computed(() => [
   ...(features.value.sights ? [{ name: 'sights', label: label('navSights'), icon: 'i-lucide-landmark' }] : []),
+  ...(features.value.tours ? [{ name: 'tours', label: label('navTours'), icon: 'i-lucide-route' }] : []),
   ...(features.value.live ? [{ name: 'live-data', label: label('navLive'), icon: 'i-lucide-radio' }] : [])
 ])
 
