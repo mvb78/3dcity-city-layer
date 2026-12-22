@@ -2,8 +2,10 @@
 /**
  * Maps from OpenStreetMap data as plain pictures, so a visitor's browser never calls a tile server:
  *
- *   node render-maps.mjs
+ *   node render-maps.mjs [--region=europe/germany/nordrhein-westfalen/koeln-regbez]
  *
+ * With `--region` the data comes from the Geofabrik extract of that region (osm-extract.mjs): downloaded once, read
+ * locally. Without it, or when the download fails, the public Overpass servers are asked, which are often overloaded.
  * Reads content/7.sights, writes public/images/sights/<slug>-map.webp (800x450, about 440 m wide) and
  * public/images/sights/_overview.webp; for the tours (content/9.tours) public/images/tours/<slug>-map.webp and, with
  * several tours, _overview.webp. The OSM answer is kept in .data/osm-maps.json; delete it for
@@ -15,7 +17,9 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { launchChrome } from './chrome.mjs'
 import { OVERVIEW, overviewFrame, projection } from './geo.mjs'
+import { extractFile, readExtract } from './osm-extract.mjs'
 
+const REGION = process.argv.find(a => a.startsWith('--region='))?.slice(9)
 const CACHE = '.data/osm-maps.json'
 const OUT = 'public/images/sights'
 const sights = fs.readdirSync('content/7.sights').filter(f => f.endsWith('.json'))
@@ -39,6 +43,46 @@ function boxOf({ lat, lon, metresPerPixel }, { width, height }, margin) {
   return [p.lat(h), p.lon(-w), p.lat(-h), p.lon(w)].map(v => v.toFixed(5)).join(',')
 }
 
+const STREETS = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'living_street', 'pedestrian']
+const PATHS = ['service', 'footway', 'path', 'steps', 'cycleway']
+const isDetail = t => !!t.building || PATHS.includes(t.highway)
+
+/** The same selection as the Overpass query below. */
+function wanted(type, t) {
+  if (t.building) return true
+  if (type === 'relation') return t.leisure === 'park' || t.landuse === 'forest' || t.natural === 'water'
+  return STREETS.includes(t.highway) || PATHS.includes(t.highway) || t.railway === 'rail' || ['park', 'garden'].includes(t.leisure)
+    || ['grass', 'forest', 'cemetery', 'recreation_ground', 'meadow'].includes(t.landuse) || ['water', 'wood'].includes(t.natural)
+    || ['river', 'canal'].includes(t.waterway)
+}
+
+/** Elements from the regional extract; on wide sections the details only where a close-up map shows them. */
+async function fromExtract(bbox, closeUps) {
+  const elements = readExtract(await extractFile(REGION), bbox.split(',').map(Number), wanted)
+  if (!closeUps) return elements
+  const boxes = closeUps.map(b => b.split(',').map(Number))
+  return elements.filter((e) => {
+    if (!isDetail(e.tags)) return true
+    const points = e.members ? e.members.flatMap(m => m.geometry) : e.geometry
+    const lats = points.map(p => p.lat), lons = points.map(p => p.lon)
+    const [s, w, n, o] = [Math.min(...lats), Math.min(...lons), Math.max(...lats), Math.max(...lons)]
+    return boxes.some(b => s <= b[2] && n >= b[0] && w <= b[3] && o >= b[1])
+  })
+}
+
+async function fromOverpass(query) {
+  for (const host of ['https://overpass-api.de', 'https://overpass.kumi.systems', 'https://overpass.private.coffee']) {
+    const r = await fetch(`${host}/api/interpreter`, {
+      method: 'POST', body: new URLSearchParams({ data: query }),
+      headers: { 'user-agent': '3dcity-city-layer render-maps', 'accept': 'application/json' }, signal: AbortSignal.timeout(120000)
+    }).catch(e => console.warn(String(e.cause || e)))
+    const doc = r?.ok ? await r.json().catch(() => null) : null
+    if (doc?.elements?.length) return doc.elements
+    console.warn(`${host}: no data (HTTP ${r?.status})`)
+  }
+  throw new Error('no Overpass server answered')
+}
+
 async function loadOsm() {
   // One request for all maps: the box around every section.
   const box = frames.map((f) => {
@@ -56,36 +100,29 @@ async function loadOsm() {
         ...(process.argv.includes('--tours') ? [] : sights.map(s => boxOf({ ...s, metresPerPixel: SMALL.metresPerPixel }, SMALL, 40))),
         ...tours.map(t => t.frame).filter(f => f.metresPerPixel <= COARSE).map(f => boxOf(f, OVERVIEW, 40))
       ]
-  const detail = closeUps.map(b => `way["building"](${b});relation["building"](${b});way["highway"~"^(service|footway|path|steps|cycleway)$"](${b});`).join('')
-  const key = `${bbox}${coarse ? ` coarse ${closeUps.join(' ')}` : ''}`
+  const detail = closeUps.map(b => `way["building"](${b});relation["building"](${b});way["highway"~"^(${PATHS.join('|')})$"](${b});`).join('')
+  const key = `${REGION ? `${REGION} ` : ''}${bbox}${coarse ? ` coarse ${closeUps.join(' ')}` : ''}`
   if (fs.existsSync(CACHE)) {
     const cached = JSON.parse(fs.readFileSync(CACHE, 'utf8'))
     if (cached.bbox === key) return cached.elements
   }
   const query = `[out:json][timeout:90][bbox:${bbox}];(${coarse ? detail : 'way["building"];relation["building"];'}`
-    + `way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|pedestrian${coarse ? '' : '|service|footway|path|steps|cycleway'})$"];`
+    + `way["highway"~"^(${[...STREETS, ...(coarse ? [] : PATHS)].join('|')})$"];`
     + 'way["railway"="rail"];way["leisure"~"^(park|garden)$"];relation["leisure"="park"];way["landuse"~"^(grass|forest|cemetery|recreation_ground|meadow)$"];'
     + 'relation["landuse"="forest"];way["natural"~"^(water|wood)$"];relation["natural"="water"];way["waterway"~"^(river|canal)$"];);out geom qt;'
-  for (const host of ['https://overpass-api.de', 'https://overpass.kumi.systems', 'https://overpass.private.coffee']) {
-    const r = await fetch(`${host}/api/interpreter`, {
-      method: 'POST', body: new URLSearchParams({ data: query }),
-      headers: { 'user-agent': '3dcity-city-layer render-maps', 'accept': 'application/json' }, signal: AbortSignal.timeout(120000)
-    }).catch(e => console.warn(String(e.cause || e)))
-    const doc = r?.ok ? await r.json().catch(() => null) : null
-    if (!doc?.elements?.length) { console.warn(`${host}: no data (HTTP ${r?.status})`); continue }
-    const flat = g => g.flatMap(q => [Math.round(q.lat * 1e6) / 1e6, Math.round(q.lon * 1e6) / 1e6])
-    const elements = doc.elements.map((e) => {
-      const t = e.tags || {}
-      const kind = t.building ? 'building' : t.natural === 'water' ? 'water' : t.waterway ? 'river' : t.railway ? 'rail'
-        : t.highway ? (t.highway === 'pedestrian' && t.area === 'yes' ? 'plaza' : t.highway) : 'green'
-      const rings = e.type === 'relation' ? (e.members || []).filter(m => m.geometry).map(m => flat(m.geometry)) : [flat(e.geometry || [])]
-      return { kind, name: t.highway ? t.name : undefined, rings }
-    })
-    fs.mkdirSync('.data', { recursive: true })
-    fs.writeFileSync(CACHE, JSON.stringify({ bbox: key, elements }))
-    return elements
-  }
-  throw new Error('no Overpass server answered')
+  let found = REGION && await fromExtract(bbox, coarse && closeUps).catch(e => console.warn(`${e.message}; asking Overpass instead`))
+  if (!found?.length) found = await fromOverpass(query)
+  const flat = g => g.flatMap(q => [Math.round(q.lat * 1e6) / 1e6, Math.round(q.lon * 1e6) / 1e6])
+  const elements = found.map((e) => {
+    const t = e.tags || {}
+    const kind = t.building ? 'building' : t.natural === 'water' ? 'water' : t.waterway ? 'river' : t.railway ? 'rail'
+      : t.highway ? (t.highway === 'pedestrian' && t.area === 'yes' ? 'plaza' : t.highway) : 'green'
+    const rings = e.type === 'relation' ? (e.members || []).filter(m => m.geometry).map(m => flat(m.geometry)) : [flat(e.geometry || [])]
+    return { kind, name: t.highway ? t.name : undefined, rings }
+  })
+  fs.mkdirSync('.data', { recursive: true })
+  fs.writeFileSync(CACHE, JSON.stringify({ bbox: key, elements }))
+  return elements
 }
 
 /** Runs in the page. */
