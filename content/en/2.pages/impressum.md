@@ -10,9 +10,9 @@ Michael van Bonn
 Mariabrunnstrasse 26  
 52064 Aachen
 
-**Kontakt**
+**Contact**
 
-E-Mail: <info@3dcity.live>
+Email: <info@3dcity.live>
 
 ## Responsible for content pursuant to § 18(2) MStV
 

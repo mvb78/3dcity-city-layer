@@ -1,100 +1,96 @@
 ---
 title: Politique de confidentialité
-description: La version allemande ci-dessous fait foi en cas de divergence.
-updated: "2026-12-22"
+description: "Protection des données sur 3DCITY.LIVE selon le RGPD. La version allemande fait foi en cas de divergence."
+updated: '2026-12-22'
 ---
 
-> La version allemande ci-dessous fait foi en cas de divergence.
+> Traduction. La version allemande (DE dans le choix de la langue) fait foi en cas de divergence.
 
-## Datenschutzerklärung
-
-## 1. Verantwortliche Stelle
+## 1. Responsable du traitement
 
 Michael van Bonn  
 Mariabrunnstrasse 26  
-52064 Aachen
-E-Mail: <info@3dcity.live>
+52064 Aachen, Allemagne  
+E-mail : <info@3dcity.live>
 
-## 2. Hosting
+## 2. Hébergement
 
-Diese Website wird auf einem eigenen Server betrieben (Hosting durch die
-Ludulicious B.V.). Beim Aufruf der Seiten werden durch den Server automatisch
-sogenannte Logfiles erstellt, die folgende Daten enthalten können:
-IP-Adresse des anfragenden Geräts, Datum und Uhrzeit des Zugriffs, aufgerufene
-Seite/Datei, übertragene Datenmenge, Meldung über erfolgreichen Abruf
-(HTTP-Status), Referrer-URL sowie Browser- und Betriebssystem-Kennung
-(User-Agent).
+Ce site est exploité sur un serveur propre (hébergement par Ludulicious B.V.).
+Lors de la consultation des pages, le serveur crée automatiquement des fichiers
+journaux (logs) qui peuvent contenir les données suivantes : adresse IP de
+l’appareil, date et heure de l’accès, page ou fichier consulté, volume de données
+transféré, statut de la requête (statut HTTP), URL de provenance (referrer) ainsi
+qu’identifiant du navigateur et du système d’exploitation (user agent).
 
-Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO
-(berechtigtes Interesse an einer sicheren und funktionsfähigen Bereitstellung
-dieser Website, insbesondere zur Fehleranalyse und zur Abwehr von Angriffen).
-Die Logfiles werden nach 7 Tagen gelöscht. Eine Übermittlung der Logfiles in Drittländer
-findet nicht statt; der Serverstandort liegt in der Europäischen Union.
+Le traitement est fondé sur l’art. 6, par. 1, point f) du RGPD (intérêt légitime à
+une mise à disposition sûre et fonctionnelle de ce site, en particulier pour
+l’analyse des erreurs et la défense contre les attaques). Les fichiers journaux
+sont supprimés après 7 jours. Ces fichiers ne sont pas transférés vers des pays tiers ;
+le serveur se trouve dans l’Union européenne.
 
-## 3. Cookies und lokaler Speicher
+## 3. Cookies et stockage local
 
-Diese Website setzt **keine Tracking-Cookies** und verwendet **keine**
-Webanalyse- oder Marketing-Dienste. Es werden ausschließlich technisch notwendige
-Einträge im lokalen Speicher Ihres Browsers (`localStorage`) verwendet, etwa für
-die gewählte Sprache, das gewählte Design (hell oder dunkel), den Fortschritt bei Stempel-Touren und die Markierung,
-dass Ihnen die Einstiegsseite bereits gezeigt wurde. Diese Speicherung ist für
-die gewünschte Funktion der Website unbedingt erforderlich (Art. 6 Abs. 1 lit. f
-DSGVO bzw. § 25 Abs. 2 TDDDG) und enthält keine personenbezogenen
-Tracking-Profile. Sie können diese Einträge jederzeit in Ihren
-Browser-Einstellungen löschen.
+Ce site ne dépose **aucun cookie de suivi** et n’utilise **aucun** service d’analyse
+d’audience ou de marketing. Seules des entrées techniquement nécessaires sont
+enregistrées dans le stockage local de votre navigateur (`localStorage`), par
+exemple la langue choisie, le thème choisi (clair ou sombre), la progression dans les parcours à tampons et
+l’indication que la page d’accueil vous a déjà été présentée. Ce stockage est
+strictement nécessaire à la fonction souhaitée du site (art. 6, par. 1, point f) du
+RGPD et § 25, al. 2 de la loi allemande TDDDG) et ne contient aucun profil de suivi
+à caractère personnel. Vous pouvez supprimer ces entrées à tout moment dans les
+paramètres de votre navigateur.
 
-## 4. Externe Inhalte und Links
+## 4. Contenus externes et liens
 
-Auf dieser Seite werden keine Karten-Kacheln oder Schriftarten von
-Drittanbietern geladen. Die verlinkte 3D-Welt ist Bestandteil desselben
-Angebots; für ihre Verarbeitung gelten die dortigen Hinweise. Für externe
-Links sind ausschließlich die jeweiligen Betreiber verantwortlich.
+Aucune tuile de carte ni police de caractères n’est chargée auprès de tiers sur ce
+site. Le monde 3D vers lequel nous renvoyons fait partie de la même offre ; ses
+propres mentions s’appliquent à son traitement. Les liens externes relèvent de la
+seule responsabilité de leurs exploitants respectifs.
 
-### Wetterdaten (Open-Meteo)
+### Données météo (Open-Meteo)
 
-Für die aktuelle Temperatur auf der Startseite ruft Ihr Browser die
-Programmierschnittstelle von Open-Meteo direkt auf (OpenMeteo GmbH, Hintere
-Schilligmatte 6, 6463 Bürglen, Schweiz). Dabei werden Ihre IP-Adresse, technische
-Angaben Ihres Browsers und die Koordinaten der dargestellten Stadt übermittelt,
-nicht Ihr eigener Standort. Nach Angaben des Anbieters werden Server-Logdateien
-nach 90 Tagen gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO
-(berechtigtes Interesse an der Anzeige des aktuellen Wetters). Für die Schweiz
-besteht ein Angemessenheitsbeschluss der EU-Kommission. Weitere Informationen:
+Pour afficher la température actuelle sur la page d’accueil, votre navigateur appelle
+directement l’interface d’Open-Meteo (OpenMeteo GmbH, Hintere Schilligmatte 6,
+6463 Bürglen, Suisse). Votre adresse IP, des informations techniques sur votre
+navigateur et les coordonnées de la ville affichée sont alors transmises, mais pas
+votre propre position. Selon le fournisseur, les fichiers journaux du serveur sont
+supprimés après 90 jours. La base juridique est l’art. 6, par. 1, point f) du RGPD
+(intérêt légitime à afficher la météo actuelle). La Suisse fait l’objet d’une décision
+d’adéquation de la Commission européenne. Pour en savoir plus :
 [open-meteo.com/en/terms](https://open-meteo.com/en/terms).
 
-### Mitspieler in der 3D-Welt
+### Autres visiteurs dans le monde 3D
 
-In der verlinkten 3D-Welt sehen sich Besucherinnen und Besucher derselben Stadt
-gegenseitig in Echtzeit. Dazu sendet Ihr Browser über eine WebSocket-Verbindung
-an unseren Server: einen selbst gewählten Anzeigenamen (höchstens 24 Zeichen;
-ohne Eingabe wird „Gast“ mit einer laufenden Nummer vergeben), die gewählte
-Figur, Ihre Position, Blickrichtung und Bewegungsgeschwindigkeit in der Welt
-sowie Emotes, die Sie auslösen. Der Server gibt diese Angaben an die übrigen
-Besucher derselben Stadt weiter; diese sehen Name, Figur und Position. Es gibt
-keinen Chat, Textnachrichten werden verworfen. Die Angaben werden nur im
-Arbeitsspeicher gehalten und nicht dauerhaft gespeichert; sie werden gelöscht,
-sobald Sie die Welt verlassen. Wählen Sie bitte keinen Namen, der Sie
-identifiziert, wenn Sie das nicht möchten. Name und Figur merkt sich Ihr
-Browser im lokalen Speicher (`localStorage`). Die Funktion lässt sich mit dem
-Zusatz `?mp=0` in der Adresse oder im Menü („Mitspieler“) abschalten; dann
-werden keine Positionsdaten gesendet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f
-DSGVO (berechtigtes Interesse an der gemeinsamen Erkundung der Stadt). Die
-technisch notwendige Verbindung (IP-Adresse) unterliegt den Angaben unter
-„Hosting“.
+Dans le monde 3D, les personnes qui visitent la même ville se voient en temps réel.
+Pour cela, votre navigateur envoie à notre serveur, par une connexion WebSocket : un
+nom d’affichage de votre choix (24 caractères au maximum ; sans saisie, « Gast » suivi
+d’un numéro est attribué), le personnage choisi, votre position, la direction de votre
+regard et votre vitesse de déplacement dans le monde, ainsi que les emotes que vous
+déclenchez. Le serveur transmet ces informations aux autres visiteurs de la même
+ville, qui voient votre nom, votre personnage et votre position. Il n’y a pas de
+chat ; les messages texte sont rejetés. Les informations sont conservées uniquement en
+mémoire vive et ne sont pas enregistrées durablement ; elles sont effacées dès que
+vous quittez le monde. Si vous ne souhaitez pas être identifiable, ne choisissez pas
+un nom qui vous identifie. Votre navigateur retient le nom et le personnage dans le
+stockage local (`localStorage`). Vous pouvez désactiver cette fonction en ajoutant
+`?mp=0` à l’adresse ou dans le menu (« Autres joueurs ») ; aucune donnée de position n’est alors
+envoyée. La base juridique est l’art. 6, par. 1, point f) du RGPD (intérêt légitime à
+l’exploration commune de la ville). La connexion techniquement nécessaire (adresse IP)
+relève des indications du point « Hébergement ».
 
-## 5. Ihre Rechte
+## 5. Vos droits
 
-Sie haben jederzeit das Recht auf Auskunft über die zu Ihrer Person gespeicherten
-Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO),
-Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO)
-sowie Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Wenden Sie sich dazu an
-die oben genannte Kontaktadresse.
+Vous disposez à tout moment d’un droit d’accès aux données enregistrées vous
+concernant (art. 15 du RGPD), de rectification (art. 16 du RGPD), d’effacement
+(art. 17 du RGPD), de limitation du traitement (art. 18 du RGPD), à la portabilité
+des données (art. 20 du RGPD) et d’opposition au traitement (art. 21 du RGPD). Pour
+les exercer, écrivez à l’adresse de contact indiquée ci-dessus.
 
-Zudem besteht ein Beschwerderecht bei der zuständigen Aufsichtsbehörde:
-Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen
-(LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf.
+Vous avez également le droit d’introduire une réclamation auprès de l’autorité de
+contrôle compétente : Landesbeauftragte für Datenschutz und Informationsfreiheit
+Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf, Allemagne.
 
-## 6. Aktualität
+## 6. Mise à jour
 
-Diese Datenschutzerklärung hat den Stand Dezember 2026 und wird bei
-wesentlichen Änderungen angepasst.
+La présente politique de confidentialité est à jour en décembre 2026 et sera
+adaptée en cas de modification importante.

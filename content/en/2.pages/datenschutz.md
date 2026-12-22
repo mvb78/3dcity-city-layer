@@ -8,8 +8,8 @@ updated: "2026-12-22"
 
 Michael van Bonn  
 Mariabrunnstrasse 26  
-52064 Aachen
-E-Mail: <info@3dcity.live>
+52064 Aachen, Germany  
+Email: <info@3dcity.live>
 
 ## 2. Hosting
 
@@ -64,7 +64,7 @@ data is kept in memory only and is not stored permanently; it is removed as soon
 as you leave the world. Please do not choose a name that identifies you if you
 do not want that. Your browser remembers name and figure in local storage
 (`localStorage`). You can switch the feature off with `?mp=0` in the address or
-in the menu (“Players”); no position data is sent then. The legal basis is
+in the menu (“Other players”); no position data is sent then. The legal basis is
 Art. 6(1)(f) GDPR (legitimate interest in exploring the city together). The
 technically necessary connection (IP address) is covered by the “Hosting”
 section.
