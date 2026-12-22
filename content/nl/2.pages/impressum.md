@@ -1,57 +1,52 @@
 ---
 title: Impressum
-description: De Duitse tekst hieronder is juridisch bindend.
-updated: "2026-12-22"
+description: "Aanbieder en contactgegevens van 3DCITY.LIVE. De Duitse tekst is juridisch bindend."
+updated: '2026-12-22'
 ---
 
-> De Duitse tekst hieronder is juridisch bindend.
+> Vertaling. De Duitse tekst (DE in de taalkeuze) is juridisch bindend.
 
-## Impressum
-
-## Angaben gemäß § 5 DDG
+## Gegevens volgens § 5 van de Duitse wet DDG
 
 Michael van Bonn  
 Mariabrunnstrasse 26  
-52064 Aachen
+52064 Aachen, Duitsland
 
-**Kontakt**
+**Contact**
 
-E-Mail: <info@3dcity.live>
+E-mail: <info@3dcity.live>
 
-## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+## Verantwoordelijk voor de inhoud volgens § 18 lid 2 MStV
 
 Michael van Bonn  
 Mariabrunnstrasse 26  
-52064 Aachen
+52064 Aachen, Duitsland
 
-## Haftung für Inhalte
+## Aansprakelijkheid voor inhoud
 
-Die Inhalte dieser Website wurden mit Sorgfalt erstellt. Für die Richtigkeit,
-Vollständigkeit und Aktualität der Inhalte — insbesondere der aus offenen Daten
-(z. B. OpenStreetMap, amtliche Geodaten, Fahrplandaten) abgeleiteten Darstellungen —
-übernehmen wir jedoch keine Gewähr. Als Diensteanbieter sind wir für eigene
-Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind
-nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu
-überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit
-hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von
-Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.
+De inhoud van deze website is met zorg samengesteld. Wij staan echter niet in voor de
+juistheid, volledigheid en actualiteit ervan, in het bijzonder niet voor weergaven
+die zijn afgeleid van open data (bijvoorbeeld OpenStreetMap, officiële geodata,
+dienstregelingen). Als dienstverlener zijn wij volgens de algemene wetten
+verantwoordelijk voor onze eigen inhoud op deze pagina's. Wij zijn niet verplicht om
+doorgegeven of opgeslagen informatie van derden te controleren of te zoeken naar
+omstandigheden die op onrechtmatige activiteiten wijzen. Verplichtingen om informatie
+te verwijderen of te blokkeren op grond van de algemene wetten blijven onverlet.
 
-## Haftung für Links
+## Aansprakelijkheid voor links
 
-Unsere Website enthält Links zu externen Websites Dritter (u. a. den
-Stadt-Subdomains und den verlinkten Datenquellen), auf deren Inhalte wir keinen
-Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige
-Anbieter oder Betreiber verantwortlich. Rechtswidrige Inhalte waren zum Zeitpunkt
-der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der
-verlinkten Seiten ist ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht
-zumutbar; bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links
-umgehend entfernen.
+Onze website bevat links naar externe websites van derden (onder andere de subdomeinen
+van de steden en de gelinkte databronnen), op de inhoud waarvan wij geen invloed
+hebben. Voor de inhoud van de gelinkte pagina's is altijd de betreffende aanbieder of
+beheerder verantwoordelijk. Op het moment van linken was geen onrechtmatige inhoud
+herkenbaar. Een permanente controle van de gelinkte pagina's is zonder concrete
+aanwijzingen voor een overtreding niet redelijk; zodra wij van een overtreding op de
+hoogte zijn, verwijderen wij de betreffende links onmiddellijk.
 
-## Urheberrecht
+## Auteursrecht
 
-Die durch den Seitenbetreiber erstellten Inhalte und Werke auf dieser Website —
-soweit nicht anders angegeben — unterliegen dem deutschen Urheberrecht. Die
-in den 3D-Städten dargestellten Geodaten stammen aus offenen Quellen und sind
-jeweils am Ort der Darstellung bzw. auf der Seite „Daten & Quellen“ der
-jeweiligen Stadt mit ihrer Lizenz gekennzeichnet (u. a. OpenStreetMap (ODbL),
-LoD2 der Landesvermessungen, 3DBAG (CC BY 4.0), GTFS der Verkehrsbetriebe).
+Tenzij anders vermeld, valt de inhoud die de beheerder van deze website heeft gemaakt
+onder het Duitse auteursrecht. De geodata in de 3D-steden komen uit open bronnen en
+zijn met hun licentie vermeld op de plaats waar ze worden getoond of op de pagina met
+data en bronnen van de betreffende stad (onder andere OpenStreetMap (ODbL), LoD2 van
+de Duitse landmeetkundige diensten, 3DBAG (CC BY 4.0), GTFS van de vervoerbedrijven).

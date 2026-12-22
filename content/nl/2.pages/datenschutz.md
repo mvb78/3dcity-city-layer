@@ -1,100 +1,90 @@
 ---
 title: Privacyverklaring
-description: De Duitse tekst hieronder is juridisch bindend.
-updated: "2026-12-22"
+description: "Privacy op 3DCITY.LIVE volgens de AVG. De Duitse tekst is juridisch bindend."
+updated: '2026-12-22'
 ---
 
-> De Duitse tekst hieronder is juridisch bindend.
+> Vertaling. De Duitse tekst (DE in de taalkeuze) is juridisch bindend.
 
-## Datenschutzerklärung
-
-## 1. Verantwortliche Stelle
+## 1. Verwerkingsverantwoordelijke
 
 Michael van Bonn  
 Mariabrunnstrasse 26  
-52064 Aachen
-E-Mail: <info@3dcity.live>
+52064 Aachen, Duitsland  
+E-mail: <info@3dcity.live>
 
 ## 2. Hosting
 
-Diese Website wird auf einem eigenen Server betrieben (Hosting durch die
-Ludulicious B.V.). Beim Aufruf der Seiten werden durch den Server automatisch
-sogenannte Logfiles erstellt, die folgende Daten enthalten können:
-IP-Adresse des anfragenden Geräts, Datum und Uhrzeit des Zugriffs, aufgerufene
-Seite/Datei, übertragene Datenmenge, Meldung über erfolgreichen Abruf
-(HTTP-Status), Referrer-URL sowie Browser- und Betriebssystem-Kennung
-(User-Agent).
+Deze website draait op een eigen server (hosting door Ludulicious B.V.). Bij het
+opvragen van de pagina's maakt de server automatisch zogenoemde logbestanden aan,
+die de volgende gegevens kunnen bevatten: IP-adres van het apparaat, datum en
+tijdstip van het bezoek, opgevraagde pagina of bestand, hoeveelheid overgedragen
+gegevens, status van het verzoek (HTTP-status), verwijzende URL (referrer) en de
+aanduiding van browser en besturingssysteem (user agent).
 
-Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO
-(berechtigtes Interesse an einer sicheren und funktionsfähigen Bereitstellung
-dieser Website, insbesondere zur Fehleranalyse und zur Abwehr von Angriffen).
-Die Logfiles werden nach 7 Tagen gelöscht. Eine Übermittlung der Logfiles in Drittländer
-findet nicht statt; der Serverstandort liegt in der Europäischen Union.
+De verwerking is gebaseerd op art. 6 lid 1 onder f AVG (gerechtvaardigd belang bij
+een veilige en goed werkende website, in het bijzonder voor foutanalyse en het
+afweren van aanvallen). De logbestanden worden na 7 dagen verwijderd. De
+logbestanden worden niet doorgegeven aan derde landen; de server staat in de Europese Unie.
 
-## 3. Cookies und lokaler Speicher
+## 3. Cookies en lokale opslag
 
-Diese Website setzt **keine Tracking-Cookies** und verwendet **keine**
-Webanalyse- oder Marketing-Dienste. Es werden ausschließlich technisch notwendige
-Einträge im lokalen Speicher Ihres Browsers (`localStorage`) verwendet, etwa für
-die gewählte Sprache, das gewählte Design (hell oder dunkel), den Fortschritt bei Stempel-Touren und die Markierung,
-dass Ihnen die Einstiegsseite bereits gezeigt wurde. Diese Speicherung ist für
-die gewünschte Funktion der Website unbedingt erforderlich (Art. 6 Abs. 1 lit. f
-DSGVO bzw. § 25 Abs. 2 TDDDG) und enthält keine personenbezogenen
-Tracking-Profile. Sie können diese Einträge jederzeit in Ihren
-Browser-Einstellungen löschen.
+Deze website plaatst **geen trackingcookies** en gebruikt **geen** diensten voor
+webanalyse of marketing. Alleen technisch noodzakelijke gegevens worden in de lokale
+opslag van je browser (`localStorage`) bewaard, zoals de gekozen taal, het gekozen thema (licht of donker), de voortgang
+bij stempeltochten en de markering dat je de startpagina al hebt gezien. Deze opslag
+is strikt noodzakelijk voor de gewenste werking van de website (art. 6 lid 1 onder f
+AVG en § 25 lid 2 van de Duitse TDDDG) en bevat geen persoonlijke trackingprofielen.
+Je kunt deze gegevens op elk moment verwijderen in de instellingen van je browser.
 
-## 4. Externe Inhalte und Links
+## 4. Externe inhoud en links
 
-Auf dieser Seite werden keine Karten-Kacheln oder Schriftarten von
-Drittanbietern geladen. Die verlinkte 3D-Welt ist Bestandteil desselben
-Angebots; für ihre Verarbeitung gelten die dortigen Hinweise. Für externe
-Links sind ausschließlich die jeweiligen Betreiber verantwortlich.
+Op deze website worden geen kaarttegels of lettertypen van derden geladen. De gelinkte
+3D-wereld maakt deel uit van hetzelfde aanbod; voor de verwerking daar gelden de
+vermeldingen aldaar. Voor externe links zijn uitsluitend de betreffende aanbieders
+verantwoordelijk.
 
-### Wetterdaten (Open-Meteo)
+### Weergegevens (Open-Meteo)
 
-Für die aktuelle Temperatur auf der Startseite ruft Ihr Browser die
-Programmierschnittstelle von Open-Meteo direkt auf (OpenMeteo GmbH, Hintere
-Schilligmatte 6, 6463 Bürglen, Schweiz). Dabei werden Ihre IP-Adresse, technische
-Angaben Ihres Browsers und die Koordinaten der dargestellten Stadt übermittelt,
-nicht Ihr eigener Standort. Nach Angaben des Anbieters werden Server-Logdateien
-nach 90 Tagen gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO
-(berechtigtes Interesse an der Anzeige des aktuellen Wetters). Für die Schweiz
-besteht ein Angemessenheitsbeschluss der EU-Kommission. Weitere Informationen:
+Voor de actuele temperatuur op de startpagina roept je browser rechtstreeks de
+interface van Open-Meteo aan (OpenMeteo GmbH, Hintere Schilligmatte 6, 6463 Bürglen,
+Zwitserland). Daarbij worden je IP-adres, technische gegevens van je browser en de
+coördinaten van de getoonde stad doorgegeven, niet je eigen locatie. Volgens de
+aanbieder worden serverlogbestanden na 90 dagen verwijderd. De rechtsgrond is art. 6
+lid 1 onder f AVG (gerechtvaardigd belang bij het tonen van het actuele weer). Voor
+Zwitserland geldt een adequaatheidsbesluit van de Europese Commissie. Meer informatie:
 [open-meteo.com/en/terms](https://open-meteo.com/en/terms).
 
-### Mitspieler in der 3D-Welt
+### Medespelers in de 3D-wereld
 
-In der verlinkten 3D-Welt sehen sich Besucherinnen und Besucher derselben Stadt
-gegenseitig in Echtzeit. Dazu sendet Ihr Browser über eine WebSocket-Verbindung
-an unseren Server: einen selbst gewählten Anzeigenamen (höchstens 24 Zeichen;
-ohne Eingabe wird „Gast“ mit einer laufenden Nummer vergeben), die gewählte
-Figur, Ihre Position, Blickrichtung und Bewegungsgeschwindigkeit in der Welt
-sowie Emotes, die Sie auslösen. Der Server gibt diese Angaben an die übrigen
-Besucher derselben Stadt weiter; diese sehen Name, Figur und Position. Es gibt
-keinen Chat, Textnachrichten werden verworfen. Die Angaben werden nur im
-Arbeitsspeicher gehalten und nicht dauerhaft gespeichert; sie werden gelöscht,
-sobald Sie die Welt verlassen. Wählen Sie bitte keinen Namen, der Sie
-identifiziert, wenn Sie das nicht möchten. Name und Figur merkt sich Ihr
-Browser im lokalen Speicher (`localStorage`). Die Funktion lässt sich mit dem
-Zusatz `?mp=0` in der Adresse oder im Menü („Mitspieler“) abschalten; dann
-werden keine Positionsdaten gesendet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f
-DSGVO (berechtigtes Interesse an der gemeinsamen Erkundung der Stadt). Die
-technisch notwendige Verbindung (IP-Adresse) unterliegt den Angaben unter
-„Hosting“.
+In de gelinkte 3D-wereld zien bezoekers van dezelfde stad elkaar in realtime. Daarvoor
+stuurt je browser via een WebSocket-verbinding naar onze server: een zelfgekozen
+weergavenaam (maximaal 24 tekens; zonder invoer wordt “Gast” met een volgnummer
+toegekend), het gekozen figuur, je positie, kijkrichting en bewegingssnelheid in de
+wereld en de emotes die je gebruikt. De server geeft deze gegevens door aan de andere
+bezoekers van dezelfde stad; zij zien je naam, figuur en positie. Er is geen chat;
+tekstberichten worden genegeerd. De gegevens blijven alleen in het werkgeheugen en
+worden niet permanent opgeslagen; ze worden verwijderd zodra je de wereld verlaat.
+Kies geen naam waarmee je te identificeren bent als je dat niet wilt. Je browser
+onthoudt naam en figuur in de lokale opslag (`localStorage`). Je kunt de functie
+uitschakelen met `?mp=0` in het adres of in het menu (“Medespelers”); dan worden geen
+positiegegevens verstuurd. De rechtsgrond is art. 6 lid 1 onder f AVG (gerechtvaardigd
+belang bij het samen verkennen van de stad). Voor de technisch noodzakelijke
+verbinding (IP-adres) geldt wat onder “Hosting” staat.
 
-## 5. Ihre Rechte
+## 5. Je rechten
 
-Sie haben jederzeit das Recht auf Auskunft über die zu Ihrer Person gespeicherten
-Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO),
-Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO)
-sowie Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Wenden Sie sich dazu an
-die oben genannte Kontaktadresse.
+Je hebt op elk moment recht op inzage in de gegevens die over jou zijn opgeslagen
+(art. 15 AVG), op rectificatie (art. 16 AVG), wissing (art. 17 AVG), beperking van de
+verwerking (art. 18 AVG), overdraagbaarheid van gegevens (art. 20 AVG) en op bezwaar
+tegen de verwerking (art. 21 AVG). Neem daarvoor contact op via het bovenstaande
+adres.
 
-Zudem besteht ein Beschwerderecht bei der zuständigen Aufsichtsbehörde:
+Daarnaast kun je een klacht indienen bij de bevoegde toezichthouder:
 Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen
-(LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf.
+(LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf, Duitsland.
 
-## 6. Aktualität
+## 6. Actualiteit
 
-Diese Datenschutzerklärung hat den Stand Dezember 2026 und wird bei
-wesentlichen Änderungen angepasst.
+Deze privacyverklaring is bijgewerkt tot december 2026 en wordt bij belangrijke
+wijzigingen aangepast.

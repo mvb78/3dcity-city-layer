@@ -1,57 +1,55 @@
 ---
 title: Mentions légales
-description: La version allemande ci-dessous fait foi en cas de divergence.
-updated: "2026-12-22"
+description: "Mentions légales de 3DCITY.LIVE : éditeur et contact. La version allemande fait foi en cas de divergence."
+updated: '2026-12-22'
 ---
 
-> La version allemande ci-dessous fait foi en cas de divergence.
+> Traduction. La version allemande (DE dans le choix de la langue) fait foi en cas de divergence.
 
-## Impressum
-
-## Angaben gemäß § 5 DDG
+## Informations selon le § 5 de la loi allemande DDG
 
 Michael van Bonn  
 Mariabrunnstrasse 26  
-52064 Aachen
+52064 Aachen, Allemagne
 
-**Kontakt**
+**Contact**
 
-E-Mail: <info@3dcity.live>
+E-mail : <info@3dcity.live>
 
-## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+## Responsable du contenu selon le § 18, al. 2 du traité MStV
 
 Michael van Bonn  
 Mariabrunnstrasse 26  
-52064 Aachen
+52064 Aachen, Allemagne
 
-## Haftung für Inhalte
+## Responsabilité relative aux contenus
 
-Die Inhalte dieser Website wurden mit Sorgfalt erstellt. Für die Richtigkeit,
-Vollständigkeit und Aktualität der Inhalte — insbesondere der aus offenen Daten
-(z. B. OpenStreetMap, amtliche Geodaten, Fahrplandaten) abgeleiteten Darstellungen —
-übernehmen wir jedoch keine Gewähr. Als Diensteanbieter sind wir für eigene
-Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind
-nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu
-überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit
-hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von
-Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.
+Les contenus de ce site ont été réalisés avec soin. Nous ne garantissons toutefois
+ni leur exactitude, ni leur exhaustivité, ni leur actualité, en particulier pour les
+représentations issues de données ouvertes (par exemple OpenStreetMap, géodonnées
+officielles, horaires de transport). En tant que fournisseur de services, nous
+sommes responsables de nos propres contenus sur ces pages conformément aux lois
+générales. Nous ne sommes pas tenus de surveiller les informations de tiers
+transmises ou enregistrées, ni de rechercher des circonstances révélant une activité
+illicite. Les obligations de retrait ou de blocage d’informations prévues par les
+lois générales n’en sont pas affectées.
 
-## Haftung für Links
+## Responsabilité relative aux liens
 
-Unsere Website enthält Links zu externen Websites Dritter (u. a. den
-Stadt-Subdomains und den verlinkten Datenquellen), auf deren Inhalte wir keinen
-Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige
-Anbieter oder Betreiber verantwortlich. Rechtswidrige Inhalte waren zum Zeitpunkt
-der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der
-verlinkten Seiten ist ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht
-zumutbar; bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links
-umgehend entfernen.
+Notre site contient des liens vers des sites externes de tiers (notamment les
+sous-domaines des villes et les sources de données citées), sur le contenu desquels
+nous n’avons aucune influence. Le fournisseur ou l’exploitant concerné est toujours
+seul responsable du contenu des pages liées. Aucun contenu illicite n’était
+identifiable au moment de la création des liens. Un contrôle permanent du contenu
+des pages liées ne peut être raisonnablement exigé sans indice concret d’une
+infraction ; si nous avons connaissance d’une infraction, nous supprimerons
+immédiatement les liens concernés.
 
-## Urheberrecht
+## Droit d’auteur
 
-Die durch den Seitenbetreiber erstellten Inhalte und Werke auf dieser Website —
-soweit nicht anders angegeben — unterliegen dem deutschen Urheberrecht. Die
-in den 3D-Städten dargestellten Geodaten stammen aus offenen Quellen und sind
-jeweils am Ort der Darstellung bzw. auf der Seite „Daten & Quellen“ der
-jeweiligen Stadt mit ihrer Lizenz gekennzeichnet (u. a. OpenStreetMap (ODbL),
-LoD2 der Landesvermessungen, 3DBAG (CC BY 4.0), GTFS der Verkehrsbetriebe).
+Sauf indication contraire, les contenus et œuvres créés par l’exploitant de ce site
+sont soumis au droit d’auteur allemand. Les géodonnées représentées dans les villes
+en 3D proviennent de sources ouvertes et sont accompagnées de leur licence à
+l’endroit où elles sont affichées ou sur la page des données et sources de la ville
+concernée (notamment OpenStreetMap (ODbL), LoD2 des services cadastraux des Länder,
+3DBAG (CC BY 4.0), GTFS des entreprises de transport).
