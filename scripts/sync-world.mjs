@@ -9,7 +9,7 @@
  *
  * Both folders are generated: do not edit them, run this again. What is made by hand lives in
  * `sights.config.json` of the city repository, by sight slug:
- *   { "texts": { "en": "…" }, "names": { "en": "…" }, "category": "…", "page": false, "image": false, "view": {…} }
+ *   { "texts": { "en": "…" }, "names": { "en": "…" }, "category": "…", "kind": { "de": "…" }, "page": false, "image": false, "view": {…} }
  * `texts` are translations of the German Wikipedia text, used only where Wikipedia has no article
  * in that language; `rev` is the German revision they were made from.
  */
@@ -142,7 +142,7 @@ for (const s of sights.items) {
   items.set(slug, {
     slug, name: names, order: (items.size + 1) * 10, featured: !!s.big, page,
     category: c.category || categoryOf(s.kind, s.name),
-    kind: Object.fromEntries(LANGS.map(l => [l, kindIn(s.kind, l)])),
+    kind: Object.fromEntries(LANGS.map(l => [l, c.kind?.[l] || kindIn(s.kind, l)])),
     lat, lon, e: s.e, n: s.n,
     ...(s.qid ? { wikidata: s.qid } : {}),
     ...(page && c.image !== false && fs.existsSync(`public${image}`) ? { image, thumb: `/images/sights/${slug}-s.webp` } : {}),
