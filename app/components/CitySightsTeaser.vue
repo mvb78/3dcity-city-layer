@@ -1,0 +1,71 @@
+<script setup lang="ts">
+const localePath = useLocalePath()
+const { locale } = useI18n()
+const label = useCityLabel()
+const sights = await useSightList()
+const features = await useCityFeatures()
+
+const featured = computed(() =>
+  sights.value.filter(item => item.page && item.featured && item.thumb).sort((a, b) => a.order - b.order).slice(0, 6)
+)
+</script>
+
+<template>
+  <section
+    v-if="featured.length > 0 || features.live"
+    class="pt-14"
+    :aria-label="label('featuredTitle')"
+  >
+    <template v-if="featured.length > 0">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <h2 class="m-0 text-[clamp(24px,4vw,34px)] font-bold tracking-[-0.02em]">
+          {{ label('featuredTitle') }}
+        </h2>
+        <NuxtLink
+          :to="localePath({ name: 'sights' })"
+          class="text-sm font-semibold text-[#ffb454] no-underline hover:underline"
+        >
+          {{ label('featuredAll') }} →
+        </NuxtLink>
+      </div>
+      <ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 md:grid-cols-3">
+        <li
+          v-for="item in featured"
+          :key="item.slug"
+        >
+          <NuxtLink
+            :to="localePath({ name: 'sights-slug', params: { slug: item.slug } })"
+            class="group block overflow-hidden rounded-xl border border-[#30363d] bg-[#161b22] no-underline hover:border-[#ffb454]"
+          >
+            <img
+              :src="item.thumb"
+              :alt="item.name[locale] || item.name.de"
+              width="480"
+              height="270"
+              loading="lazy"
+              class="block aspect-video w-full object-cover"
+            >
+            <span class="block px-3 py-2.5 text-sm font-semibold text-[#e6edf3] group-hover:text-[#ffb454]">
+              {{ item.name[locale] || item.name.de }}
+            </span>
+          </NuxtLink>
+        </li>
+      </ul>
+    </template>
+
+    <NuxtLink
+      v-if="features.live"
+      :to="localePath({ name: 'live-data' })"
+      class="mt-6 flex items-center gap-3 rounded-xl border border-[#30363d] bg-[#161b22] px-4 py-3.5 no-underline hover:border-[#ffb454]"
+    >
+      <UIcon
+        name="i-lucide-radio"
+        class="size-5 shrink-0 text-[#ffb454]"
+      />
+      <span>
+        <span class="block text-[15px] font-semibold text-[#e6edf3]">{{ label('liveTeaser') }}</span>
+        <span class="block text-[13px] text-[#9aa7b4]">{{ label('liveTeaserText') }}</span>
+      </span>
+    </NuxtLink>
+  </section>
+</template>
