@@ -6,6 +6,7 @@ Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](h
 
 - Shared pages (`app/pages/index.vue`, `app/pages/world.vue`, `app/pages/[...slug].vue`)
 - Shared UI & MDC components (`CityFooter`, `CityLanguageSwitcher`, `SectionRenderer`, `CityHeroIntro`, `Callout`, `CitySections`)
+- Switching the language loads the page anew (`external` in `CityLanguageSwitcher.vue`). Without it, Chrome goes on translating the new page from the old language after an in-app switch.
 - Shared Marpos Studio section block implementations (`BlocksCitySpecialsBlock`, `BlocksCityHighlightsBlock`, `BlocksCityImpressionsBlock`, `BlocksCityControlsBlock`, `BlocksCitySourcesBlock`)
 - Shared Tailwind CSS v4 + Nuxt UI design (`app/assets/css/main.css`): same look as the portal, see "Design" below
 - Shared `/api/xmas` proxy route (`server/api/xmas.get.ts`)
