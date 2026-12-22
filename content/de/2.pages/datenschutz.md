@@ -57,6 +57,26 @@ nach 90 Tagen gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO
 besteht ein Angemessenheitsbeschluss der EU-Kommission. Weitere Informationen:
 [open-meteo.com/en/terms](https://open-meteo.com/en/terms).
 
+### Mitspieler in der 3D-Welt
+
+In der verlinkten 3D-Welt sehen sich Besucherinnen und Besucher derselben Stadt
+gegenseitig in Echtzeit. Dazu sendet Ihr Browser über eine WebSocket-Verbindung
+an unseren Server: einen selbst gewählten Anzeigenamen (höchstens 24 Zeichen;
+ohne Eingabe wird „Gast“ mit einer laufenden Nummer vergeben), die gewählte
+Figur, Ihre Position, Blickrichtung und Bewegungsgeschwindigkeit in der Welt
+sowie Emotes, die Sie auslösen. Der Server gibt diese Angaben an die übrigen
+Besucher derselben Stadt weiter; diese sehen Name, Figur und Position. Es gibt
+keinen Chat, Textnachrichten werden verworfen. Die Angaben werden nur im
+Arbeitsspeicher gehalten und nicht dauerhaft gespeichert; sie werden gelöscht,
+sobald Sie die Welt verlassen. Wählen Sie bitte keinen Namen, der Sie
+identifiziert, wenn Sie das nicht möchten. Name und Figur merkt sich Ihr
+Browser im lokalen Speicher (`localStorage`). Die Funktion lässt sich mit dem
+Zusatz `?mp=0` in der Adresse oder im Menü („Mitspieler“) abschalten; dann
+werden keine Positionsdaten gesendet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f
+DSGVO (berechtigtes Interesse an der gemeinsamen Erkundung der Stadt). Die
+technisch notwendige Verbindung (IP-Adresse) unterliegt den Angaben unter
+„Hosting“.
+
 ## 5. Ihre Rechte
 
 Sie haben jederzeit das Recht auf Auskunft über die zu Ihrer Person gespeicherten

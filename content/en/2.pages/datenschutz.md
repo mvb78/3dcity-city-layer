@@ -50,6 +50,24 @@ Art. 6(1)(f) GDPR (legitimate interest in showing the current weather). The EU
 Commission has issued an adequacy decision for Switzerland. Further information:
 [open-meteo.com/en/terms](https://open-meteo.com/en/terms).
 
+### Other visitors in the 3D world
+
+In the linked 3D world, visitors to the same city see each other in real time.
+For this, your browser sends the following to our server over a WebSocket
+connection: a display name you choose (at most 24 characters; if you enter none,
+“Gast” plus a running number is used), the figure you picked, your position,
+viewing direction and movement speed in the world, and any emotes you trigger.
+The server passes this on to the other visitors of the same city, who see your
+name, figure and position. There is no chat; text messages are discarded. The
+data is kept in memory only and is not stored permanently; it is removed as soon
+as you leave the world. Please do not choose a name that identifies you if you
+do not want that. Your browser remembers name and figure in local storage
+(`localStorage`). You can switch the feature off with `?mp=0` in the address or
+in the menu (“Players”); no position data is sent then. The legal basis is
+Art. 6(1)(f) GDPR (legitimate interest in exploring the city together). The
+technically necessary connection (IP address) is covered by the “Hosting”
+section.
+
 ## 5. Your rights
 
 You have the right at any time to access (Art. 15 GDPR), rectification
