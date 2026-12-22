@@ -13,7 +13,7 @@ Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](h
 - Page **Live-Daten** (`/live-daten`, `/en/live-data`, `/fr/donnees-en-direct`, `/nl/live-data`): every live data feed of the 3D world with source, licence and update interval
 - Pages **Sehenswürdigkeiten** (`/sehenswuerdigkeiten`, `/en/sights`, `/fr/curiosites`, `/nl/bezienswaardigheden`): directory by category plus one page per sight with Wikipedia text, picture from the 3D world, map and a link straight to the place in the world; a teaser on the home page, `CityNav` in the top bar and footer links
 - Pages **Touren** (`/touren`, `/en/tours`, `/fr/visites`, `/nl/tours`): overview with map of all stamp tours of the city, plus one page per tour (`/touren/<slug>`) with the stops in order (text, picture from the 3D world, link to the sight page), route map, length, duration and a button that opens the 3D world at the first stop and starts the tour (`?tour=<id>`)
-- Scripts for the city repositories (`scripts/`): `sync-world.mjs`, `capture-sights.mjs`, `capture-tours.mjs`, `render-maps.mjs`
+- Scripts for the city repositories (`scripts/`): `sync-world.mjs`, `capture-sights.mjs`, `capture-tours.mjs`, `render-maps.mjs`, `osm-extract.mjs`
 - Shared SEO/LLM output: canonical, `hreflang`, Open Graph, JSON-LD, `/robots.txt`, `/sitemap.xml`, `/llms.txt`
 - Shared Nuxt Content collection factory (`@3dcity/city-layer/content` -> `defineCityContentConfig({ locales })`)
 
@@ -24,7 +24,7 @@ Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](h
 ```json
 {
   "dependencies": {
-    "@3dcity/city-layer": "github:mvb78/3dcity-city-layer#v1.7.0"
+    "@3dcity/city-layer": "github:mvb78/3dcity-city-layer#v1.8.0"
   }
 }
 ```
@@ -62,6 +62,7 @@ All city pages share the design language of the portal (3dcity.live): light by d
 - Tokens are CSS variables in `app/assets/css/main.css` (`--city-bg`, `--city-surface`, `--city-line`, `--city-ink`, `--city-muted`, `--city-accent`, `--city-cta`, `--sky-*`), exposed to Tailwind as `bg-city-surface`, `text-city-ink`, `border-city-line`, `shadow-city`, `text-sky-ink` and so on. Use these in new components, never hex colours; the `html.dark` block redefines them for the dark theme.
 - Text colours meet WCAG AA in both themes (`--city-accent` is a dark orange on light and amber on dark; the bright `--city-cta` is only used as button background with `--city-cta-ink` text).
 - `render-maps.mjs` draws the maps in a light palette to match. Close-up maps always show buildings; sections wider than 1.2 m per pixel leave them out. City repositories re-run `npm run sights:maps` (and `tours:maps`) once after updating the layer to get light maps.
+- Map data: `--region=<path>` names the city's own [Geofabrik](https://download.geofabrik.de/) extract (OpenStreetMap, ODbL, updated daily), e.g. `europe/germany/nordrhein-westfalen/koeln-regbez`. The script downloads it once to `.data/geofabrik/` (100 to 230 MB, checked by MD5, not in git) and reads it locally. Delete `.data/` for fresh data. Without `--region`, or if the download fails, it asks the public Overpass servers, which are often overloaded.
 
 ## Live data and sights
 
@@ -70,7 +71,7 @@ The sections only appear (navigation, footer, home teaser, sitemap) when the cit
 ```bash
 # in the city repository
 node node_modules/@3dcity/city-layer/scripts/sync-world.mjs --world=https://world.<city>.3dcity.live
-node node_modules/@3dcity/city-layer/scripts/render-maps.mjs      # OpenStreetMap -> own WebP maps (no tile server for visitors)
+node node_modules/@3dcity/city-layer/scripts/render-maps.mjs --region=europe/netherlands/utrecht   # OpenStreetMap -> own WebP maps (no tile server for visitors)
 node node_modules/@3dcity/city-layer/scripts/capture-sights.mjs --world=https://world.<city>.3dcity.live   # pictures from the 3D world
 ```
 
@@ -84,7 +85,7 @@ The tour pages come from the stamp tours of the 3D world (`/tours.json`, kept in
 
 ```bash
 node node_modules/@3dcity/city-layer/scripts/sync-world.mjs --world=https://world.<city>.3dcity.live
-node node_modules/@3dcity/city-layer/scripts/render-maps.mjs --tours     # tour maps only
+node node_modules/@3dcity/city-layer/scripts/render-maps.mjs --tours --region=europe/netherlands/utrecht   # tour maps only
 node node_modules/@3dcity/city-layer/scripts/capture-tours.mjs --world=https://world.<city>.3dcity.live [--only=slug] [--stops=3]
 node node_modules/@3dcity/city-layer/scripts/sync-world.mjs --world=…    # again, to pick up pictures and maps
 ```
