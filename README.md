@@ -9,7 +9,7 @@ Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](h
 - Shared Marpos Studio section block implementations (`BlocksCitySpecialsBlock`, `BlocksCityHighlightsBlock`, `BlocksCityImpressionsBlock`, `BlocksCityControlsBlock`, `BlocksCitySourcesBlock`)
 - Shared Tailwind CSS v4 + Nuxt UI dark theme (`app/assets/css/main.css`)
 - Shared `/api/xmas` proxy route (`server/api/xmas.get.ts`)
-- Shared legal pages in `content/<locale>/2.pages/` (imprint, privacy). Data source called from the visitor's browser: [Open-Meteo](https://open-meteo.com/en/terms) for the temperature on the home page; the privacy page names it, keep both in step
+- Shared legal pages in `content/<locale>/2.pages/` (imprint, privacy). Data processing the privacy page must name, keep both in step: [Open-Meteo](https://open-meteo.com/en/terms) is called from the visitor's browser for the temperature on the home page, and the 3D world shows other visitors live (multiplayer: name, figure, position, held in memory only)
 - Shared SEO/LLM output: canonical, `hreflang`, Open Graph, JSON-LD, `/robots.txt`, `/sitemap.xml`, `/llms.txt`
 - Shared Nuxt Content collection factory (`@3dcity/city-layer/content` -> `defineCityContentConfig({ locales })`)
 
