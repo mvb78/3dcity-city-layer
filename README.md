@@ -73,7 +73,7 @@ Set `runtimeConfig.public.cityName` (or `NUXT_PUBLIC_CITY_NAME`) to the display 
 
 Each city only has to provide two things:
 
-1. `i18n.baseUrl` in its `nuxt.config.ts` (see above): the public origin used for canonical, `hreflang`, Open Graph, sitemap and `llms.txt` URLs. The sitemap also lists the live-data and sight pages (with `hreflang`); `llms.txt` lists all sights and the live-data page. Sight pages carry `TouristAttraction` and `BreadcrumbList` JSON-LD, the directory an `ItemList`, the live-data page an `ItemList` of `Dataset`. Override with `NUXT_PUBLIC_I18N_BASE_URL`.
+1. `i18n.baseUrl` in its `nuxt.config.ts` (see above): the public origin used for canonical, `hreflang`, Open Graph, sitemap and `llms.txt` URLs. The sitemap also lists the live-data and sight pages (with `hreflang`) and gives every URL a `lastmod` (date of the last deploy or build); `llms.txt` lists all sights and the live-data page. Sight pages carry `TouristAttraction` and `BreadcrumbList` JSON-LD, the directory an `ItemList`, the live-data page an `ItemList` of `Dataset`. Override with `NUXT_PUBLIC_I18N_BASE_URL`.
 2. `public/images/og.jpg` (1200×630): the preview image for shared links.
 
 `/images/**` and `/icons/**` are cached for one day. Titles and descriptions come from the city's content files. `/llms.txt` describes the city website and points to the `llms.txt` of the 3D world (`NUXT_PUBLIC_ENGINE_URL`), which lists all places. City repositories that use `nuxt generate` should add `/robots.txt`, `/sitemap.xml` and `/llms.txt` to their `nitro.prerender.routes`.
