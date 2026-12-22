@@ -20,7 +20,7 @@ const availableLocales = computed(() =>
       v-for="item in availableLocales"
       :key="item.code"
       type="button"
-      :aria-label="item.name"
+      :aria-label="`${item.label} – ${item.name}`"
       :aria-pressed="locale === item.code"
       size="xs"
       :variant="locale === item.code ? 'solid' : 'ghost'"

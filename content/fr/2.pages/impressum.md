@@ -5,7 +5,7 @@ description: La version allemande ci-dessous fait foi en cas de divergence.
 
 > La version allemande ci-dessous fait foi en cas de divergence.
 
-# Impressum
+## Impressum
 
 ## Angaben gemäß § 5 DDG
 

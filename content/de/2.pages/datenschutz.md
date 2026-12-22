@@ -3,8 +3,6 @@ title: Datenschutz
 description: Datenschutzerklärung gemäß DSGVO
 ---
 
-# Datenschutzerklärung
-
 ## 1. Verantwortliche Stelle
 
 Michael van Bonn  
