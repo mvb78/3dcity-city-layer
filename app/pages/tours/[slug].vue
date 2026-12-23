@@ -23,9 +23,12 @@ const others = computed(() => tours.value.filter(item => item.slug !== slug.valu
 const cover = computed(() => tour.value!.stops.find(stop => stop.image)?.image)
 
 const title = computed(() => `${text(tour.value!.title)} – ${label('toursTitle')} ${city}`)
-const description = computed(() => label('tourMeta', {
-  title: text(tour.value!.title), city, n: tour.value!.stops.length, km: km.value, min: tour.value!.minutes, sub: text(tour.value!.sub)
-}))
+/** Search results cut at about 160 characters: a longer description goes without the tour's subtitle. */
+const description = computed(() => {
+  const sub = text(tour.value!.sub)
+  const full = label('tourMeta', { title: text(tour.value!.title), city, n: tour.value!.stops.length, km: km.value, min: tour.value!.minutes, sub })
+  return full.length > 160 ? full.slice(0, full.lastIndexOf(sub)).trim() : full
+})
 const pageUrl = computed(() => `${baseUrl.value}${localePath({ name: 'tours-slug', params: { slug: slug.value } })}`)
 const imageUrl = computed(() => cover.value ? `${baseUrl.value}${cover.value}` : `${baseUrl.value}/images/og.jpg`)
 const sightUrl = (sight: string) => `${baseUrl.value}${localePath({ name: 'sights-slug', params: { slug: sight } })}`
