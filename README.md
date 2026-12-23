@@ -25,7 +25,7 @@ Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](h
 ```json
 {
   "dependencies": {
-    "@3dcity/city-layer": "github:mvb78/3dcity-city-layer#v1.8.0"
+    "@3dcity/city-layer": "github:mvb78/3dcity-city-layer#v1.9.0"
   }
 }
 ```
@@ -76,7 +76,7 @@ node node_modules/@3dcity/city-layer/scripts/render-maps.mjs --region=europe/net
 node node_modules/@3dcity/city-layer/scripts/capture-sights.mjs --world=https://world.<city>.3dcity.live   # pictures from the 3D world
 ```
 
-Hand-made parts live in `sights.config.json` of the city repository, by sight slug: `wiki` (Wikipedia article per language, e.g. `{ "nl": "Jacobikerk (Utrecht)" }`, where the world has no article or the wrong one; the sync reads these introductions from Wikipedia itself and stops if a title does not exist exactly like that), `texts` (translation where the other language has no article), `from` (language of the translated article, German when missing), `rev` (revision of the translated text; the sync warns when the article has changed), `names`, `category`, `kind` (label per language, if the engine's is wrong), `page` (`false` = directory only), `image` (`false` = no picture), `view` (camera `{e, n, up, yaw, pitch}` for the picture). A page exists only for sights with a Wikipedia text. Texts are shown with attribution and licence (CC BY-SA 4.0); a language without text falls back to German (or the first language there is), marked and `noindex`.
+Hand-made parts live in `sights.config.json` of the city repository, by sight slug: `wiki` (Wikipedia article per language, e.g. `{ "nl": "Jacobikerk (Utrecht)" }`, where the world has no article or the wrong one; the sync reads these introductions from Wikipedia itself and stops if a title does not exist exactly like that), `texts` (translation where the other language has no article), `from` (language of the translated article, German when missing), `rev` (revision of the translated text; the sync warns when the article has changed), `names`, `category`, `kind` (label per language, if the engine's is wrong), `page` (`false` = directory only), `image` (`false` = no picture), `view` (camera `{e, n, up, yaw, pitch}` for the picture). A page exists only for sights with a Wikipedia text. An article introduction under 120 words is followed by whole paragraphs from the body of the same article (at most about 180 words; the article is cached in `.data/wikipedia/` by revision), so `texts` translate the whole text of the `from` language. Wikipedia limits the requests: a first run over a whole city can take many minutes. Tour descriptions over 160 characters drop the tour's subtitle. Texts are shown with attribution and licence (CC BY-SA 4.0); a language without text falls back to German (or the first language there is), marked and `noindex`.
 
 Set `runtimeConfig.public.cityName` (or `NUXT_PUBLIC_CITY_NAME`) to the display name of the city. Where the name differs by language, keep it in `city.names.json` of the city repository (`{ "fr": "Aix-la-Chapelle", "nl": "Aken" }`) and import it as `runtimeConfig.public.cityNames`; the pages and the sync script both use it. Localised URLs are defined in `shared/routes.ts`. Pictures are taken in the world with `?gfx=max`; maps are built from OpenStreetMap data (ODbL) with attribution on every page. Live-data licences are researched per source (`scripts/live-catalogue.mjs`); where a source states no open licence, the page says so.
 

@@ -137,7 +137,7 @@ const L: Record<string, Dict> = {
     toursIntro: 'Promenades guidées à travers {city} : étape après étape à pied dans le monde 3D, avec un texte, une question pour bien observer et un tampon par lieu. Un diplôme à partager vous attend à la fin.',
     toursMeta: '{n} visites à tampons à {city} dans le monde 3D : étapes, parcours, durée et carte, avec un lien direct pour démarrer la visite.',
     toursMeta_one: '{n} visite à tampons à {city} dans le monde 3D : étapes, parcours, durée et carte, avec un lien direct pour démarrer la visite.',
-    tourMeta: '{title} à {city} : visite à tampons en {n} étapes, environ {km} km et {min} minutes à pied dans le monde 3D. {sub}.',
+    tourMeta: '{title} à {city} : {n} étapes à tampons, {km} km, env. {min} min à pied en 3D. {sub}.',
     tourStops: '{n} étapes', tourMinutes: 'env. {n} min', tourKm: '{n} km',
     tourStart: 'Commencer la visite dans le monde 3D', tourDetails: 'Voir la visite',
     tourStopsTitle: 'Les étapes', tourStopN: 'Étape {n}', tourMore: 'En savoir plus sur le lieu',

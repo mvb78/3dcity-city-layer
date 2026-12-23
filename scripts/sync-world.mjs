@@ -12,7 +12,8 @@
  * `sights.config.json` of the city repository, by sight slug:
  *   { "wiki": { "nl": "…" }, "texts": { "en": "…" }, "from": "nl", "names": { "en": "…" }, "category": "…", "kind": { "de": "…" }, "page": false, "image": false, "view": {…} }
  * `wiki` names the Wikipedia articles by language where the world has none or the wrong one; they
- * replace the world's texts of that place. `texts` are translations, used only where Wikipedia has
+ * replace the world's texts of that place. An article text under 120 words is filled up with paragraphs from
+ * the body of that article, so `texts` translate the whole text of the `from` language. `texts` are translations, used only where Wikipedia has
  * no article in that language; `from` is the language they were made from (German when missing) and
  * `rev` the revision of that article. `city.names.json` holds the name of the city by language where
  * it differs ({ "fr": "Aix-la-Chapelle" }). Every entry gets `updated`, the day its content last
@@ -25,7 +26,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { liveFeatures } from './live-catalogue.mjs'
 import { tourPages } from './tours.mjs'
-import { fetchArticles } from './wikipedia.mjs'
+import { fetchArticles, fillFromArticle } from './wikipedia.mjs'
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split(/=(.*)/s)))
 const WORLD = String(args.world || '').replace(/\/+$/, '')
@@ -147,7 +148,10 @@ for (const s of sights.items) {
     const a = articles[lang]
     // "Theater Aachen (Aachen)" -> "Theater Aachen"
     names[lang] = c.names?.[lang] || (lang !== 'de' && a?.title ? a.title.replace(/ \([^)]*\)$/, '') : s.name)
-    if (a?.text && a.url) texts[lang] = { text: a.text.trim(), title: a.title, url: a.url, ...(a.rev ? { rev: a.rev } : {}) }
+    if (a?.text && a.url) {
+      const text = c.page === false ? a.text.trim() : await fillFromArticle(new URL(a.url).hostname.split('.')[0], a.title, a.text.trim(), a.rev)
+      texts[lang] = { text, title: a.title, url: a.url, ...(a.rev ? { rev: a.rev } : {}) }
+    }
     else if (c.texts?.[lang] && source?.text) {
       texts[lang] = { text: c.texts[lang], title: source.title, url: source.url, ...(source.rev ? { rev: source.rev } : {}), translated: true, ...(from !== 'de' ? { from } : {}) }
     }
