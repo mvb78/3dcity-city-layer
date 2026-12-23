@@ -152,7 +152,8 @@ export function liveFeatures(p, files, names = {}) {
   }
 
   const apag = isAachen(p) && src.parking?.apiUrl
-  if (apag || src.parking?.parkApiSourceId) {
+  const wfs = src.parking?.wfsUrl // the city's own parking guidance system (Freiburg)
+  if (!off(p, 'parking') && (apag || wfs || src.parking?.parkApiSourceId)) {
     add('parken', 'i-lucide-square-parking', 'mobility', 'minute',
       { de: 'Freie Parkplätze', en: 'Free parking spaces', fr: 'Places de parking libres', nl: 'Vrije parkeerplaatsen' },
       {
@@ -161,7 +162,9 @@ export function liveFeatures(p, files, names = {}) {
         fr: 'Des panneaux devant les parkings indiquent le nombre de places libres en ce moment.',
         nl: 'Borden bij de parkeergarages tonen hoeveel plaatsen er nu vrij zijn.'
       },
-      [apag
+      [wfs
+        ? { name: 'Parkleitsystem (WFS)', provider: `Stadt ${city}`, url: new URL(wfs).origin, ...DLBY }
+        : apag
         ? { name: 'APAG Parkhausbelegung', provider: 'Aachener Parkhaus GmbH (APAG)', url: 'https://www.apag.de/', ...NONE }
         : { name: 'ParkAPI', provider: city === 'Düsseldorf' ? 'Landeshauptstadt Düsseldorf' : city, url: 'https://api.park-api.de/', ...NONE }])
   }
