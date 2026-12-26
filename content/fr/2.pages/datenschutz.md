@@ -78,6 +78,17 @@ envoyée. La base juridique est l’art. 6, par. 1, point f) du RGPD (intérêt 
 l’exploration commune de la ville). La connexion techniquement nécessaire (adresse IP)
 relève des indications du point « Hébergement ».
 
+### Photo et vidéo dans le monde 3D
+
+Dans certaines villes, vous pouvez prendre des photos et de courtes vidéos de
+votre vue dans le monde 3D. La prise de vue est réalisée uniquement sur votre
+appareil et n’est pas transmise à notre serveur. Votre microphone et votre caméra
+ne sont pas utilisés ; le son d’une vidéo est celui du monde 3D. Si vous
+choisissez « Partager », vous transmettez vous-même le fichier, avec un lien vers
+cet endroit, à l’application choisie dans le menu de partage de votre appareil ;
+les informations de ce fournisseur s’appliquent alors. Votre navigateur mémorise
+le format d’image choisi dans le stockage local (`localStorage`).
+
 ## 5. Vos droits
 
 Vous disposez à tout moment d’un droit d’accès aux données enregistrées vous
