@@ -72,6 +72,17 @@ positiegegevens verstuurd. De rechtsgrond is art. 6 lid 1 onder f AVG (gerechtva
 belang bij het samen verkennen van de stad). Voor de technisch noodzakelijke
 verbinding (IP-adres) geldt wat onder “Hosting” staat.
 
+### Foto en video in de 3D-wereld
+
+In sommige steden kunt u in de 3D-wereld foto’s en korte video’s van uw beeld
+maken. De opname ontstaat uitsluitend op uw apparaat en wordt niet naar onze
+server gestuurd. Uw microfoon en camera worden niet gebruikt; het geluid van een
+video is het geluid van de 3D-wereld. Kiest u “Delen”, dan geeft u zelf het
+bestand, met een link naar die plek in de wereld, aan de app die u in het
+deelmenu van uw apparaat kiest; daarvoor gelden de gegevens van die aanbieder.
+Uw browser onthoudt het gekozen beeldformaat in de lokale opslag
+(`localStorage`).
+
 ## 5. Je rechten
 
 Je hebt op elk moment recht op inzage in de gegevens die over jou zijn opgeslagen
