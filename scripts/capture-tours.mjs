@@ -26,7 +26,7 @@ const tours = fs.readdirSync('content/9.tours').filter(f => f.endsWith('.json'))
   .filter(t => !only || only.includes(t.slug))
 
 // A clear September noon without market stalls and other visitors, unless the tour sets its own time.
-const BASE = { gfx: 'max', look: 'postkarte', hour: '13.5', season: 'summer', wx: 'dry', xmas: '0', mp: '0', lang: 'de' }
+const BASE = { gfx: 'max', look: 'postkarte', hour: '13.5', season: 'summer', wx: 'dry', sky: 'fair', planes: '0', vig: '0', xmas: '0', mp: '0', lang: 'de' }
 const stops = args.stops?.split(',').map(Number)
 const jobs = tours.flatMap(t => t.stops.map((stop, i) => ({ t, stop, i }))).filter(j => !stops || stops.includes(j.i + 1))
 

@@ -26,8 +26,8 @@ const sights = fs.readdirSync('content/7.sights').filter(f => f.endsWith('.json'
   .map(f => JSON.parse(fs.readFileSync(path.join('content/7.sights', f), 'utf8')))
   .filter(s => s.page && config[s.slug]?.image !== false && (!only || only.includes(s.slug)))
 
-// A clear September noon, without market stalls and other visitors: comparable pictures all year round.
-const QUERY = 'gfx=max&look=postkarte&hour=13.5&season=summer&wx=dry&xmas=0&mp=0&lang=de'
+// A sunny September noon under a blue sky (link previews show these pictures), without market stalls and other visitors: comparable pictures all year round.
+const QUERY = 'gfx=max&look=postkarte&hour=13.5&season=summer&wx=dry&sky=fair&planes=0&xmas=0&mp=0&vig=0&lang=de'
 const SMALL = new Set(['fountains', 'art', 'memorials'])
 
 /** Runs in the page: footpath points around the sight, best views first. */
