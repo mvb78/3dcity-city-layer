@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 description: Privacy policy pursuant to the GDPR — the German version is authoritative
-updated: "2026-12-22"
+updated: "2026-12-26"
 ---
 
 ## 1. Controller
@@ -68,6 +68,16 @@ in the menu (“Other players”); no position data is sent then. The legal basi
 Art. 6(1)(f) GDPR (legitimate interest in exploring the city together). The
 technically necessary connection (IP address) is covered by the “Hosting”
 section.
+
+### Photo and video in the 3D world
+
+In some cities you can take photos and short videos of your view in the 3D world.
+The recording is made on your device only and is not sent to our server. Your
+microphone and camera are not used; the sound of a video is the sound of the 3D
+world. If you choose “Share”, you hand the file, with a link to that place in the
+world, to the app you pick in your device’s share menu; that provider’s privacy
+information applies to what it does with it. Your browser remembers the chosen
+picture format in local storage (`localStorage`).
 
 ## 5. Your rights
 

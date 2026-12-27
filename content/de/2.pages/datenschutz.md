@@ -1,7 +1,7 @@
 ---
 title: Datenschutz
 description: Datenschutzerklärung gemäß DSGVO
-updated: "2026-12-22"
+updated: "2026-12-26"
 ---
 
 ## 1. Verantwortliche Stelle
@@ -77,6 +77,17 @@ werden keine Positionsdaten gesendet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f
 DSGVO (berechtigtes Interesse an der gemeinsamen Erkundung der Stadt). Die
 technisch notwendige Verbindung (IP-Adresse) unterliegt den Angaben unter
 „Hosting“.
+
+### Foto und Video in der 3D-Welt
+
+In manchen Städten können Sie in der 3D-Welt Fotos und kurze Videos der Ansicht
+aufnehmen. Die Aufnahme entsteht ausschließlich auf Ihrem Gerät und wird nicht an
+unseren Server übertragen. Ihr Mikrofon und Ihre Kamera werden nicht verwendet;
+der Videoton ist der Klang der 3D-Welt. Wählen Sie „Teilen“, übergeben Sie die
+Datei samt einem Link zur Stelle in der Welt selbst an die App, die Sie im
+Teilen-Menü Ihres Geräts aussuchen; für deren Verarbeitung gelten die Hinweise
+des jeweiligen Anbieters. Das gewählte Bildformat merkt sich Ihr Browser im
+lokalen Speicher (`localStorage`).
 
 ## 5. Ihre Rechte
 
