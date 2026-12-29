@@ -158,6 +158,9 @@ useJsonLd(() => {
         >
         <figcaption class="px-4 py-2 text-xs text-city-muted">
           {{ label('imageCaption', { name: name(sight), city }) }}
+          <template v-if="sight.imageNote">
+            · {{ sight.imageNote[locale] || sight.imageNote.de }}
+          </template>
         </figcaption>
       </figure>
 

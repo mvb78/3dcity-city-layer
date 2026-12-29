@@ -10,7 +10,7 @@
  *
  * These folders are generated: do not edit them, run this again. What is made by hand lives in
  * `sights.config.json` of the city repository, by sight slug:
- *   { "wiki": { "nl": "…" }, "texts": { "en": "…" }, "from": "nl", "names": { "en": "…" }, "category": "…", "kind": { "de": "…" }, "page": false, "image": false, "view": {…} }
+ *   { "wiki": { "nl": "…" }, "texts": { "en": "…" }, "from": "nl", "names": { "en": "…" }, "category": "…", "kind": { "de": "…" }, "page": false, "image": false, "imageNote": { "de": "…" }, "view": {…} }
  * `wiki` names the Wikipedia articles by language where the world has none or the wrong one; they
  * replace the world's texts of that place. An article text under 120 words is filled up with paragraphs from
  * the body of that article, so `texts` translate the whole text of the `from` language. `texts` are translations, used only where Wikipedia has
@@ -169,7 +169,7 @@ for (const s of sights.items) {
     kind: Object.fromEntries(LANGS.map(l => [l, c.kind?.[l] || kindIn(s.kind, l)])),
     lat, lon, e: s.e, n: s.n,
     ...(qid ? { wikidata: qid } : {}),
-    ...(page && c.image !== false && fs.existsSync(`public${image}`) ? { image, thumb: `/images/sights/${slug}-s.webp` } : {}),
+    ...(page && c.image !== false && fs.existsSync(`public${image}`) ? { image, thumb: `/images/sights/${slug}-s.webp`, ...(c.imageNote ? { imageNote: c.imageNote } : {}) } : {}),
     ...(page && fs.existsSync(`public/images/sights/${slug}-map.webp`) ? { map: `/images/sights/${slug}-map.webp` } : {}),
     ...(note && !/^https?:/.test(note) ? { note: note.length > 220 ? note.slice(0, 217).replace(/\s+\S*$/, '') + ' …' : note } : {}),
     texts: page ? texts : {}
