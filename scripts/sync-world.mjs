@@ -137,6 +137,7 @@ for (const s of sights.items) {
   const slug = slugify(s.name || s.title)
   if (!slug || items.has(slug)) continue
   const c = config[slug] || {}
+  if (c.skip) continue
   const texts = {}
   const names = {}
   const articles = c.wiki
