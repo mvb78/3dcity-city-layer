@@ -215,6 +215,21 @@ export function liveFeatures(p, files, names = {}) {
         : { name: 'Baustellen (WFS)', provider: `Stadt ${city}`, url: new URL(works.wfs).origin, ...licence }])
   }
 
+  if (!off(p, 'planes')) {
+    add('flugzeuge', 'i-lucide-plane', 'mobility', 'min3',
+      { de: 'Flugzeuge am Himmel', en: 'Aircraft in the sky', fr: 'Avions dans le ciel', nl: 'Vliegtuigen in de lucht' },
+      {
+        de: `Flugzeuge im Umkreis von rund 55 km um ${city} fliegen dort, wo sie wirklich sind, bei Bedarf mit Kondensstreifen.`,
+        en: `Aircraft within about 55 km of ${city} fly where they really are, with contrails when conditions fit.`,
+        fr: `Les avions à moins de 55 km environ ${deFr} volent à leur position réelle, avec traînées si les conditions s’y prêtent.`,
+        nl: `Vliegtuigen binnen ongeveer 55 km van ${nl} vliegen waar ze echt zijn, met condenssporen als het weer ernaar is.`
+      },
+      [
+        { name: 'adsb.lol', provider: 'adsb.lol', url: 'https://www.adsb.lol/', ...ODBL },
+        { name: 'OpenSky Network', provider: 'The OpenSky Network', url: 'https://opensky-network.org/', ...NONE, fallback: true }
+      ])
+  }
+
   const own = (cfg) => ({ name: `Geoportal (WFS)`, provider: `Stadt ${city}`, url: new URL(cfg.url).origin,
     ...(/zero/i.test(cfg.license || '') ? DLZERO : DLBY) })
 
