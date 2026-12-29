@@ -94,6 +94,18 @@ export function liveFeatures(p, files, names = {}) {
         : { name: `Luchtmeetnet, station ${station}`, provider: 'RIVM / Luchtmeetnet', url: 'https://www.luchtmeetnet.nl/', ...NONE }])
   }
 
+  if (src.gauge?.station && !off(p, 'pegel')) {
+    add('pegel', 'i-lucide-waves', 'environment', 'min10',
+      { de: 'Wasserstand am Flusspegel', en: 'River water level', fr: 'Niveau du fleuve', nl: 'Waterstand van de rivier' },
+      {
+        de: `Der Wasserstand vom amtlichen Pegel in ${city} steht in der Welt in den Live-Daten, mit der Einordnung niedrig, normal oder hoch. Am Pegel selbst erscheint eine Karte dazu. Die Wasserfläche der Welt bleibt unverändert.`,
+        en: `The level of the official river gauge in ${city} appears in the world's live data, rated low, normal or high. A card shows up at the gauge itself. The water surface of the world does not move.`,
+        fr: `Le niveau relevé par l’échelle officielle à ${fr} figure dans les données en direct du monde 3D, classé bas, normal ou haut. Une fiche apparaît à l’échelle même. La surface de l’eau du monde ne bouge pas.`,
+        nl: `De waterstand van het officiële peilstation in ${nl} staat in de wereld bij de live gegevens, met de inschatting laag, normaal of hoog. Bij het station zelf verschijnt een kaart. Het wateroppervlak in de wereld verandert niet.`
+      },
+      [{ name: 'PEGELONLINE', provider: 'Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV)', url: 'https://www.pegelonline.wsv.de/', ...DLZERO }])
+  }
+
   if (src.climate?.wfs && !off(p, 'climate')) {
     add('klimasensoren', 'i-lucide-thermometer', 'environment', 'min10',
       { de: 'Klimamessnetz der Stadt', en: 'City climate sensors', fr: 'Capteurs climatiques de la ville', nl: 'Klimaatsensoren van de stad' },
