@@ -25,6 +25,7 @@ export interface SightItem {
   wikidata?: string
   image?: string
   thumb?: string
+  imageNote?: Localized
   map?: string
   pin?: { x: number, y: number }
   note?: string

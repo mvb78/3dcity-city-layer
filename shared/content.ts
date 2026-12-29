@@ -181,6 +181,7 @@ export function defineCityContentConfig(options: CityContentConfigOptions = {}) 
     wikidata: z.string().optional(),
     image: z.string().optional(),
     thumb: z.string().optional(),
+    imageNote: localizedLoose.optional(),
     map: z.string().optional(),
     pin: z.object({ x: z.number(), y: z.number() }).optional(),
     note: z.string().optional(),
