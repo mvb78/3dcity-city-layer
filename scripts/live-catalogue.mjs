@@ -27,6 +27,7 @@ const every = {
   hour: { de: 'stündlich', en: 'every hour', fr: 'toutes les heures', nl: 'elk uur' },
   hours6: { de: 'alle 6 Stunden', en: 'every 6 hours', fr: 'toutes les 6 heures', nl: 'elke 6 uur' },
   daily: { de: 'stündlich geprüft, täglich neue Vorhersage', en: 'checked hourly, new forecast every day', fr: 'vérifié toutes les heures, nouvelle prévision chaque jour', nl: 'elk uur gecontroleerd, dagelijks een nieuwe verwachting' },
+  counts: { de: 'Stundenwerte, etwa eine Woche später veröffentlicht', en: 'hourly values, published about a week later', fr: 'valeurs horaires, publiées environ une semaine plus tard', nl: 'uurwaarden, ongeveer een week later gepubliceerd' },
   timetable: { de: 'Fahrplan im Sekundentakt, keine Echtzeitdaten', en: 'timetable played second by second, no real-time data', fr: 'horaires joués à la seconde, sans données en temps réel', nl: 'dienstregeling per seconde afgespeeld, geen realtimedata' },
   calendar: { de: 'Abfuhrkalender, tagesgenau', en: 'collection calendar, by day', fr: 'calendrier de collecte, au jour près', nl: 'afvalkalender, per dag' },
   match: { de: 'alle 10 Minuten, während eines Spiels jede Minute', en: 'every 10 minutes, every minute during a match', fr: 'toutes les 10 minutes, chaque minute pendant un match', nl: 'elke 10 minuten, elke minuut tijdens een wedstrijd' }
@@ -103,6 +104,19 @@ export function liveFeatures(p, files, names = {}) {
         nl: `De meetmasten van de stad ${nl} staan in de wereld op hun eigen plek, met temperatuur, luchtvochtigheid en wind. Het weervak toont de temperatuur van de dichtstbijzijnde mast.`
       },
       [{ name: src.climate.name || 'Klimamessnetz', provider: `Stadt ${city}`, url: src.climate.url || src.climate.wfs, ...(src.climate.license === 'dl-de/by-2-0' ? DLBY : NONE) }])
+  }
+
+  if (src.bikeCounters?.dataset && !off(p, 'bikeCounters')) {
+    add('radzaehlstellen', 'i-lucide-bike', 'mobility', 'counts',
+      { de: 'Radzählstellen', en: 'Bicycle counters', fr: 'Compteurs vélo', nl: 'Fietstellers' },
+      {
+        de: `Zählsäulen an den Messstellen der Stadt ${city} mit dem letzten vollen Tag und der Jahressumme. Radfahrer fahren im üblichen Takt für Wochentag und Stunde vorbei.`,
+        en: `Posts at the counting sites of the city of ${city} show the last full day and the year's total. Riders pass at the usual rate for the weekday and hour.`,
+        fr: `Aux points de comptage de la ville ${deFr}, des bornes affichent le dernier jour complet et le total de l’année. Des cyclistes passent au rythme habituel du jour et de l’heure.`,
+        nl: `Zuilen op de telpunten van de stad ${nl} tonen de laatste volle dag en het jaartotaal. Fietsers komen voorbij in het gebruikelijke tempo voor de weekdag en het uur.`
+      },
+      [{ name: src.bikeCounters.name || 'Radzählstellen', provider: `Stadt ${city}`, url: src.bikeCounters.url || src.bikeCounters.portal,
+        ...(src.bikeCounters.license === 'dl-de/zero-2-0' ? { license: 'dl-de/zero-2-0', licenseUrl: 'https://www.govdata.de/dl-de/zero-2-0' } : NONE) }])
   }
 
   // The engine asks for one fixed box around Aachen (web/src/sensors.ts).
