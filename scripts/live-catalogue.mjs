@@ -93,6 +93,18 @@ export function liveFeatures(p, files, names = {}) {
         : { name: `Luchtmeetnet, station ${station}`, provider: 'RIVM / Luchtmeetnet', url: 'https://www.luchtmeetnet.nl/', ...NONE }])
   }
 
+  if (src.climate?.wfs && !off(p, 'climate')) {
+    add('klimasensoren', 'i-lucide-thermometer', 'environment', 'min10',
+      { de: 'Klimamessnetz der Stadt', en: 'City climate sensors', fr: 'Capteurs climatiques de la ville', nl: 'Klimaatsensoren van de stad' },
+      {
+        de: `Die Messmasten der Stadt ${city} stehen in der Welt an ihren Orten, mit Temperatur, Luftfeuchte und Wind. Das Wetterfeld zeigt die Temperatur des nächsten Masts.`,
+        en: `The sensor masts of the city of ${city} stand in the world at their places, with temperature, humidity and wind. The weather chip shows the temperature of the nearest mast.`,
+        fr: `Les mâts de mesure de la ville ${deFr} sont placés dans le monde à leurs emplacements, avec température, humidité et vent. La météo affiche la température du mât le plus proche.`,
+        nl: `De meetmasten van de stad ${nl} staan in de wereld op hun eigen plek, met temperatuur, luchtvochtigheid en wind. Het weervak toont de temperatuur van de dichtstbijzijnde mast.`
+      },
+      [{ name: src.climate.name || 'Klimamessnetz', provider: `Stadt ${city}`, url: src.climate.url || src.climate.wfs, ...(src.climate.license === 'dl-de/by-2-0' ? DLBY : NONE) }])
+  }
+
   // The engine asks for one fixed box around Aachen (web/src/sensors.ts).
   if (isAachen(p)) {
     add('feinstaub-sensoren', 'i-lucide-radio', 'environment', 'min5',
