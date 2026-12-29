@@ -12,6 +12,7 @@ const CCBY = { license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/li
 const ODBL = { license: 'ODbL 1.0', licenseUrl: 'https://opendatacommons.org/licenses/odbl/1-0/' }
 const DBCL = { license: 'DbCL 1.0', licenseUrl: 'https://opendatacommons.org/licenses/dbcl/1-0/' }
 const DLBY = { license: 'dl-de/by-2-0', licenseUrl: 'https://www.govdata.de/dl-de/by-2-0' }
+const DLZERO = { license: 'dl-de/zero-2-0', licenseUrl: 'https://www.govdata.de/dl-de/zero-2-0' }
 const NONE = { license: null, licenseUrl: null }
 
 const every = {
@@ -21,6 +22,8 @@ const every = {
   min10: { de: 'alle 10 Minuten', en: 'every 10 minutes', fr: 'toutes les 10 minutes', nl: 'elke 10 minuten' },
   min15: { de: 'alle 15 Minuten, von der Stadt täglich gepflegt', en: 'every 15 minutes, maintained daily by the city', fr: 'toutes les 15 minutes, mis à jour chaque jour par la ville', nl: 'elke 15 minuten, dagelijks bijgehouden door de stad' },
   min30: { de: 'alle 30 Minuten (Stundenwerte)', en: 'every 30 minutes (hourly values)', fr: 'toutes les 30 minutes (valeurs horaires)', nl: 'elke 30 minuten (uurwaarden)' },
+  live15: { de: 'alle 15 Minuten', en: 'every 15 minutes', fr: 'toutes les 15 minutes', nl: 'elke 15 minuten' },
+  build: { de: 'beim Bau der Welt aus den Daten der Stadt', en: 'taken from the city’s data when the world is built', fr: 'repris des données de la ville à la construction du monde', nl: 'uit de gegevens van de stad bij het bouwen van de wereld' },
   hour: { de: 'stündlich', en: 'every hour', fr: 'toutes les heures', nl: 'elk uur' },
   hours6: { de: 'alle 6 Stunden', en: 'every 6 hours', fr: 'toutes les 6 heures', nl: 'elke 6 uur' },
   daily: { de: 'stündlich geprüft, täglich neue Vorhersage', en: 'checked hourly, new forecast every day', fr: 'vérifié toutes les heures, nouvelle prévision chaque jour', nl: 'elk uur gecontroleerd, dagelijks een nieuwe verwachting' },
@@ -181,21 +184,25 @@ export function liveFeatures(p, files, names = {}) {
       [{ name: isAachen(p) ? 'euregiobike (nextbike GBFS)' : 'nextbike (GBFS)', provider: 'nextbike', url: isAachen(p) ? 'https://www.euregiobike.eu/de' : 'https://www.nextbike.de/', ...CC0 }])
   }
 
-  // Only Aachen's scooter feed is wired into the engine (web/src/scooters.ts).
-  if (isAachen(p) && !off(p, 'scooters')) {
+  // Aachen's scooter feed is also the engine's built-in default; other cities name theirs.
+  const scooters = src.scooters?.length ? src.scooters.map(o => o.name) : isAachen(p) ? ['Dott'] : []
+  if (scooters.length && !off(p, 'scooters')) {
+    const by = scooters.join(', ')
     add('e-scooter', 'i-lucide-zap', 'mobility', 'minute',
       { de: 'E-Scooter', en: 'E-scooters', fr: 'Trottinettes électriques', nl: 'E-steps' },
       {
-        de: 'Leih-Scooter von Dott stehen dort, wo sie in Wirklichkeit abgestellt sind, mit Akkustand und Reichweite.',
-        en: 'Dott rental scooters stand where they are parked in reality, with battery level and range.',
-        fr: 'Les trottinettes Dott se trouvent là où elles sont réellement garées, avec batterie et autonomie.',
-        nl: 'Deelsteps van Dott staan waar ze in het echt geparkeerd zijn, met accustand en bereik.'
+        de: `Leih-Scooter von ${by} stehen dort, wo sie in Wirklichkeit abgestellt sind, mit Akkustand und Reichweite.`,
+        en: `${by} rental scooters stand where they are parked in reality, with battery level and range.`,
+        fr: `Les trottinettes ${by} se trouvent là où elles sont réellement garées, avec batterie et autonomie.`,
+        nl: `Deelsteps van ${by} staan waar ze in het echt geparkeerd zijn, met accustand en bereik.`
       },
-      [{ name: 'Dott GBFS', provider: 'Dott', url: 'https://ridedott.com/', ...NONE }])
+      scooters.map(name => ({ name: `${name} GBFS`, provider: name, url: name === 'Dott' ? 'https://ridedott.com/' : 'https://gbfs.org/', ...NONE })))
   }
 
-  if (isAachen(p) && !off(p, 'works')) {
-    add('baustellen', 'i-lucide-traffic-cone', 'mobility', 'min15',
+  const works = src.roadworks
+  if ((isAachen(p) || works?.wfs) && !off(p, 'works')) {
+    const licence = /zero/i.test(works?.license || '') ? DLZERO : DLBY
+    add('baustellen', 'i-lucide-traffic-cone', 'mobility', isAachen(p) ? 'min15' : 'live15',
       { de: 'Baustellen', en: 'Roadworks', fr: 'Travaux', nl: 'Wegwerkzaamheden' },
       {
         de: 'Baustellen und Sperrungen der Stadt stehen mit Baken, Bauzäunen und Schildern an ihrem echten Ort.',
@@ -203,22 +210,39 @@ export function liveFeatures(p, files, names = {}) {
         fr: 'Les travaux et fermetures de la ville apparaissent à leur emplacement réel, avec balises, clôtures et panneaux.',
         nl: 'Werkzaamheden en afsluitingen van de stad staan op hun echte plek, met bakens, hekken en borden.'
       },
-      [{ name: 'Baustellen Stadt Aachen', provider: 'Stadt Aachen', url: 'https://offenedaten.aachen.de/dataset/baustellen-stadtgebiet-aachen', ...DLBY }])
+      [isAachen(p)
+        ? { name: 'Baustellen Stadt Aachen', provider: 'Stadt Aachen', url: 'https://offenedaten.aachen.de/dataset/baustellen-stadtgebiet-aachen', ...DLBY }
+        : { name: 'Baustellen (WFS)', provider: `Stadt ${city}`, url: new URL(works.wfs).origin, ...licence }])
   }
 
-  if (!off(p, 'planes')) {
-    add('flugzeuge', 'i-lucide-plane', 'mobility', 'min3',
-      { de: 'Flugzeuge am Himmel', en: 'Aircraft in the sky', fr: 'Avions dans le ciel', nl: 'Vliegtuigen in de lucht' },
+  const own = (cfg) => ({ name: `Geoportal (WFS)`, provider: `Stadt ${city}`, url: new URL(cfg.url).origin,
+    ...(/zero/i.test(cfg.license || '') ? DLZERO : DLBY) })
+
+  if (p.drinkingWater) {
+    add('trinkwasser', 'i-lucide-glass-water', 'city', 'build',
+      { de: 'Trinkwasser', en: 'Drinking water', fr: 'Eau potable', nl: 'Drinkwater' },
       {
-        de: `Flugzeuge im Umkreis von rund 55 km um ${city} fliegen dort, wo sie wirklich sind, bei Bedarf mit Kondensstreifen.`,
-        en: `Aircraft within about 55 km of ${city} fly where they really are, with contrails when conditions fit.`,
-        fr: `Les avions à moins de 55 km environ ${deFr} volent à leur position réelle, avec traînées si les conditions s’y prêtent.`,
-        nl: `Vliegtuigen binnen ongeveer 55 km van ${nl} vliegen waar ze echt zijn, met condenssporen als het weer ernaar is.`
+        de: 'Öffentliche Trinkbrunnen erscheinen auf der Minikarte, mit Infokarte und in der Suche.',
+        en: 'Public water taps show on the minimap, with an info card and in the search.',
+        fr: 'Les points d’eau potable publics figurent sur la mini-carte, avec une fiche et dans la recherche.',
+        nl: 'Openbare watertappunten staan op de minikaart, met een infokaart en in de zoekfunctie.'
       },
       [
-        { name: 'adsb.lol', provider: 'adsb.lol', url: 'https://www.adsb.lol/', ...ODBL },
-        { name: 'OpenSky Network', provider: 'The OpenSky Network', url: 'https://opensky-network.org/', ...NONE, fallback: true }
+        ...(src.drinkingWater ? [own(src.drinkingWater)] : []),
+        { name: 'OpenStreetMap', provider: 'OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright', ...ODBL }
       ])
+  }
+
+  if (src.toilets?.url) {
+    add('toiletten', 'i-lucide-toilet', 'city', 'build',
+      { de: 'Öffentliche Toiletten', en: 'Public toilets', fr: 'Toilettes publiques', nl: 'Openbare toiletten' },
+      {
+        de: 'Die Toiletten der Stadt erscheinen auf der Minikarte, mit Infokarte und in der Suche.',
+        en: 'The city’s public toilets show on the minimap, with an info card and in the search.',
+        fr: 'Les toilettes publiques de la ville figurent sur la mini-carte, avec une fiche et dans la recherche.',
+        nl: 'De openbare toiletten van de stad staan op de minikaart, met een infokaart en in de zoekfunctie.'
+      },
+      [own(src.toilets)])
   }
 
   if (p.events?.sources?.length && files.events) {
