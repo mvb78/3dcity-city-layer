@@ -22,7 +22,10 @@ const km = computed(() => new Intl.NumberFormat(locale.value, { maximumFractionD
 const sights = await useSightList()
 const visitOfStop = (sight?: string) => sights.value.find(item => item.slug === sight)?.visit
 const worldLink = useWorldLink()
+const walkLink = useWalkLink()
 const day = computed(() => Boolean(tour.value!.day))
+// A day route has no tour in the world: the world walks past its places (`?walk=`).
+const walk = computed(() => day.value ? tour.value!.stops.flatMap(stop => stop.sight ? [stop.sight] : []) : [])
 const heading = computed(() => day.value ? label('toursTitleDay') : label('toursTitle'))
 const others = computed(() => tours.value.filter(item => item.slug !== slug.value))
 const cover = computed(() => tour.value!.stops.find(stop => stop.image)?.image)
@@ -141,16 +144,19 @@ useJsonLd(() => {
         <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-ruler" class="size-4 text-city-accent" />{{ label('tourKm', { n: km }) }}</span>
       </p>
 
-      <UButton
-        v-if="!day"
-        :to="tourLink(tour)"
-        external
-        size="xl"
-        icon="i-lucide-play"
-        class="mb-8 rounded-xl bg-city-cta px-6 py-3.5 font-extrabold text-city-cta-ink hover:bg-city-cta-hover"
-      >
-        {{ label('tourStart') }}
-      </UButton>
+      <div class="mb-8 flex flex-wrap gap-3">
+        <UButton
+          v-if="!day || walk.length > 1"
+          :to="day ? walkLink(walk) : tourLink(tour)"
+          external
+          size="xl"
+          icon="i-lucide-play"
+          class="rounded-xl bg-city-cta px-6 py-3.5 font-extrabold text-city-cta-ink hover:bg-city-cta-hover"
+        >
+          {{ label(day ? 'dayStart3d' : 'tourStart') }}
+        </UButton>
+        <CityShareButton />
+      </div>
 
       <div class="grid gap-8 md:grid-cols-[minmax(0,1fr)_380px]">
         <section>

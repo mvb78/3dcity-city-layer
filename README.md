@@ -61,6 +61,11 @@ export default defineCityContentConfig({
 - **Day route** (e.g. "Ein Tag in Aachen"): made by hand in `tours.config.json` under `_days` (`[{ slug, badge, title, sub, stops: [{ sight, time, text, image? }] }]`, texts per language). `sync-world.mjs` turns it into an entry of `content/9.tours/` with `day: true`, so it gets a page under Touren with map, walking distance over the footpath network, a 3D link per stop, sitemap and `llms.txt`.
 - **Plan your visit**: `visit-info.mjs` reads opening hours (`opening_hours`) and websites from OpenStreetMap (ODbL), either from the city's Geofabrik extract (`--region=…`) or from an Overpass `out geom` file the engine already has (`--osm=…/data/raw/osm_<area>.json`, also accepted by `render-maps.mjs`). It writes `visit.json`. Where OpenStreetMap has no hours, the page says so. `website` and `tickets` (official page for tours/tickets, one URL or `{ de, en }`) come from `sights.config.json`; `hours: false` or `website: false` there drop a wrong OpenStreetMap value. No affiliate links, no ads.
 
+## Sharing
+
+Sight and tour pages have a share button (`CityShareButton`: share sheet on touch, clipboard on a PC).
+Day route pages start a guided walk in the 3D world (`?walk=<slug>,...`, 3dcity-engine).
+
 ## Design
 
 All city pages share the design language of the portal (3dcity.live): light by default, a sky band at the top whose colour follows the visitor's local hour (`data-mood` = day / evening / night on `<html>`, set before first paint by the head script in `app/app.vue`), white cards with a soft shadow (`shadow-city`), orange accent, system font. Dark is the visitor's choice (button in the top bar, `CityThemeToggle`; stored by Nuxt colour mode in `localStorage`, so the choice is per site, not shared with the portal).

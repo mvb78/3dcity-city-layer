@@ -99,3 +99,11 @@ export async function useCityHome() {
   )
   return data
 }
+
+/** Link that starts a guided walk past these places in the 3D world. */
+export function useWalkLink() {
+  const config = useRuntimeConfig()
+  const { locale } = useI18n()
+  const base = String(config.public.engineUrl || '').replace(/\/+$/, '')
+  return (slugs: string[]) => `${base}/?walk=${slugs.map(encodeURIComponent).join(',')}&lang=${locale.value}`
+}

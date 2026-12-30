@@ -235,6 +235,8 @@ useJsonLd(() => {
             {{ label('visit') }}
           </UButton>
 
+          <CityShareButton />
+
           <CityVisitBox
             v-if="sight.visit"
             :visit="sight.visit"
