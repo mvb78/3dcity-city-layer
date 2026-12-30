@@ -14,7 +14,7 @@ Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](h
 - Page **Live-Daten** (`/live-daten`, `/en/live-data`, `/fr/donnees-en-direct`, `/nl/live-data`): every live data feed of the 3D world with source, licence and update interval
 - Pages **Sehenswürdigkeiten** (`/sehenswuerdigkeiten`, `/en/sights`, `/fr/curiosites`, `/nl/bezienswaardigheden`): directory by category plus one page per sight with Wikipedia text, picture from the 3D world, map and a link straight to the place in the world; a teaser on the home page, `CityNav` in the top bar and footer links
 - Pages **Touren** (`/touren`, `/en/tours`, `/fr/visites`, `/nl/tours`): overview with map of all stamp tours of the city, plus one page per tour (`/touren/<slug>`) with the stops in order (text, picture from the 3D world, link to the sight page), route map, length, duration and a button that opens the 3D world at the first stop and starts the tour (`?tour=<id>`)
-- Scripts for the city repositories (`scripts/`): `sync-world.mjs`, `capture-sights.mjs`, `capture-tours.mjs`, `render-maps.mjs`, `osm-extract.mjs`
+- Scripts for the city repositories (`scripts/`): `sync-world.mjs`, `capture-sights.mjs`, `capture-tours.mjs`, `render-maps.mjs`, `osm-extract.mjs`, `visit-info.mjs`
 - Shared SEO/LLM output: canonical, `hreflang`, Open Graph, JSON-LD, `/robots.txt`, `/sitemap.xml`, `/llms.txt`
 - Shared Nuxt Content collection factory (`@3dcity/city-layer/content` -> `defineCityContentConfig({ locales })`)
 
@@ -25,7 +25,7 @@ Shared Nuxt 4 + Nuxt UI + Nuxt Content + Marpos Studio layer for [3DCITY.LIVE](h
 ```json
 {
   "dependencies": {
-    "@3dcity/city-layer": "github:mvb78/3dcity-city-layer#v1.15.0"
+    "@3dcity/city-layer": "github:mvb78/3dcity-city-layer#v1.17.0"
   }
 }
 ```
@@ -55,6 +55,11 @@ export default defineCityContentConfig({
   locales: ['de', 'en']
 })
 ```
+
+## Day routes and "Plan your visit"
+
+- **Day route** (e.g. "Ein Tag in Aachen"): made by hand in `tours.config.json` under `_days` (`[{ slug, badge, title, sub, stops: [{ sight, time, text, image? }] }]`, texts per language). `sync-world.mjs` turns it into an entry of `content/9.tours/` with `day: true`, so it gets a page under Touren with map, walking distance over the footpath network, a 3D link per stop, sitemap and `llms.txt`.
+- **Plan your visit**: `visit-info.mjs` reads opening hours (`opening_hours`) and websites from OpenStreetMap (ODbL), either from the city's Geofabrik extract (`--region=…`) or from an Overpass `out geom` file the engine already has (`--osm=…/data/raw/osm_<area>.json`, also accepted by `render-maps.mjs`). It writes `visit.json`. Where OpenStreetMap has no hours, the page says so. `website` and `tickets` (official page for tours/tickets, one URL or `{ de, en }`) come from `sights.config.json`. No affiliate links, no ads.
 
 ## Design
 

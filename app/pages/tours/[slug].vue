@@ -19,12 +19,18 @@ if (!tour.value) {
 
 const text = (map: Record<string, string>) => map[locale.value] || map.de || ''
 const km = computed(() => new Intl.NumberFormat(locale.value, { maximumFractionDigits: 1 }).format(Math.round(tour.value!.metres / 100) / 10))
+const sights = await useSightList()
+const visitOfStop = (sight?: string) => sights.value.find(item => item.slug === sight)?.visit
+const worldLink = useWorldLink()
+const day = computed(() => Boolean(tour.value!.day))
+const heading = computed(() => day.value ? label('toursTitleDay') : label('toursTitle'))
 const others = computed(() => tours.value.filter(item => item.slug !== slug.value))
 const cover = computed(() => tour.value!.stops.find(stop => stop.image)?.image)
 
-const title = computed(() => `${text(tour.value!.title)} – ${label('toursTitle')} ${city}`)
+const title = computed(() => day.value ? `${text(tour.value!.title)}: ${label('dayKicker', { city })}` : `${text(tour.value!.title)} – ${label('toursTitle')} ${city}`)
 /** Search results cut at about 160 characters: a longer description goes without the tour's subtitle. */
 const description = computed(() => {
+  if (day.value) return label('dayMeta', { title: text(tour.value!.title), city, n: tour.value!.stops.length, km: km.value })
   const sub = text(tour.value!.sub)
   const full = label('tourMeta', { title: text(tour.value!.title), city, n: tour.value!.stops.length, km: km.value, min: tour.value!.minutes, sub })
   return full.length > 160 ? full.slice(0, full.lastIndexOf(sub)).trim() : full
@@ -56,7 +62,7 @@ useJsonLd(() => {
         'description': description.value,
         'url': pageUrl.value,
         'inLanguage': locale.value,
-        'isAccessibleForFree': true,
+        ...(item.day ? {} : { isAccessibleForFree: true }),
         'image': imageUrl.value,
         'provider': { '@type': 'Organization', 'name': '3DCITY.LIVE' },
         'itinerary': {
@@ -80,7 +86,7 @@ useJsonLd(() => {
         '@type': 'BreadcrumbList',
         'itemListElement': [
           { '@type': 'ListItem', 'position': 1, 'name': label('breadcrumbHome'), 'item': `${baseUrl.value}${localePath('/')}` },
-          { '@type': 'ListItem', 'position': 2, 'name': label('toursTitle'), 'item': `${baseUrl.value}${localePath({ name: 'tours' })}` },
+          { '@type': 'ListItem', 'position': 2, 'name': heading.value, 'item': `${baseUrl.value}${localePath({ name: 'tours' })}` },
           { '@type': 'ListItem', 'position': 3, 'name': text(item.title), 'item': pageUrl.value }
         ]
       }
@@ -115,12 +121,12 @@ useJsonLd(() => {
           :to="localePath({ name: 'tours' })"
           class="text-city-muted no-underline hover:text-city-accent"
         >
-          {{ label('toursTitle') }}
+          {{ heading }}
         </NuxtLink>
       </nav>
 
       <p class="m-0 text-xs font-bold tracking-[0.12em] text-city-accent uppercase">
-        {{ tour.badge }} {{ label('toursKicker', { city }) }}
+        {{ tour.badge }} {{ label(day ? 'dayKicker' : 'toursKicker', { city }) }}
       </p>
       <h1 class="mt-2 mb-2 text-[clamp(30px,5vw,48px)] leading-[1.05] font-bold tracking-[-0.02em]">
         {{ text(tour.title) }}
@@ -131,11 +137,12 @@ useJsonLd(() => {
 
       <p class="m-0 mb-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-city-muted">
         <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-flag" class="size-4 text-city-accent" />{{ label('tourStops', { n: tour.stops.length }) }}</span>
-        <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-clock" class="size-4 text-city-accent" />{{ label('tourMinutes', { n: tour.minutes }) }}</span>
+        <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-clock" class="size-4 text-city-accent" />{{ label(day ? 'dayWalk' : 'tourMinutes', { n: tour.minutes }) }}</span>
         <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-ruler" class="size-4 text-city-accent" />{{ label('tourKm', { n: km }) }}</span>
       </p>
 
       <UButton
+        v-if="!day"
         :to="tourLink(tour)"
         external
         size="xl"
@@ -148,7 +155,7 @@ useJsonLd(() => {
       <div class="grid gap-8 md:grid-cols-[minmax(0,1fr)_380px]">
         <section>
           <h2 class="mt-0 mb-4 text-2xl font-bold">
-            {{ label('tourStopsTitle') }}
+            {{ label(day ? 'dayStops' : 'tourStopsTitle') }}
           </h2>
           <ol class="m-0 flex list-none flex-col gap-6 p-0">
             <li
@@ -168,7 +175,7 @@ useJsonLd(() => {
               >
               <div class="p-5">
                 <p class="m-0 text-xs font-bold tracking-[0.12em] text-city-accent uppercase">
-                  {{ label('tourStopN', { n: index + 1 }) }} · {{ stop.stamp }}
+                  {{ label('tourStopN', { n: index + 1 }) }} · {{ day ? stop.time : stop.stamp }}
                 </p>
                 <h3 class="mt-1 mb-2 text-xl font-bold">
                   {{ text(stop.name) }}
@@ -176,6 +183,18 @@ useJsonLd(() => {
                 <p class="m-0 text-[16.5px] leading-[1.65] text-city-ink">
                   {{ text(stop.text) }}
                 </p>
+                <CityVisitBox
+                  v-if="day && visitOfStop(stop.sight)"
+                  :visit="visitOfStop(stop.sight)!"
+                  class="mt-4 shadow-none"
+                />
+                <a
+                  v-if="day && stop.sight"
+                  :href="worldLink(stop.sight)"
+                  class="mt-3 mr-4 inline-block rounded-lg bg-city-cta px-4 py-2 text-sm font-extrabold text-city-cta-ink no-underline hover:bg-city-cta-hover"
+                >
+                  {{ label('visit3d') }}
+                </a>
                 <NuxtLink
                   v-if="stop.sight"
                   :to="localePath({ name: 'sights-slug', params: { slug: stop.sight } })"
@@ -200,13 +219,13 @@ useJsonLd(() => {
 
           <div class="rounded-xl border border-city-line bg-city-surface shadow-city p-4 text-[14.5px] text-city-muted">
             <h2 class="mt-0 mb-2 text-base font-bold text-city-ink">
-              {{ label('tourHowTitle') }}
+              {{ label(day ? 'dayHowTitle' : 'tourHowTitle') }}
             </h2>
             <p class="m-0 leading-relaxed">
-              {{ label('tourHow') }}
+              {{ label(day ? 'dayHow' : 'tourHow') }}
             </p>
             <p class="mt-3 mb-0 text-[13px] text-city-muted">
-              {{ label('tourNote') }}
+              {{ label(day ? 'dayNote' : 'tourNote') }}
             </p>
           </div>
         </aside>

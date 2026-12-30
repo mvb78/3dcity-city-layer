@@ -23,6 +23,8 @@ fs.mkdirSync(OUT, { recursive: true })
 const config = fs.existsSync('tours.config.json') ? JSON.parse(fs.readFileSync('tours.config.json', 'utf8')) : {}
 const tours = fs.readdirSync('content/9.tours').filter(f => f.endsWith('.json'))
   .map(f => JSON.parse(fs.readFileSync(path.join('content/9.tours', f), 'utf8')))
+  // Day routes show the pictures of their sights.
+  .filter(t => !t.day)
   .filter(t => !only || only.includes(t.slug))
 
 // A clear September noon without market stalls and other visitors, unless the tour sets its own time.

@@ -91,7 +91,7 @@ function* blocks(fd, kinds, wanted) {
   }
 }
 
-function readBlock(data, kinds, { node, way, relation }) {
+function readBlock(data, kinds, { node, way, relation, tagged }) {
   const strings = [], groups = []
   let granularity = 100, latOffset = 0, lonOffset = 0
   const block = new Reader(data)
@@ -123,11 +123,22 @@ function readBlock(data, kinds, { node, way, relation }) {
       if (f === 1) throw new Error('extract without dense nodes')
       if (f === 2) {
         kinds.add('node')
-        const o = packed(r.bytes(), [1, 8, 9])
+        const o = packed(r.bytes(), [1, 8, 9, 10])
         if (!node) return true
         const ids = new Reader(o[1]), lats = new Reader(o[8]), lons = new Reader(o[9])
         let id = 0, lat = 0, lon = 0
-        while (ids.more) node(id += ids.signed(), degrees(lat += lats.signed(), latOffset), degrees(lon += lons.signed(), lonOffset))
+        // keys_vals: per node key and value indices, closed by 0; empty when no node has tags.
+        const keyValues = new Reader(o[10] || Buffer.alloc(0))
+        const tags = () => {
+          const own = {}
+          while (keyValues.more) {
+            const key = keyValues.varint()
+            if (!key) break
+            own[strings[key]] = String(strings[keyValues.varint()])
+          }
+          return own
+        }
+        while (ids.more) node(id += ids.signed(), degrees(lat += lats.signed(), latOffset), degrees(lon += lons.signed(), lonOffset), tagged ? tags() : undefined)
         return true
       }
       if (f === 3) {
@@ -152,14 +163,19 @@ function readBlock(data, kinds, { node, way, relation }) {
  * Ways and relations with a node inside `bbox` ([south, west, north, east]) that `want(type, tags)` accepts, with their
  * whole geometry, in the form of an Overpass `out geom` answer.
  */
-export function readExtract(file, [south, west, north, east], want) {
+export function readExtract(file, [south, west, north, east], want, options = {}) {
   const fd = fs.openSync(file, 'r')
   const kinds = [], nodes = new Map(), ways = new Map(), found = [], missingWays = new Set(), missingNodes = new Set()
   const pass = (wanted, handlers) => { for (const [data, k] of blocks(fd, kinds, wanted)) readBlock(data, k, handlers) }
   try {
     // The file is sorted: nodes, ways, relations.
     pass('all', {
-      node: (id, lat, lon) => { if (lat >= south && lat <= north && lon >= west && lon <= east) nodes.set(id, { lat, lon }) },
+      tagged: options.nodes,
+      node: (id, lat, lon, tags) => {
+        if (lat < south || lat > north || lon < west || lon > east) return
+        nodes.set(id, { lat, lon })
+        if (options.nodes && want('node', tags)) found.push({ type: 'node', id, tags, lat, lon })
+      },
       way: (id, refs, tags) => {
         if (!refs.some(r => nodes.has(r))) return
         ways.set(id, refs)
@@ -176,13 +192,15 @@ export function readExtract(file, [south, west, north, east], want) {
     // What reaches beyond the box: first the missing member ways, then the missing nodes.
     for (const e of found) for (const w of e.members || []) if (!ways.has(w)) missingWays.add(w)
     if (missingWays.size) pass('way', { way: (id, refs) => { if (missingWays.has(id)) ways.set(id, refs) } })
-    for (const e of found) for (const w of e.members || [e.id]) for (const r of ways.get(w) || []) if (!nodes.has(r)) missingNodes.add(r)
+    for (const e of found) if (e.type !== 'node') for (const w of e.members || [e.id]) for (const r of ways.get(w) || []) if (!nodes.has(r)) missingNodes.add(r)
     if (missingNodes.size) pass('node', { node: (id, lat, lon) => { if (missingNodes.has(id)) nodes.set(id, { lat, lon }) } })
   } finally {
     fs.closeSync(fd)
   }
   const line = w => (ways.get(w) || []).map(r => nodes.get(r)).filter(Boolean)
-  return found.map(({ type, id, tags, members }) => members
+  return found.map(({ type, id, tags, members, lat, lon }) => type === 'node'
+    ? { type, id, tags, lat, lon }
+    : members
     ? { type, id, tags, members: members.map(w => ({ geometry: line(w) })).filter(m => m.geometry.length) }
     : { type, id, tags, geometry: line(id) })
 }
