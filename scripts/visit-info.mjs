@@ -25,9 +25,10 @@ export function visitOf(sight, elements, config = {}) {
   const tag = (...keys) => {
     for (const element of elements) for (const key of keys) if (element.tags[key]) return { value: element.tags[key], element }
   }
-  const hours = tag('opening_hours')
+  // `hours: false` / `website: false` in sights.config.json drop what OpenStreetMap says wrongly about a place.
+  const hours = config.hours === false ? undefined : tag('opening_hours')
   const checked = hours && (hours.element.tags['check_date:opening_hours'] || hours.element.tags['check_date'])
-  const website = web(config.website) || web(tag('website', 'contact:website')?.value)
+  const website = config.website === false ? undefined : web(config.website) || web(tag('website', 'contact:website')?.value)
   const tickets = typeof config.tickets === 'object'
     ? Object.fromEntries(Object.entries(config.tickets).filter(([, url]) => web(url)))
     : web(config.tickets)

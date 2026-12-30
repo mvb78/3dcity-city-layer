@@ -59,7 +59,7 @@ export default defineCityContentConfig({
 ## Day routes and "Plan your visit"
 
 - **Day route** (e.g. "Ein Tag in Aachen"): made by hand in `tours.config.json` under `_days` (`[{ slug, badge, title, sub, stops: [{ sight, time, text, image? }] }]`, texts per language). `sync-world.mjs` turns it into an entry of `content/9.tours/` with `day: true`, so it gets a page under Touren with map, walking distance over the footpath network, a 3D link per stop, sitemap and `llms.txt`.
-- **Plan your visit**: `visit-info.mjs` reads opening hours (`opening_hours`) and websites from OpenStreetMap (ODbL), either from the city's Geofabrik extract (`--region=…`) or from an Overpass `out geom` file the engine already has (`--osm=…/data/raw/osm_<area>.json`, also accepted by `render-maps.mjs`). It writes `visit.json`. Where OpenStreetMap has no hours, the page says so. `website` and `tickets` (official page for tours/tickets, one URL or `{ de, en }`) come from `sights.config.json`. No affiliate links, no ads.
+- **Plan your visit**: `visit-info.mjs` reads opening hours (`opening_hours`) and websites from OpenStreetMap (ODbL), either from the city's Geofabrik extract (`--region=…`) or from an Overpass `out geom` file the engine already has (`--osm=…/data/raw/osm_<area>.json`, also accepted by `render-maps.mjs`). It writes `visit.json`. Where OpenStreetMap has no hours, the page says so. `website` and `tickets` (official page for tours/tickets, one URL or `{ de, en }`) come from `sights.config.json`; `hours: false` or `website: false` there drop a wrong OpenStreetMap value. No affiliate links, no ads.
 
 ## Design
 
