@@ -7,7 +7,7 @@ const query = (name: string) => (queryCollection as (name: string) => any)(name)
 /** Sight fields without the long texts: enough for lists, the nav and the home teaser. */
 export type SightListItem = Omit<SightItem, 'texts'>
 
-const LIST_FIELDS = ['slug', 'name', 'order', 'featured', 'page', 'category', 'kind', 'lat', 'lon', 'image', 'thumb', 'pin'] as const
+const LIST_FIELDS = ['slug', 'name', 'order', 'featured', 'page', 'category', 'kind', 'lat', 'lon', 'image', 'thumb', 'pin', 'visit'] as const
 
 /** Name of the city in the current language (`cityNames`), else its display name (`cityName`). */
 export function useCityName(): string {

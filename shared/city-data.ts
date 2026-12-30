@@ -27,6 +27,18 @@ export interface SightItem {
   thumb?: string
   imageNote?: Localized
   map?: string
+  /** Planning a real visit: only what open sources say (see scripts/visit-info.mjs). */
+  visit?: {
+    /** OpenStreetMap `opening_hours` value. */
+    hours?: string
+    /** Day the hours were last confirmed or changed in OpenStreetMap. */
+    checked?: string
+    /** OpenStreetMap object the hours come from, e.g. `way/123`. */
+    osm?: string
+    website?: string
+    /** Official page for guided tours or tickets, one address or one per language. */
+    tickets?: string | Localized
+  }
   pin?: { x: number, y: number }
   note?: string
   texts: Record<string, SightText>
@@ -62,6 +74,8 @@ export interface TourStop {
   name: Localized
   text: Localized
   stamp: string
+  /** Suggested time of day, day routes only. */
+  time?: string
   lat: number
   lon: number
   at: { e: number, n: number }
@@ -86,6 +100,8 @@ export interface TourItem {
   /** Id of the tour in the 3D world (`?tour=<id>`). */
   id: string
   order: number
+  /** A day route through the real city, not a stamp tour of the 3D world. */
+  day?: boolean
   badge: string
   title: Localized
   sub: Localized

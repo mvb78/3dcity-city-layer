@@ -10,6 +10,8 @@ import { overviewFrame, overviewPin, utmToLatLon } from './geo.mjs'
 const PACE = 3.9
 /** Seconds per stop: look around, read the text, answer the question. */
 const PER_STOP = 60
+/** m/s of a person strolling through the real city (day routes). */
+const STROLL = 1.25
 /** Frame of a tour map, never closer than this (metres per pixel). */
 const MIN_SCALE = 0.45
 
@@ -66,23 +68,13 @@ const imageOf = (tour, i) => `/images/tours/${tour}-${i + 1}`
  * @param config tours.config.json: by tour id `slug`, `query` (added to the world link) and `views` (camera per stop number)
  */
 export function tourPages({ doc, walk, sights, config, zone, slugify, langs }) {
-  if (!doc?.tours?.length) return []
+  const days = config._days || []
+  if (!doc?.tours?.length && !days.length) return []
   const net = walk?.nodes?.length ? footpaths(walk) : null
-  const tours = doc.tours.filter(t => t.stops?.length).map((t, order) => {
+  const stamp = (doc?.tours || []).filter(t => t.stops?.length).map((t, order) => {
     const c = config[t.id] || {}
     const slug = c.slug || slugify(t.title.de)
-    let metres = 0
-    const line = []
-    for (let i = 1; i < t.stops.length; i++) {
-      const a = [t.stops[i - 1].at.e, t.stops[i - 1].at.n], b = [t.stops[i].at.e, t.stops[i].at.n]
-      let leg = net && walkRoute(net, a, b)
-      if (!leg) {
-        console.warn(`${slug}: no footpath from stop ${i} to ${i + 1}, straight line used`)
-        leg = { metres: off2(a, b), path: [a, b] }
-      }
-      metres += leg.metres
-      line.push(...(line.length ? leg.path.slice(1) : leg.path))
-    }
+    const { metres, line } = wayThrough(net, t.stops, slug)
     const first = t.stops[0]
     const yaw = Math.round(Math.atan2(first.at.e - first.look.e, first.look.n - first.at.n) * 1000) / 1000
     const all = l => Object.fromEntries(langs.map(k => [k, l[k] || l.de]))
@@ -107,6 +99,8 @@ export function tourPages({ doc, walk, sights, config, zone, slugify, langs }) {
     }
   })
 
+  const tours = [...days.map(d => dayPage(d, { net, sights, zone, langs })).filter(Boolean), ...stamp]
+
   // Positions in percent on the map of the tour and on the map of all tours (render-maps.mjs).
   const place = (frame, lat, lon) => overviewPin(frame, lat, lon)
   const whole = tourFrame(tours.flatMap(tourPoints))
@@ -126,4 +120,55 @@ export function tourPages({ doc, walk, sights, config, zone, slugify, langs }) {
     }
   })
 }
+/** Way through the stops: length in metres and the points of the line; straight where no footpath is known. */
+function wayThrough(net, stops, slug) {
+  let metres = 0
+  const line = []
+  for (let i = 1; i < stops.length; i++) {
+    const a = [stops[i - 1].at.e, stops[i - 1].at.n], b = [stops[i].at.e, stops[i].at.n]
+    let leg = net && walkRoute(net, a, b)
+    if (!leg) {
+      console.warn(`${slug}: no footpath from stop ${i} to ${i + 1}, straight line used`)
+      leg = { metres: off2(a, b), path: [a, b] }
+    }
+    metres += leg.metres
+    line.push(...(line.length ? leg.path.slice(1) : leg.path))
+  }
+  return { metres, line }
+}
+
+/**
+ * A day in the real city, made by hand: `_days` in tours.config.json,
+ * [{ slug, badge, title, sub, stops: [{ sight, time, text: {de, en, …}, image? }] }]. Name, position and
+ * picture of a stop come from its sight; "minutes" is the pure walking time.
+ */
+function dayPage(day, { net, sights, zone, langs }) {
+  const all = l => Object.fromEntries(langs.map(k => [k, l[k] || l.de]))
+  const stops = day.stops.map((s) => {
+    const sight = sights.get(s.sight)
+    if (!sight) {
+      console.warn(`${day.slug}: stop ${s.sight} is not a sight of the world, left out`)
+      return null
+    }
+    const at = { e: sight.e, n: sight.n }
+    const [lat, lon] = utmToLatLon(at.e, at.n, zone)
+    return {
+      name: sight.name, text: all(s.text), stamp: '', time: s.time, lat, lon, at, look: at,
+      ...(sight.page ? { sight: sight.slug } : {}),
+      // `image` of a stop replaces the picture of the sight.
+      ...(s.image ? { image: s.image, thumb: s.image.replace(/\.webp$/, '-s.webp') } : sight.image ? { image: sight.image, thumb: sight.thumb } : {})
+    }
+  }).filter(Boolean)
+  if (stops.length < 2) return null
+  const { metres, line } = wayThrough(net, stops, day.slug)
+  return {
+    slug: day.slug, id: day.slug, day: true, order: 5, badge: day.badge || '', title: all(day.title), sub: all(day.sub),
+    metres: Math.round(metres / 50) * 50,
+    minutes: Math.max(5, Math.round(metres / STROLL / 300) * 5),
+    worldQuery: `poi=${encodeURIComponent(stops[0].sight || day.stops[0].sight)}`,
+    line: line.map(([e, n]) => utmToLatLon(e, n, zone)),
+    stops
+  }
+}
+
 const tourPoints = t => [...t.stops, ...t.line.map(([lat, lon]) => ({ lat, lon }))]

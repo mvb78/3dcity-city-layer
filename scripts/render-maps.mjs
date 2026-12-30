@@ -20,6 +20,8 @@ import { OVERVIEW, overviewFrame, projection } from './geo.mjs'
 import { extractFile, readExtract } from './osm-extract.mjs'
 
 const REGION = process.argv.find(a => a.startsWith('--region='))?.slice(9)
+// An Overpass `out geom` file instead of the extract, e.g. the OSM data of the engine (data/raw/).
+const DUMP = process.argv.find(a => a.startsWith('--osm='))?.slice(6)
 const CACHE = '.data/osm-maps.json'
 const OUT = 'public/images/sights'
 const sights = fs.readdirSync('content/7.sights').filter(f => f.endsWith('.json'))
@@ -101,7 +103,7 @@ async function loadOsm() {
         ...tours.map(t => t.frame).filter(f => f.metresPerPixel <= COARSE).map(f => boxOf(f, OVERVIEW, 40))
       ]
   const detail = closeUps.map(b => `way["building"](${b});relation["building"](${b});way["highway"~"^(${PATHS.join('|')})$"](${b});`).join('')
-  const key = `${REGION ? `${REGION} ` : ''}${bbox}${coarse ? ` coarse ${closeUps.join(' ')}` : ''}`
+  const key = `${DUMP ? `${DUMP} ` : REGION ? `${REGION} ` : ''}${bbox}${coarse ? ` coarse ${closeUps.join(' ')}` : ''}`
   if (fs.existsSync(CACHE)) {
     const cached = JSON.parse(fs.readFileSync(CACHE, 'utf8'))
     if (cached.bbox === key) return cached.elements
@@ -110,7 +112,9 @@ async function loadOsm() {
     + `way["highway"~"^(${[...STREETS, ...(coarse ? [] : PATHS)].join('|')})$"];`
     + 'way["railway"="rail"];way["leisure"~"^(park|garden)$"];relation["leisure"="park"];way["landuse"~"^(grass|forest|cemetery|recreation_ground|meadow)$"];'
     + 'relation["landuse"="forest"];way["natural"~"^(water|wood)$"];relation["natural"="water"];way["waterway"~"^(river|canal)$"];);out geom qt;'
-  let found = REGION && await fromExtract(bbox, coarse && closeUps).catch(e => console.warn(`${e.message}; asking Overpass instead`))
+  let found = DUMP
+    ? JSON.parse(fs.readFileSync(DUMP, 'utf8')).elements.filter(e => e.type !== 'node' && e.tags && wanted(e.type, e.tags))
+    : REGION && await fromExtract(bbox, coarse && closeUps).catch(e => console.warn(`${e.message}; asking Overpass instead`))
   if (!found?.length) found = await fromOverpass(query)
   const flat = g => g.flatMap(q => [Math.round(q.lat * 1e6) / 1e6, Math.round(q.lon * 1e6) / 1e6])
   const elements = found.map((e) => {

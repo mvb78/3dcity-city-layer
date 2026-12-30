@@ -133,6 +133,8 @@ const config = fs.existsSync(configFile) ? JSON.parse(fs.readFileSync(configFile
 const wanted = Object.values(config).flatMap(c => Object.entries(c.wiki || {}))
 const wiki = await fetchArticles(wanted)
 const items = new Map()
+// Opening hours and official links (visit-info.mjs).
+const visits = fs.existsSync('visit.json') ? JSON.parse(fs.readFileSync('visit.json', 'utf8')) : {}
 for (const s of sights.items) {
   const slug = slugify(s.name || s.title)
   if (!slug || items.has(slug)) continue
@@ -172,6 +174,7 @@ for (const s of sights.items) {
     ...(page && c.image !== false && fs.existsSync(`public${image}`) ? { image, thumb: `/images/sights/${slug}-s.webp`, ...(c.imageNote ? { imageNote: c.imageNote } : {}) } : {}),
     ...(page && fs.existsSync(`public/images/sights/${slug}-map.webp`) ? { map: `/images/sights/${slug}-map.webp` } : {}),
     ...(note && !/^https?:/.test(note) ? { note: note.length > 220 ? note.slice(0, 217).replace(/\s+\S*$/, '') + ' …' : note } : {}),
+    ...(page && visits[slug] ? { visit: visits[slug] } : {}),
     texts: page ? texts : {}
   })
 }

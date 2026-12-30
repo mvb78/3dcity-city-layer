@@ -235,6 +235,11 @@ useJsonLd(() => {
             {{ label('visit') }}
           </UButton>
 
+          <CityVisitBox
+            v-if="sight.visit"
+            :visit="sight.visit"
+          />
+
           <figure
             v-if="sight.map"
             class="m-0 overflow-hidden rounded-xl border border-city-line bg-city-surface shadow-city"

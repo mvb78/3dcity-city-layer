@@ -29,8 +29,10 @@ const overview = computed(() => ({
 }))
 const overviewMap = computed(() => tours.value.length > 1 ? '/images/tours/_overview.webp' : tours.value[0]!.map)
 
-const title = computed(() => `${label('toursTitle')} – ${city}`)
-const description = computed(() => label('toursMeta', { n: tours.value.length, city }))
+const hasDay = computed(() => tours.value.some(tour => tour.day))
+const heading = computed(() => label(hasDay.value ? 'toursTitleDay' : 'toursTitle'))
+const title = computed(() => `${heading.value} – ${city}`)
+const description = computed(() => label(hasDay.value ? 'toursMetaDay' : 'toursMeta', { n: tours.value.length, city }))
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
 
 const pageUrl = computed(() => `${baseUrl.value}${localePath({ name: 'tours' })}`)
@@ -60,7 +62,7 @@ useJsonLd(() => ({
       '@type': 'BreadcrumbList',
       'itemListElement': [
         { '@type': 'ListItem', 'position': 1, 'name': label('breadcrumbHome'), 'item': `${baseUrl.value}${localePath('/')}` },
-        { '@type': 'ListItem', 'position': 2, 'name': label('toursTitle'), 'item': pageUrl.value }
+        { '@type': 'ListItem', 'position': 2, 'name': heading.value, 'item': pageUrl.value }
       ]
     }
   ]
@@ -87,10 +89,10 @@ useJsonLd(() => ({
         {{ label('toursKicker', { city }) }}
       </p>
       <h1 class="mt-2 mb-3 text-[clamp(30px,5vw,48px)] leading-[1.05] font-bold tracking-[-0.02em]">
-        {{ label('toursTitle') }}
+        {{ heading }}
       </h1>
       <p class="m-0 mb-8 max-w-[720px] text-lg text-city-muted">
-        {{ label('toursIntro', { city }) }}
+        {{ label(hasDay ? 'toursIntroDay' : 'toursIntro', { city }) }}
       </p>
 
       <CityTourMap
@@ -133,7 +135,7 @@ useJsonLd(() => ({
               </span>
             </NuxtLink>
             <p class="m-0 flex flex-wrap gap-x-4 gap-y-1 px-5 pt-3 text-[13.5px] text-city-muted">
-              <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-clock" class="size-4 text-city-accent" />{{ label('tourMinutes', { n: tour.minutes }) }}</span>
+              <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-clock" class="size-4 text-city-accent" />{{ label(tour.day ? 'dayWalk' : 'tourMinutes', { n: tour.minutes }) }}</span>
               <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-ruler" class="size-4 text-city-accent" />{{ label('tourKm', { n: km(tour.metres) }) }}</span>
               <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-flag" class="size-4 text-city-accent" />{{ label('tourStops', { n: tour.stops.length }) }}</span>
             </p>
@@ -143,7 +145,7 @@ useJsonLd(() => ({
                 :key="stop.name.de"
                 class="rounded-full border border-city-line px-2.5 py-0.5"
               >
-                {{ stop.stamp }} {{ text(stop.name) }}
+                {{ stop.time || stop.stamp }} {{ text(stop.name) }}
               </li>
             </ol>
             <div class="mt-auto flex flex-wrap gap-3 p-5">
@@ -159,7 +161,7 @@ useJsonLd(() => ({
                 icon="i-lucide-play"
                 class="rounded-xl bg-city-cta px-4 py-2.5 text-sm font-extrabold text-city-cta-ink hover:bg-city-cta-hover"
               >
-                {{ label('tourStart') }}
+                {{ label(tour.day ? 'visit3d' : 'tourStart') }}
               </UButton>
             </div>
           </article>

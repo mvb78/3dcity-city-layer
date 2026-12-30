@@ -183,6 +183,13 @@ export function defineCityContentConfig(options: CityContentConfigOptions = {}) 
     thumb: z.string().optional(),
     imageNote: localizedLoose.optional(),
     map: z.string().optional(),
+    visit: z.object({
+      hours: z.string().optional(),
+      checked: z.string().optional(),
+      osm: z.string().optional(),
+      website: z.string().optional(),
+      tickets: z.union([z.string(), z.record(z.string(), z.string())]).optional()
+    }).optional(),
     pin: z.object({ x: z.number(), y: z.number() }).optional(),
     note: z.string().optional(),
     texts: z.record(z.string(), z.object({
@@ -222,6 +229,7 @@ export function defineCityContentConfig(options: CityContentConfigOptions = {}) 
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     id: z.string(),
     order: z.number().default(100),
+    day: z.boolean().optional(),
     badge: z.string(),
     title: localizedLoose,
     sub: localizedLoose,
@@ -237,6 +245,7 @@ export function defineCityContentConfig(options: CityContentConfigOptions = {}) 
       name: localizedLoose,
       text: localizedLoose,
       stamp: z.string(),
+      time: z.string().optional(),
       lat: z.number(),
       lon: z.number(),
       at: z.object({ e: z.number(), n: z.number() }),
