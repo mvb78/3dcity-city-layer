@@ -117,7 +117,7 @@ Die Welt ist kein statisches Modell — sie zeigt **echte, aktuelle Daten**, wo 
   Sportplätze und Defibrillatoren, öffentliche Gebäude mit Öffnungszeiten **und deren Basis**.
 - **Sehen & Kultur**: Infotafeln an Denkmälern mit Texten aus Wikipedia (CC BY-SA),
   Stolpersteine, Wahrzeichen (Aachen Dom, Rathaus, Elisenbrunnen), Plakate und
-  **Stempel-Touren** — geführte Spaziergänge mit Entdeckeraufgaben und Stempel-Pass.
+  **Touren** — geführte Spaziergänge mit Entdeckeraufgaben und Stempel-Pass.
 - **Klang**: aufgenommene Stadtklängen in der Welt platziert (Regen, Vögel, Stadt, Baustelle …),
   gesteuert von denselben Live-Daten wie das Bild; optional lokales Radio live (standardmäßig
   aus, im Klangpanel wählbar).

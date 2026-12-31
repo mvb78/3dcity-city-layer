@@ -119,7 +119,7 @@ De wereld is geen statisch model — hij toont **echte, actuele data** waar die 
   daarvan**.
 - **Zienswaardigheden & cultuur**: infoborden bij monumenten met teksten van Wikipedia
   (CC BY-SA), stolpersteinen, bekende gebouwen (Aken Dom, stadhuis, Elisenbrunnen), posters en
-  **stempelrondleidingen** — begeleide wandelingen met ontdekingstaken en een stempelboek.
+  **rondleidingen** — begeleide wandelingen met ontdekingstaken en een stempelboek.
 - **Geluid**: opgenomen stadsgeluiden in de wereld geplaatst (regen, vogels, stad, bouw …)
   gestuurd door dezelfde live data als het beeld; optionele lokale radio live (standaard uit,
   kies een zender in het geluidspaneel).

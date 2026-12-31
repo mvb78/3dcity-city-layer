@@ -116,7 +116,7 @@ The world is not a static model — it shows **real, current data** where it exi
   hours**.
 - **Sights & culture**: info boards at monuments with texts from Wikipedia (CC BY-SA),
   Stolpersteine, landmark buildings (Aachen Dom, Rathaus, Elisenbrunnen), posters, and
-  **stamp tours** — guided walks with discovery tasks and a stamp passport.
+  **tours** — guided walks with discovery tasks and a stamp passport.
 - **Sound**: recorded city soundscapes placed in the world (rain, birds, city, construction …)
   driven by the same live data as the picture; optional live local radio (off by default, pick a
   station in the sound panel).
