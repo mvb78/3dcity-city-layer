@@ -44,8 +44,16 @@ export async function launchChrome({ port = 9340, bin = process.env.CHROME || 'g
     }
     /** PNG or WebP of the page; `scale` < 1 makes a thumbnail. */
     const shot = async (file, { format = 'webp', quality = 82, scale = 1 } = {}) => {
-      const { data } = await send('Page.captureScreenshot', { format, ...(format === 'webp' ? { quality } : {}), clip: { x: 0, y: 0, width, height, scale } })
-      fs.writeFileSync(file, Buffer.from(data, 'base64'))
+      // Headless Chrome now and then returns a single colour (a black sight card); such a picture
+      // compresses to about a byte per 160 pixels, a real view of the world to many times that.
+      const smallest = format === 'webp' ? width * height * scale * scale / 100 : 0
+      for (let attempt = 1; ; attempt++) {
+        const { data } = await send('Page.captureScreenshot', { format, ...(format === 'webp' ? { quality } : {}), clip: { x: 0, y: 0, width, height, scale } })
+        const picture = Buffer.from(data, 'base64')
+        if (picture.length >= smallest) return fs.writeFileSync(file, picture)
+        if (attempt === 3) throw new Error(`blank screenshot: ${file}`)
+        await sleep(1500)
+      }
     }
     await send('Page.enable')
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false })
