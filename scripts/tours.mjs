@@ -130,7 +130,8 @@ function wayThrough(net, stops, slug, snap = false) {
   for (let i = 1; i < stops.length; i++) {
     const a = [stops[i - 1].at.e, stops[i - 1].at.n], b = [stops[i].at.e, stops[i].at.n]
     // A day route joins the network right next to the place: a wide reach would cut through buildings.
-    let leg = net && ((snap && walkRoute(net, a, b, Math.max(nearest(net, a), nearest(net, b)) + 15)) || walkRoute(net, a, b))
+    // Only a place in a courtyard with its own cut-off bit of path (Hackesche Höfe) needs the wide one.
+    let leg = net && ((snap && walkRoute(net, a, b, Math.max(nearest(net, a), nearest(net, b)) + 15)) || walkRoute(net, a, b) || (snap && walkRoute(net, a, b, 150)))
     if (!leg) {
       console.warn(`${slug}: no footpath from stop ${i} to ${i + 1}, straight line used`)
       leg = { metres: off2(a, b), path: [a, b] }
