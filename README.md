@@ -59,6 +59,7 @@ export default defineCityContentConfig({
 ## Day routes and "Plan your visit"
 
 - **Day route** (e.g. "Ein Tag in Aachen"): made by hand in `tours.config.json` under `_days` (`[{ slug, badge, title, sub, stops: [{ sight, time, text, image? }] }]`, texts per language). `sync-world.mjs` turns it into an entry of `content/9.tours/` with `day: true`, so it gets a page under Touren with map, walking distance over the footpath network, a 3D link per stop, sitemap and `llms.txt`.
+- **Timeline, stop selection, lunch break**: day route pages show one numbered timeline with the same numbers on the map. With `stay` (suggested minutes) on every stop, visitors can leave stops out; times, distance, map and the 3D walk follow (`shared/day-plan.ts`). `lunch: { after: <sight>, minutes }` adds a break with up to four cafés and restaurants nearby: `visit-info.mjs` picks them by distance from OpenStreetMap (only those with hours or a website) and writes `food.json`.
 - **Plan your visit**: `visit-info.mjs` reads opening hours (`opening_hours`) and websites from OpenStreetMap (ODbL), either from the city's Geofabrik extract (`--region=…`) or from an Overpass `out geom` file the engine already has (`--osm=…/data/raw/osm_<area>.json`, also accepted by `render-maps.mjs`). It writes `visit.json`. Where OpenStreetMap has no hours, the page says so. `website` and `tickets` (official page for tours/tickets, one URL or `{ de, en }`) come from `sights.config.json`; `hours: false` or `website: false` there drop a wrong OpenStreetMap value. No affiliate links, no ads.
 
 ## Sharing

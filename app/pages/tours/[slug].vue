@@ -19,13 +19,7 @@ if (!tour.value) {
 
 const text = (map: Record<string, string>) => map[locale.value] || map.de || ''
 const km = computed(() => new Intl.NumberFormat(locale.value, { maximumFractionDigits: 1 }).format(Math.round(tour.value!.metres / 100) / 10))
-const sights = await useSightList()
-const visitOfStop = (sight?: string) => sights.value.find(item => item.slug === sight)?.visit
-const worldLink = useWorldLink()
-const walkLink = useWalkLink()
 const day = computed(() => Boolean(tour.value!.day))
-// A day route has no tour in the world: the world walks past its places (`?walk=`).
-const walk = computed(() => day.value ? tour.value!.stops.flatMap(stop => stop.sight ? [stop.sight] : []) : [])
 const heading = computed(() => day.value ? label('toursTitleDay') : label('toursTitle'))
 const others = computed(() => tours.value.filter(item => item.slug !== slug.value))
 const cover = computed(() => tour.value!.stops.find(stop => stop.image)?.image)
@@ -138,30 +132,34 @@ useJsonLd(() => {
         {{ text(tour.sub) }}
       </p>
 
-      <p class="m-0 mb-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-city-muted">
+      <CityDayRoute
+        v-if="day"
+        :tour="tour"
+      />
+
+      <p v-if="!day" class="m-0 mb-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-city-muted">
         <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-flag" class="size-4 text-city-accent" />{{ label('tourStops', { n: tour.stops.length }) }}</span>
-        <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-clock" class="size-4 text-city-accent" />{{ label(day ? 'dayWalk' : 'tourMinutes', { n: tour.minutes }) }}</span>
+        <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-clock" class="size-4 text-city-accent" />{{ label('tourMinutes', { n: tour.minutes }) }}</span>
         <span class="inline-flex items-center gap-1.5"><UIcon name="i-lucide-ruler" class="size-4 text-city-accent" />{{ label('tourKm', { n: km }) }}</span>
       </p>
 
-      <div class="mb-8 flex flex-wrap gap-3">
+      <div v-if="!day" class="mb-8 flex flex-wrap gap-3">
         <UButton
-          v-if="!day || walk.length > 1"
-          :to="day ? walkLink(walk) : tourLink(tour)"
+          :to="tourLink(tour)"
           external
           size="xl"
           icon="i-lucide-play"
           class="rounded-xl bg-city-cta px-6 py-3.5 font-extrabold text-city-cta-ink hover:bg-city-cta-hover"
         >
-          {{ label(day ? 'dayStart3d' : 'tourStart') }}
+          {{ label('tourStart') }}
         </UButton>
         <CityShareButton />
       </div>
 
-      <div class="grid gap-8 md:grid-cols-[minmax(0,1fr)_380px]">
+      <div v-if="!day" class="grid gap-8 md:grid-cols-[minmax(0,1fr)_380px]">
         <section>
           <h2 class="mt-0 mb-4 text-2xl font-bold">
-            {{ label(day ? 'dayStops' : 'tourStopsTitle') }}
+            {{ label('tourStopsTitle') }}
           </h2>
           <ol class="m-0 flex list-none flex-col gap-6 p-0">
             <li
@@ -181,7 +179,7 @@ useJsonLd(() => {
               >
               <div class="p-5">
                 <p class="m-0 text-xs font-bold tracking-[0.12em] text-city-accent uppercase">
-                  {{ label('tourStopN', { n: index + 1 }) }} · {{ day ? stop.time : stop.stamp }}
+                  {{ label('tourStopN', { n: index + 1 }) }} · {{ stop.stamp }}
                 </p>
                 <h3 class="mt-1 mb-2 text-xl font-bold">
                   {{ text(stop.name) }}
@@ -189,18 +187,6 @@ useJsonLd(() => {
                 <p class="m-0 text-[16.5px] leading-[1.65] text-city-ink">
                   {{ text(stop.text) }}
                 </p>
-                <CityVisitBox
-                  v-if="day && visitOfStop(stop.sight)"
-                  :visit="visitOfStop(stop.sight)!"
-                  class="mt-4 shadow-none"
-                />
-                <a
-                  v-if="day && stop.sight"
-                  :href="worldLink(stop.sight)"
-                  class="mt-3 mr-4 inline-block rounded-lg bg-city-cta px-4 py-2 text-sm font-extrabold text-city-cta-ink no-underline hover:bg-city-cta-hover"
-                >
-                  {{ label('visit3d') }}
-                </a>
                 <NuxtLink
                   v-if="stop.sight"
                   :to="localePath({ name: 'sights-slug', params: { slug: stop.sight } })"
@@ -225,13 +211,13 @@ useJsonLd(() => {
 
           <div class="rounded-xl border border-city-line bg-city-surface shadow-city p-4 text-[14.5px] text-city-muted">
             <h2 class="mt-0 mb-2 text-base font-bold text-city-ink">
-              {{ label(day ? 'dayHowTitle' : 'tourHowTitle') }}
+              {{ label('tourHowTitle') }}
             </h2>
             <p class="m-0 leading-relaxed">
-              {{ label(day ? 'dayHow' : 'tourHow') }}
+              {{ label('tourHow') }}
             </p>
             <p class="mt-3 mb-0 text-[13px] text-city-muted">
-              {{ label(day ? 'dayNote' : 'tourNote') }}
+              {{ label('tourNote') }}
             </p>
           </div>
         </aside>
