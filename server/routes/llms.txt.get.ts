@@ -59,7 +59,7 @@ export default defineEventHandler(async (event) => {
       ? [
           '## Tours',
           '',
-          `- [All tours](${toursIndex}): day route and stamp tours through the city with stops, route and links into the 3D world`,
+          `- [All tours](${toursIndex}): day route and guided tours through the city with stops, route and links into the 3D world`,
           ...tours.map(item => `- [${item.title[lang] || item.title.de}](${toursIndex}/${item.slug}): ${item.sub[lang] || item.sub.de}, ${item.stops.length} stops, ${item.day ? `route through the real city, about ${item.minutes} min of walking (first stop in 3D` : `about ${item.minutes} min on foot (start in the 3D world`}: ${world}/?${item.worldQuery}&lang=${lang})`),
           ''
         ]

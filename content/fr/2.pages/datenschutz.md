@@ -33,7 +33,7 @@ le serveur se trouve dans l’Union européenne.
 Ce site ne dépose **aucun cookie de suivi** et n’utilise **aucun** service d’analyse
 d’audience ou de marketing. Seules des entrées techniquement nécessaires sont
 enregistrées dans le stockage local de votre navigateur (`localStorage`), par
-exemple la langue choisie, le thème choisi (clair ou sombre), la progression dans les parcours à tampons et
+exemple la langue choisie, le thème choisi (clair ou sombre), la progression dans les visites guidées et
 l’indication que la page d’accueil vous a déjà été présentée. Ce stockage est
 strictement nécessaire à la fonction souhaitée du site (art. 6, par. 1, point f) du
 RGPD et § 25, al. 2 de la loi allemande TDDDG) et ne contient aucun profil de suivi

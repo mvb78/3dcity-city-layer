@@ -130,7 +130,7 @@ elles existent :
   bâtiments publics avec horaires d'ouverture **et la base de ces horaires**.
 - **Monuments & culture** : panneaux d'information aux monuments avec des textes de Wikipedia
   (CC BY-SA), Stolpersteine, monuments remarquables (cathédrale d'Aix, hôtel de ville,
-  Elisenbrunnen), affiches et **tours à tampons** — des marches guidées avec des défis de
+  Elisenbrunnen), affiches et **visites guidées** — des marches guidées avec des défis de
   découverte et un carnet de tampons.
 - **Son** : des ambiances sonores de ville enregistrées placées dans le monde (pluie, oiseaux,
   ville, chantier …) pilotées par les mêmes données en direct que l'image ; radio locale en

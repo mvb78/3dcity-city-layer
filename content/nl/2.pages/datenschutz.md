@@ -32,7 +32,7 @@ logbestanden worden niet doorgegeven aan derde landen; de server staat in de Eur
 Deze website plaatst **geen trackingcookies** en gebruikt **geen** diensten voor
 webanalyse of marketing. Alleen technisch noodzakelijke gegevens worden in de lokale
 opslag van je browser (`localStorage`) bewaard, zoals de gekozen taal, het gekozen thema (licht of donker), de voortgang
-bij stempeltochten en de markering dat je de startpagina al hebt gezien. Deze opslag
+bij rondes en de markering dat je de startpagina al hebt gezien. Deze opslag
 is strikt noodzakelijk voor de gewenste werking van de website (art. 6 lid 1 onder f
 AVG en § 25 lid 2 van de Duitse TDDDG) en bevat geen persoonlijke trackingprofielen.
 Je kunt deze gegevens op elk moment verwijderen in de instellingen van je browser.
