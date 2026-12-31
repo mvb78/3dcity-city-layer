@@ -4,7 +4,7 @@ const props = defineProps<{
   src: string
   alt: string
   routes: Array<{ points: number[][], color: string, dash?: string }>
-  pins?: Array<{ x: number, y: number, label: string, to?: string, color?: string }>
+  pins?: Array<{ x: number, y: number, label: string, to?: string, color?: string, n?: number }>
   caption?: string
 }>()
 
@@ -46,18 +46,18 @@ const path = (points: number[][]) => points.map(([x, y], i) => `${i ? 'L' : 'M'}
           v-if="pin.to"
           :to="pin.to"
           :title="pin.label"
-          :aria-label="`${index + 1}: ${pin.label}`"
+          :aria-label="`${pin.n ?? index + 1}: ${pin.label}`"
           class="absolute flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-xs font-extrabold text-white shadow-sm no-underline hover:scale-125"
           :style="{ left: `${pin.x}%`, top: `${pin.y}%`, background: pin.color || '#e8590c' }"
         >
-          {{ index + 1 }}
+          {{ pin.n ?? index + 1 }}
         </NuxtLink>
         <span
           v-else
           :title="pin.label"
           class="absolute flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-xs font-extrabold text-white shadow-sm"
           :style="{ left: `${pin.x}%`, top: `${pin.y}%`, background: pin.color || '#e8590c' }"
-        >{{ index + 1 }}</span>
+        >{{ pin.n ?? index + 1 }}</span>
       </template>
     </div>
     <figcaption

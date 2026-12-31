@@ -11,6 +11,9 @@
  * and every place with a `tickets` link get an entry even when OpenStreetMap has no hours: the page
  * then says so instead of guessing. `tickets` (official page for tours or tickets) and
  * `website` (wins over OpenStreetMap) are set by hand in sights.config.json.
+ *
+ * For day routes with a `lunch` break (tours.config.json) it also writes `food.json`: the nearest cafés
+ * and restaurants with opening hours or a website.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -47,6 +50,25 @@ const isPlace = t => !t.shop && !!(t.tourism || t.historic || t.building || t.ma
   && !['hotel', 'guest_house', 'apartment', 'hostel'].includes(t.tourism)
   && !['restaurant', 'bar', 'pub', 'cafe', 'fast_food'].includes(t.amenity)
 
+/** Cafés and restaurants next to a point, the nearest first; only those with opening hours or a website. */
+export function placesNear(point, elements, count = 4) {
+  const { toXY } = projection(point.lat, point.lon)
+  return elements
+    .filter(e => ['restaurant', 'cafe'].includes(e.tags.amenity) && e.tags.name)
+    .map(e => ({ e, metres: Math.hypot(...toXY(e.lat, e.lon)) }))
+    .filter(({ e }) => e.tags.opening_hours || web(e.tags.website || e.tags['contact:website']))
+    .sort((a, b) => a.metres - b.metres)
+    .slice(0, count)
+    .map(({ e, metres }) => {
+      const website = web(e.tags.website || e.tags['contact:website'])
+      return {
+        name: e.tags.name, kind: e.tags.amenity, metres: Math.round(metres / 10) * 10, osm: `${e.type}/${e.id}`,
+        ...(website ? { website } : {}),
+        ...(e.tags.opening_hours ? { hours: e.tags.opening_hours } : {})
+      }
+    })
+}
+
 /** OSM elements that describe this sight, the best first. */
 export function matches(sight, elements) {
   const { toXY } = projection(sight.lat, sight.lon)
@@ -71,7 +93,9 @@ async function main() {
   const box = [Math.min(...lats) - 0.005, Math.min(...lons) - 0.005, Math.max(...lats) + 0.005, Math.max(...lons) + 0.005]
   const ids = new Set(pages.map(s => s.wikidata).filter(Boolean))
   const names = new Set(pages.flatMap(s => Object.values(s.name).map(n => n.toLowerCase())))
+  const days = fs.existsSync('tours.config.json') ? (JSON.parse(fs.readFileSync('tours.config.json', 'utf8'))._days || []).filter(d => d.lunch) : []
   const want = (_, t) => ids.has(t.wikidata) || names.has((t.name || '').toLowerCase())
+    || (days.length > 0 && ['restaurant', 'cafe'].includes(t.amenity))
   const centre = (points) => ({
     lat: points.reduce((sum, p) => sum + p.lat, 0) / points.length,
     lon: points.reduce((sum, p) => sum + p.lon, 0) / points.length
@@ -90,6 +114,13 @@ async function main() {
     if (visit) out[sight.slug] = visit
   }
   fs.writeFileSync('visit.json', JSON.stringify(out, null, 2) + '\n')
+  if (days.length) {
+    const food = Object.fromEntries(days.map((day) => {
+      const sight = pages.find(s => s.slug === day.lunch.after)
+      return [day.slug, sight ? placesNear(sight, elements) : []]
+    }))
+    fs.writeFileSync('food.json', JSON.stringify(food, null, 2) + '\n')
+  }
   const today = new Date().toISOString().slice(0, 10)
   for (const sight of sights) {
     const { visit: before, updated, ...rest } = sight

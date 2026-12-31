@@ -246,6 +246,7 @@ export function defineCityContentConfig(options: CityContentConfigOptions = {}) 
       text: localizedLoose,
       stamp: z.string(),
       time: z.string().optional(),
+      minutes: z.number().optional(),
       lat: z.number(),
       lon: z.number(),
       at: z.object({ e: z.number(), n: z.number() }),
@@ -256,6 +257,12 @@ export function defineCityContentConfig(options: CityContentConfigOptions = {}) 
       pin: percent,
       pinAll: percent
     })),
+    legs: z.record(z.string(), z.object({ metres: z.number(), route: z.array(z.array(z.number())) })).optional(),
+    lunch: z.object({
+      after: z.number(),
+      minutes: z.number(),
+      places: z.array(z.object({ name: z.string(), kind: z.string(), metres: z.number(), osm: z.string(), website: z.string().optional(), hours: z.string().optional() }))
+    }).optional(),
     updated
   })
 

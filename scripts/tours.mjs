@@ -54,6 +54,7 @@ export function walkRoute({ pts, next }, from, to, reach = 60) {
   return { metres: best, path: path.reverse() }
 }
 const off2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
+const nearest = (net, p) => net.pts.reduce((best, q) => Math.min(best, off2(p, q)), Infinity)
 
 /** Map section of one tour or of all tours: stops and the way between them. */
 export function tourFrame(points) {
@@ -67,7 +68,7 @@ const imageOf = (tour, i) => `/images/tours/${tour}-${i + 1}`
  * @param doc /tours.json, @param walk /walkways.json, @param sights Map slug -> content/7.sights item,
  * @param config tours.config.json: by tour id `slug`, `query` (added to the world link) and `views` (camera per stop number)
  */
-export function tourPages({ doc, walk, sights, config, zone, slugify, langs }) {
+export function tourPages({ doc, walk, sights, config, food = {}, zone, slugify, langs }) {
   const days = config._days || []
   if (!doc?.tours?.length && !days.length) return []
   const net = walk?.nodes?.length ? footpaths(walk) : null
@@ -99,16 +100,18 @@ export function tourPages({ doc, walk, sights, config, zone, slugify, langs }) {
     }
   })
 
-  const tours = [...days.map(d => dayPage(d, { net, sights, zone, langs })).filter(Boolean), ...stamp]
+  const tours = [...days.map(d => dayPage(d, { net, sights, zone, langs, food })).filter(Boolean), ...stamp]
 
   // Positions in percent on the map of the tour and on the map of all tours (render-maps.mjs).
   const place = (frame, lat, lon) => overviewPin(frame, lat, lon)
   const whole = tourFrame(tours.flatMap(tourPoints))
   return tours.map((t) => {
     const own = tourFrame(tourPoints(t))
-    const { line, ...rest } = t
+    const { line, legs, ...rest } = t
+    const onMap = points => points.map(([lat, lon]) => place(own, lat, lon))
     return {
       ...rest,
+      ...(legs ? { legs: Object.fromEntries(Object.entries(legs).map(([key, l]) => [key, { metres: l.metres, route: onMap(l.line.map(([e, n]) => utmToLatLon(e, n, zone))) }])) } : {}),
       ...(fs.existsSync(`public/images/tours/${t.slug}-map.webp`) ? { map: `/images/tours/${t.slug}-map.webp` } : {}),
       frame: own, frameAll: whole,
       route: line.map(([lat, lon]) => place(own, lat, lon)),
@@ -121,12 +124,13 @@ export function tourPages({ doc, walk, sights, config, zone, slugify, langs }) {
   })
 }
 /** Way through the stops: length in metres and the points of the line; straight where no footpath is known. */
-function wayThrough(net, stops, slug) {
+function wayThrough(net, stops, slug, snap = false) {
   let metres = 0
   const line = []
   for (let i = 1; i < stops.length; i++) {
     const a = [stops[i - 1].at.e, stops[i - 1].at.n], b = [stops[i].at.e, stops[i].at.n]
-    let leg = net && walkRoute(net, a, b)
+    // A day route joins the network right next to the place: a wide reach would cut through buildings.
+    let leg = net && ((snap && walkRoute(net, a, b, Math.max(nearest(net, a), nearest(net, b)) + 15)) || walkRoute(net, a, b))
     if (!leg) {
       console.warn(`${slug}: no footpath from stop ${i} to ${i + 1}, straight line used`)
       leg = { metres: off2(a, b), path: [a, b] }
@@ -139,10 +143,12 @@ function wayThrough(net, stops, slug) {
 
 /**
  * A day in the real city, made by hand: `_days` in tours.config.json,
- * [{ slug, badge, title, sub, stops: [{ sight, time, text: {de, en, …}, image? }] }]. Name, position and
- * picture of a stop come from its sight; "minutes" is the pure walking time.
+ * [{ slug, badge, title, sub, stops: [{ sight, time, stay?, text: {de, en, …}, image? }], lunch?: { after, minutes } }].
+ * Name, position and picture of a stop come from its sight; "minutes" is the pure walking time. With `stay`
+ * (minutes per stop) visitors can leave stops out on the page, so the way between any two stops is worked out.
+ * Places for the lunch break come from food.json (visit-info.mjs).
  */
-function dayPage(day, { net, sights, zone, langs }) {
+function dayPage(day, { net, sights, zone, langs, food }) {
   const all = l => Object.fromEntries(langs.map(k => [k, l[k] || l.de]))
   const stops = day.stops.map((s) => {
     const sight = sights.get(s.sight)
@@ -154,14 +160,26 @@ function dayPage(day, { net, sights, zone, langs }) {
     const [lat, lon] = utmToLatLon(at.e, at.n, zone)
     return {
       name: sight.name, text: all(s.text), stamp: '', time: s.time, lat, lon, at, look: at,
+      ...(s.stay ? { minutes: s.stay } : {}),
       ...(sight.page ? { sight: sight.slug } : {}),
       // `image` of a stop replaces the picture of the sight.
       ...(s.image ? { image: s.image, thumb: s.image.replace(/\.webp$/, '-s.webp') } : sight.image ? { image: sight.image, thumb: sight.thumb } : {})
     }
   }).filter(Boolean)
   if (stops.length < 2) return null
-  const { metres, line } = wayThrough(net, stops, day.slug)
+  const { metres, line } = wayThrough(net, stops, day.slug, true)
+  let legs
+  if (stops.every(s => s.minutes)) {
+    legs = {}
+    for (let i = 0; i < stops.length; i++) for (let j = i + 1; j < stops.length; j++) {
+      const leg = wayThrough(net, [stops[i], stops[j]], day.slug, true)
+      legs[`${i}-${j}`] = { metres: Math.round(leg.metres), line: leg.line }
+    }
+  }
+  const after = day.lunch ? stops.findIndex(s => s.sight === day.lunch.after) : -1
   return {
+    ...(legs ? { legs } : {}),
+    ...(after >= 0 ? { lunch: { after, minutes: day.lunch.minutes, places: food[day.slug] || [] } } : {}),
     slug: day.slug, id: day.slug, day: true, order: 5, badge: day.badge || '', title: all(day.title), sub: all(day.sub),
     metres: Math.round(metres / 50) * 50,
     minutes: Math.max(5, Math.round(metres / STROLL / 300) * 5),

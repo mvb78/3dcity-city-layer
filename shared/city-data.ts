@@ -76,6 +76,8 @@ export interface TourStop {
   stamp: string
   /** Suggested time of day, day routes only. */
   time?: string
+  /** Suggested length of the visit in minutes, day routes only. */
+  minutes?: number
   lat: number
   lon: number
   at: { e: number, n: number }
@@ -115,5 +117,9 @@ export interface TourItem {
   route: number[][]
   routeAll: number[][]
   stops: TourStop[]
+  /** Day routes: way between any two stops, key "from-to" (indices), route in percent on the map. */
+  legs?: Record<string, { metres: number, route: number[][] }>
+  /** Day routes: break after the stop with this index. */
+  lunch?: { after: number, minutes: number, places: Array<{ name: string, kind: string, metres: number, osm: string, website?: string, hours?: string }> }
   updated?: string
 }

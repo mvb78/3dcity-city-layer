@@ -190,6 +190,8 @@ writeAll('content/7.sights', [...items.values()])
 
 const [tourDoc, walk] = await Promise.all(['tours.json', 'walkways.json'].map(get))
 const tours = tourPages({
+  // Places for the lunch break of day routes (visit-info.mjs).
+  food: fs.existsSync('food.json') ? JSON.parse(fs.readFileSync('food.json', 'utf8')) : {},
   doc: tourDoc?.city === profile.slug ? tourDoc : null, walk, sights: items, zone: profile.utmZone || 32, slugify, langs: LANGS,
   config: fs.existsSync('tours.config.json') ? JSON.parse(fs.readFileSync('tours.config.json', 'utf8')) : {}
 })
